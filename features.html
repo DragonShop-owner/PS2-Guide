@@ -4,196 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>امکانات سایت | PRM PS2 GAMING</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-<script src="effects.js" defer></script>
-body {
-  font-family: Vazirmatn, sans-serif;
-  background: #050b18;
-  color: #eaf6ff;
-  line-height: 2;
-}
-
-a {
-  text-decoration: none;
-}
-
-header {
-  background: #071326;
-  border-bottom: 1px solid #087fc4;
-  padding: 16px 5%;
-  text-align: center;
-}
-
-.logo {
-  color: #35bdff;
-  font-size: 25px;
-  font-weight: 800;
-}
-
-.hero {
-  text-align: center;
-  padding: 35px 15px;
-  background: radial-gradient(circle, #073b70, #050b18 75%);
-}
-
-.hero h1 {
-  color: #35bdff;
-  font-size: 32px;
-  margin-bottom: 12px;
-}
-
-.hero p {
-  color: #c6def2;
-  max-width: 750px;
-  margin: auto;
-}
-
-.banner {
-  width: 92%;
-  max-width: 1200px;
-  margin: 30px auto;
-  display: block;
-  border-radius: 18px;
-  border: 1px solid #078bd3;
-  box-shadow: 0 0 25px #008cff55;
-}
-
-.container {
-  width: 92%;
-  max-width: 1150px;
-  margin: auto;
-  padding: 25px 0;
-}
-
-.section-title {
-  color: #35bdff;
-  text-align: center;
-  font-size: 27px;
-  margin-bottom: 25px;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 20px;
-}
-
-.feature {
-  background: linear-gradient(145deg, #10213b, #091426);
-  border: 1px solid #075b91;
-  border-radius: 16px;
-  padding: 24px;
-  transition: .25s;
-}
-
-.feature:hover {
-  transform: translateY(-5px);
-  border-color: #27baff;
-  box-shadow: 0 0 20px #008cff44;
-}
-
-.icon {
-  font-size: 38px;
-}
-
-.feature h3 {
-  color: #43c5ff;
-  margin: 10px 0;
-  font-size: 19px;
-}
-
-.feature p {
-  color: #c0d4e8;
-  font-size: 14px;
-}
-
-.feature a {
-  display: inline-block;
-  color: #35bdff;
-  font-weight: 700;
-  margin-top: 15px;
-}
-
-.info {
-  background: #0c1930;
-  border: 1px solid #087fc4;
-  border-radius: 16px;
-  padding: 25px;
-  margin-top: 30px;
-  text-align: center;
-}
-
-.info h2 {
-  color: #35bdff;
-  margin-bottom: 10px;
-}
-
-.buttons {
-  text-align: center;
-  margin: 35px 0;
-}
-
-.btn {
-  display: inline-block;
-  background: linear-gradient(135deg, #008de0, #0056a5);
-  color: white;
-  padding: 11px 25px;
-  border-radius: 10px;
-  margin: 7px;
-  font-weight: 700;
-}
-
-.btn:hover {
-  box-shadow: 0 0 18px #008cff88;
-}
-
-footer {
-  background: #020711;
-  border-top: 1px solid #07558b;
-  text-align: center;
-  padding: 25px;
-  color: #8db8d8;
-  margin-top: 35px;
-}
-
-footer strong {
-  color: #35bdff;
-}
-
-@media(max-width:600px) {
-  .hero h1 {
-    font-size: 25px;
-  }
-
-  .section-title {
-    font-size: 23px;
-  }
-
-  .feature {
-    padding: 20px;
-  }
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header>
   <a class="logo" href="index.html">🎮 PRM PS2 GAMING</a>
+  <nav>
+    <a href="index.html">خانه</a>
+    <a href="news.html">📰 اخبار PS2</a>
+    <a href="games.html">گالری بازی‌ها</a>
+    <a href="opl.html">آموزش OPL</a>
+  </nav>
 </header>
 
 <section class="hero">
@@ -204,83 +28,95 @@ footer strong {
   </p>
 </section>
 
-<img
-  src="images/site-features.png"
-  alt="امکانات سایت PRM PS2 GAMING"
-  class="banner"
->
-
 <main class="container">
 
-  <h2 class="section-title">🚀 امکانات سایت</h2>
+  <img
+    src="images/site-features.png"
+    alt="امکانات سایت PRM PS2 GAMING"
+    loading="lazy"
+    style="display:block;width:100%;max-width:1200px;margin:25px auto;border-radius:18px;border:1px solid #078bd3;box-shadow:0 0 25px #008cff33;"
+  >
 
-  <div class="features">
+  <section class="card">
+    <h2 style="text-align:center">🚀 امکانات سایت</h2>
 
-    <div class="feature">
-      <div class="icon">📚</div>
-      <h3>آموزش‌های PS2</h3>
-      <p>آموزش‌های کاربردی برای آشنایی با امکانات پلی استیشن ۲.</p>
-      <a href="tutorial.html">مشاهده آموزش‌ها ←</a>
+    <div class="features">
+
+      <div class="feature">
+        <div class="icon">📚</div>
+        <h3>آموزش‌های PS2</h3>
+        <p>آموزش‌های کاربردی برای آشنایی با امکانات پلی استیشن ۲.</p>
+        <a href="tutorial.html">مشاهده آموزش‌ها ←</a>
+      </div>
+
+      <div class="feature">
+        <div class="icon">🏆</div>
+        <h3>گالری بازی‌ها</h3>
+        <p>مشاهده مجموعه بازی‌های PS2 همراه با کاورها و شناسه‌ها.</p>
+        <a href="games.html">ورود به گالری ←</a>
+      </div>
+
+      <div class="feature">
+        <div class="icon">📦</div>
+        <h3>دانلود فایل‌ها</h3>
+        <p>دسترسی به بسته آموزشی و فایل‌های موردنیاز کنسول.</p>
+        <a href="index.html#files">مشاهده دانلودها ←</a>
+      </div>
+
+      <div class="feature">
+        <div class="icon">💾</div>
+        <h3>Free McBoot و OPL</h3>
+        <p>آشنایی با برنامه‌ها و امکانات اجرای بازی‌ها.</p>
+        <a href="freemcboot.html">Free McBoot ←</a>
+        <br>
+        <a href="opl.html">آموزش OPL ←</a>
+      </div>
+
+      <div class="feature">
+        <div class="icon">🕹️</div>
+        <h3>راهنمای سخت‌افزار</h3>
+        <p>آشنایی با دسته، کنسول، کارت حافظه و کابل‌های PS2.</p>
+        <a href="controller.html">راهنمای دسته ←</a>
+        <br>
+        <a href="console.html">مشخصات کنسول ←</a>
+        <br>
+        <a href="memory-card.html">کارت حافظه ←</a>
+        <br>
+        <a href="connections.html">کابل‌ها و اتصالات ←</a>
+      </div>
+
+      <div class="feature">
+        <div class="icon">🔧</div>
+        <h3>رفع مشکلات</h3>
+        <p>آشنایی با مشکلات متداول و راهکارهای مربوط به PS2.</p>
+        <a href="troubleshooting.html">مشاهده راهنما ←</a>
+      </div>
+
+      <div class="feature">
+        <div class="icon">🎨</div>
+        <h3>شخصی‌سازی OPL</h3>
+        <p>آشنایی با تغییر ظاهر و استفاده از تم‌های OPL.</p>
+        <a href="themes.html">مشاهده تم‌ها ←</a>
+      </div>
+
+      <div class="feature">
+        <div class="icon">📱</div>
+        <h3>نمایش در موبایل و کامپیوتر</h3>
+        <p>طراحی واکنش‌گرا برای نمایش بهتر سایت در اندازه‌های مختلف صفحه.</p>
+        <a href="index.html">صفحه اصلی ←</a>
+      </div>
+
+      <div class="feature">
+        <div class="icon">📰</div>
+        <h3>اخبار PS2</h3>
+        <p>دسترسی به بخش اخبار و مطالب مرتبط با پلی استیشن ۲.</p>
+        <a href="news.html">مشاهده اخبار ←</a>
+      </div>
+
     </div>
+  </section>
 
-    <div class="feature">
-      <div class="icon">🏆</div>
-      <h3>گالری بازی‌ها</h3>
-      <p>مشاهده مجموعه بازی‌های PS2 همراه با کاورها و شناسه‌ها.</p>
-      <a href="games.html">ورود به گالری ←</a>
-    </div>
-
-    <div class="feature">
-      <div class="icon">📦</div>
-      <h3>دانلود فایل‌ها</h3>
-      <p>دسترسی به بسته آموزشی و فایل‌های موردنیاز کنسول.</p>
-      <a href="index.html#files">مشاهده دانلودها ←</a>
-    </div>
-
-    <div class="feature">
-      <div class="icon">💾</div>
-      <h3>Free McBoot و OPL</h3>
-      <p>آشنایی با برنامه‌ها و امکانات اجرای بازی‌ها.</p>
-      <a href="freemcboot.html">Free McBoot ←</a>
-      <br>
-      <a href="opl.html">آموزش OPL ←</a>
-    </div>
-
-    <div class="feature">
-      <div class="icon">🕹️</div>
-      <h3>راهنمای سخت‌افزار</h3>
-      <p>آشنایی با دسته، کنسول، کارت حافظه و کابل‌های PS2.</p>
-      <a href="controller.html">راهنمای دسته ←</a>
-      <br>
-      <a href="console.html">مشخصات کنسول ←</a>
-      <br>
-      <a href="memory-card.html">کارت حافظه ←</a>
-    </div>
-
-    <div class="feature">
-      <div class="icon">🔧</div>
-      <h3>رفع مشکلات</h3>
-      <p>آشنایی با مشکلات متداول و راهکارهای مربوط به PS2.</p>
-      <a href="troubleshooting.html">مشاهده راهنما ←</a>
-    </div>
-
-    <div class="feature">
-      <div class="icon">🎨</div>
-      <h3>شخصی‌سازی OPL</h3>
-      <p>آشنایی با تغییر ظاهر و استفاده از تم‌های OPL.</p>
-      <a href="themes.html">مشاهده تم‌ها ←</a>
-    </div>
-
-    <div class="feature">
-      <div class="icon">📱</div>
-      <h3>نمایش در موبایل و کامپیوتر</h3>
-      <p>طراحی واکنش‌گرا برای نمایش بهتر سایت در اندازه‌های مختلف صفحه.</p>
-      <a href="index.html">صفحه اصلی ←</a>
-    </div>
-
-  </div>
-
-  <section class="info">
+  <section class="card" style="text-align:center">
     <h2>🎮 درباره PRM PS2 GAMING</h2>
     <p>
       این وب‌سایت با هدف آموزش، معرفی امکانات و ارائه راهنماهای
@@ -289,10 +125,12 @@ footer strong {
     <p>تهیه‌کننده و سازنده: By Parham</p>
   </section>
 
-  <div class="buttons">
+  <section class="card" style="text-align:center">
+    <h2>PRM PS2 GAMING</h2>
+    <p>PLAYSTATION 2 | FAT & SLIM</p>
     <a class="btn" href="index.html">🏠 بازگشت به صفحه اصلی</a>
     <a class="btn" href="games.html">🎮 مشاهده بازی‌ها</a>
-  </div>
+  </section>
 
 </main>
 
@@ -302,5 +140,6 @@ footer strong {
   <p>By Parham © 2026</p>
 </footer>
 
+<script src="effects.js" defer></script>
 </body>
 </html>
