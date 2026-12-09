@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آموزش کاور بازی‌های PS2 | PRM PS2 GAMING</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Vazirmatn,sans-serif;
+ background:#050b18;
+ color:#eaf5ff;
+ line-height:2;
+}
+
+header{
+ background:#08172b;
+ border-bottom:2px solid #00aaff;
+ padding:25px;
+ text-align:center;
+}
+
+header h1{color:#00baff;margin:0}
+
+.container{max-width:950px;margin:auto;padding:22px}
+
+.card{
+ background:#0b1b31;
+ border:1px solid #123d60;
+ border-radius:15px;
+ padding:22px;
+ margin:20px 0;
+}
+
+h2{color:#00baff}
+
+.warning{
+ background:#332710;
+ border-right:4px solid #ffbd35;
+ padding:14px;
+ border-radius:8px;
+}
+
+.info{
+ background:#082b3e;
+ border-right:4px solid #00baff;
+ padding:14px;
+ border-radius:8px;
+}
+
+code{
+ background:#07101e;
+ padding:3px 7px;
+ border-radius:5px;
+ color:#55d8ff;
+ direction:ltr;
+ display:inline-block;
+}
+
+.btn{
+ display:inline-block;
+ background:#008ed0;
+ color:white;
+ padding:10px 22px;
+ border-radius:9px;
+ text-decoration:none;
+ margin:6px;
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#8daac5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>PRM PS2 GAMING</h1>
+<p>آموزش کاور بازی‌های پلی‌استیشن ۲ در OPL</p>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h2>۱. کاور بازی چیست؟</h2>
+<p>
+کاور تصویر جلد بازی است که در فهرست بازی‌های OPL نمایش داده
+می‌شود. با فعال کردن این قابلیت می‌توانید بازی‌ها را راحت‌تر
+از روی تصویر جلدشان تشخیص دهید.
+</p>
+</div>
+
+<div class="card">
+<h2>۲. وسایل مورد نیاز</h2>
+<ul>
+<li>کنسول PS2 دارای OPL</li>
+<li>فلش USB یا دستگاه ذخیره‌سازی بازی‌ها</li>
+<li>کامپیوتر</li>
+<li>تصاویر کاور بازی‌ها</li>
+<li>شناسه دقیق هر بازی (Game ID)</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>۳. ساختار پوشه ART</h2>
+<p>
+در دستگاهی که بازی‌ها از آن اجرا می‌شوند، پوشه‌ای با نام
+زیر قرار می‌گیرد:
+</p>
+<code>ART</code>
+<p>
+تصاویر کاورها باید داخل این پوشه قرار بگیرند.
+</p>
+<div class="info">
+اگر بازی‌ها را از USB اجرا می‌کنید، پوشه ART را در ریشه
+همان فلش قرار دهید.
+</div>
+</div>
+
+<div class="card">
+<h2>۴. پیدا کردن شناسه بازی</h2>
+<p>
+هر بازی یک شناسه مخصوص دارد. برای مثال:
+</p>
+<ul>
+<li><code>BLES-55676</code></li>
+<li><code>SLES_544.39</code></li>
+</ul>
+<p>
+شناسه را از اطلاعات معتبر بازی یا مشخصات دیسک بررسی کنید.
+در نام‌گذاری تصویر باید شناسه مطابق فرمتی باشد که OPL
+برای همان بازی نمایش می‌دهد.
+</p>
+</div>
+
+<div class="card">
+<h2>۵. نام‌گذاری تصویر کاور</h2>
+<p>
+نام فایل کاور باید از شناسه بازی و پسوند مخصوص کاور ساخته شود.
+برای نمونه:
+</p>
+<code>SLES_544.39_COV.jpg</code>
+<p>
+فرمت‌های JPG و PNG برای کاور جلو در نسخه‌های متداول OPL
+پشتیبانی می‌شوند.
+</p>
+<div class="warning">
+شناسه و پسوند باید دقیق باشند. اگر نام فایل اشتباه باشد،
+ممکن است کاور نمایش داده نشود.
+</div>
+</div>
+
+<div class="card">
+<h2>۶. فعال کردن نمایش کاورها در OPL</h2>
+<ol>
+<li>برنامه OPL را باز کنید.</li>
+<li>وارد بخش Settings شوید.</li>
+<li>گزینه Display Settings را پیدا کنید.</li>
+<li>گزینه Enable Cover Art را روی ON قرار دهید.</li>
+<li>تنظیمات را ذخیره کنید.</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>۷. بررسی نمایش کاورها</h2>
+<p>
+پس از فعال کردن نمایش کاورها، به فهرست بازی‌ها برگردید.
+اگر پوشه ART و نام تصاویر درست باشند، کاور بازی‌های سازگار
+نمایش داده می‌شود.
+</p>
+</div>
+
+<div class="card">
+<h2>۸. مشکلات رایج</h2>
+<ul>
+<li>کاور نمایش داده نمی‌شود: نام فایل و Game ID را بررسی کنید.</li>
+<li>تصویر اشتباه است: شناسه بازی را دوباره بررسی کنید.</li>
+<li>هیچ کاوری دیده نمی‌شود: گزینه Enable Cover Art را بررسی کنید.</li>
+<li>بعضی کاورها نمایش داده نمی‌شوند: پوشه ART را روی دستگاه اجرای بازی بررسی کنید.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>۹. منبع راهنمای OPL</h2>
+<p>
+برای مشاهده راهنمای ساختار پوشه‌ها و تصاویر هنری OPL:
+</p>
+<a class="btn" href="https://www.ps2homebrew.org/Open-PS2-Loader-User-Guide/art.html" target="_blank" rel="noopener">
+راهنمای رسمی تصاویر OPL
+</a>
+</div>
+
+<div class="card">
+<h2>۱۰. صفحات مرتبط</h2>
+<a class="btn" href="./opl.html">آموزش OPL</a>
+<a class="btn" href="./usb-games.html">انتقال بازی‌ها</a>
+<a class="btn" href="./freemcboot.html">آموزش Free McBoot</a>
+<a class="btn" href="./tutorial.html">صفحه آموزش اصلی</a>
+<a class="btn" href="./index.html">صفحه اصلی سایت</a>
+</div>
+
+</main>
+
+<footer>
+تهیه شده توسط پرهام ❤️
+<br>
+PRM PS2 GAMING
+</footer>
+
+</body>
+</html>
