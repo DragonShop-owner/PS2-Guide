@@ -1,0 +1,119 @@
+
+name: PRM PS2 Website Deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+
+    steps:
+      - name: Create maintenance page
+        run: |
+          mkdir -p maintenance
+          cat > maintenance/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="fa" dir="rtl">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>در حال به‌روزرسانی | PRM PS2</title>
+            <style>
+              * { box-sizing: border-box; }
+              body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                padding: 20px;
+                background: #050b18;
+                color: white;
+                font-family: Tahoma, sans-serif;
+              }
+              .box {
+                max-width: 550px;
+                width: 100%;
+                padding: 40px 25px;
+                border: 1px solid #078bd3;
+                border-radius: 20px;
+                background: #0c1930;
+                box-shadow: 0 0 30px #008cff33;
+              }
+              h1 { color: #35bdff; }
+              p { color: #c6def2; line-height: 2; }
+              .loader {
+                width: 48px;
+                height: 48px;
+                margin: 25px auto;
+                border: 5px solid #193c5c;
+                border-top-color: #35bdff;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+              }
+              @keyframes spin {
+                to { transform: rotate(360deg); }
+              }
+            </style>
+          </head>
+          <body>
+            <div class="box">
+              <h1>🎮 PRM PS2 GAMING</h1>
+              <div class="loader"></div>
+              <h2>سایت در حال به‌روزرسانی است</h2>
+              <p>لطفاً چند لحظه صبر کنید.</p>
+              <p>به‌زودی با امکانات جدید برمی‌گردیم.</p>
+              <small>By Parham</small>
+            </div>
+          </body>
+          </html>
+          EOF
+
+      - name: Upload maintenance page
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-maintenance
+          path: maintenance
+
+      - name: Publish maintenance page
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-maintenance
+
+  publish:
+    needs: maintenance
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+
+    steps:
+      - name: Download website files
+        uses: actions/checkout@v4
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-site
+          path: .
+
+      - name: Publish main website
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-site
