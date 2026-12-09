@@ -2,142 +2,91 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>معرفی کنسول PS2 | PRM PS2 GAMING</title>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    <script src="effects.js" defer></script>
-    body {
-      margin: 0;
-      font-family: 'Vazirmatn', sans-serif;
-      background: #070d18;
-      color: #fff;
-    }
-    header {
-      text-align: center;
-      padding: 35px 15px;
-      background: linear-gradient(135deg, #071b36, #003c70);
-      border-bottom: 2px solid #00aaff;
-    }
-    header h1 {
-      color: #27baff;
-      margin: 0 0 10px;
-      font-size: 30px;
-    }
-    header p { color: #c9eaff; }
-    .container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 25px 15px;
-    }
-    .console {
-      background: #101c2d;
-      border: 1px solid #164d78;
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 30px;
-      box-shadow: 0 5px 25px #001b35;
-    }
-    .console img {
-      display: block;
-      width: 100%;
-      max-height: 420px;
-      object-fit: contain;
-      background: #050a12;
-      padding: 15px;
-    }
-    .info { padding: 20px; }
-    .info h2 { color: #29baff; margin-top: 0; }
-    .info p { line-height: 2; color: #d6e8f7; }
-    .tag {
-      display: inline-block;
-      background: #06365b;
-      color: #5acaff;
-      padding: 6px 12px;
-      border-radius: 20px;
-      margin-bottom: 10px;
-      font-size: 13px;
-    }
-    .my-console {
-      background: linear-gradient(135deg, #092b4b, #101c2d);
-      border: 1px solid #00aaff;
-      padding: 22px;
-      border-radius: 18px;
-      line-height: 2.2;
-      margin-top: 35px;
-    }
-    .my-console h2 { color: #35bdff; }
-    .back {
-      display: inline-block;
-      text-decoration: none;
-      color: white;
-      background: #087ac0;
-      padding: 11px 22px;
-      border-radius: 10px;
-      margin: 10px 0 25px;
-    }
-    footer {
-      text-align: center;
-      padding: 22px;
-      color: #8ba9c4;
-      border-top: 1px solid #17334d;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معرفی کنسول PS2 | PRM PS2 GAMING</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header>
-  <h1>معرفی کنسول PlayStation 2</h1>
-  <p>آشنایی با مدل‌های FAT و SLIM</p>
+  <a class="logo" href="index.html">🎮 PRM PS2 GAMING</a>
+  <nav>
+    <a href="index.html">خانه</a>
+    <a href="news.html">📰 اخبار PS2</a>
+    <a href="games.html">گالری بازی‌ها</a>
+    <a href="opl.html">آموزش OPL</a>
+  </nav>
 </header>
+
+<section class="hero">
+  <h1>🎮 معرفی کنسول PlayStation 2</h1>
+  <p>آشنایی با مدل‌های FAT و SLIM</p>
+</section>
 
 <main class="container">
 
-  <a class="back" href="index.html">بازگشت به صفحه اصلی</a>
+  <section class="card">
+    <span class="tag">مدل بزرگ‌تر</span>
+    <h2>PlayStation 2 FAT</h2>
 
-  <section class="console">
-    <img src="images/ps2-fat.jpg" alt="کنسول پلی استیشن ۲ مدل FAT">
-    <div class="info">
-      <span class="tag">مدل بزرگ‌تر</span>
-      <h2>PlayStation 2 FAT</h2>
-      <p>
-        مدل FAT نسخه بزرگ‌تر کنسول پلی استیشن ۲ است.
-        این مدل طراحی ضخیم‌تری دارد و از قابلیت نصب هارد داخلی
-        در برخی نسخه‌ها پشتیبانی می‌کند.
-      </p>
-    </div>
-  </section>
+    <img
+      src="images/ps2-fat.jpg"
+      alt="کنسول پلی استیشن ۲ مدل FAT"
+      loading="lazy"
+      style="display:block;width:100%;max-height:420px;object-fit:contain;border-radius:15px;background:#050a12;padding:15px;"
+    >
 
-  <section class="console">
-    <img src="images/ps2-slim.jpg" alt="کنسول پلی استیشن ۲ مدل SLIM">
-    <div class="info">
-      <span class="tag">مدل باریک</span>
-      <h2>PlayStation 2 SLIM</h2>
-      <p>
-        مدل SLIM کوچک‌تر و سبک‌تر از مدل FAT است.
-        طراحی جمع‌وجور آن باعث شده فضای کمتری اشغال کند.
-      </p>
-    </div>
-  </section>
-
-  <section class="my-console">
-    <h2>مشخصات کنسول من</h2>
     <p>
-      مدل دستگاه: PS2 Slim SCPH-70004<br>
-      کارت حافظه: 8MB<br>
-      فلش: 64GB با فرمت FAT32<br>
-      برنامه اجرای بازی: OPL 1.1.0<br>
-      سیستم: Free McBoot
+      مدل FAT نسخه بزرگ‌تر کنسول پلی استیشن ۲ است.
+      این مدل طراحی ضخیم‌تری دارد و از قابلیت نصب هارد داخلی
+      در برخی نسخه‌ها پشتیبانی می‌کند.
     </p>
+  </section>
+
+  <section class="card">
+    <span class="tag">مدل باریک</span>
+    <h2>PlayStation 2 SLIM</h2>
+
+    <img
+      src="images/ps2-slim.jpg"
+      alt="کنسول پلی استیشن ۲ مدل SLIM"
+      loading="lazy"
+      style="display:block;width:100%;max-height:420px;object-fit:contain;border-radius:15px;background:#050a12;padding:15px;"
+    >
+
+    <p>
+      مدل SLIM کوچک‌تر و سبک‌تر از مدل FAT است.
+      طراحی جمع‌وجور آن باعث شده فضای کمتری اشغال کند.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>⚙️ مشخصات کنسول من</h2>
+
+    <div class="notice">
+      <p>مدل دستگاه: PS2 Slim SCPH-70004</p>
+      <p>کارت حافظه: 8MB</p>
+      <p>فلش: 64GB با فرمت FAT32</p>
+      <p>برنامه اجرای بازی: OPL 1.1.0</p>
+      <p>سیستم: Free McBoot</p>
+    </div>
+  </section>
+
+  <section class="card" style="text-align:center">
+    <h2>PRM PS2 GAMING</h2>
+    <p>راهنمای جامع پلی استیشن ۲</p>
+    <a href="index.html" class="btn">بازگشت به صفحه اصلی</a>
   </section>
 
 </main>
 
 <footer>
-  PRM PS2 GAMING | تهیه شده توسط پرهام
+  <strong>PRM PS2 GAMING</strong>
+  <p>تهیه شده توسط پرهام</p>
 </footer>
 
+<script src="effects.js" defer></script>
 </body>
 </html>
