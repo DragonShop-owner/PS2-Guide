@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRM PS2 GAMING | آموزش پلی استیشن ۲</title>
+<meta name="description" content="آموزش کامل فلش خور کردن PS2، نصب Free McBoot، OPL و انتقال بازی‌ها">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#050914;
+  --panel:#0c1930;
+  --blue:#087bff;
+  --cyan:#00c8ff;
+  --white:#fff;
+  --muted:#a9bad3;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Vazirmatn',sans-serif;
+  line-height:1.9;
+}
+a {color:inherit;text-decoration:none}
+header {
+  position:sticky;top:0;z-index:10;
+  background:#050914ed;
+  border-bottom:1px solid #16345c;
+  backdrop-filter:blur(15px);
+}
+.nav {
+  max-width:1100px;margin:auto;padding:14px 20px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+}
+.logo {font-size:21px;font-weight:900;color:var(--cyan)}
+nav {display:flex;gap:20px;flex-wrap:wrap}
+nav a {font-size:13px;color:var(--muted)}
+nav a:hover {color:var(--cyan)}
+.hero {
+  text-align:center;padding:95px 20px 85px;
+  background:radial-gradient(ellipse at 50% 20%,#0755a755,transparent 65%);
+}
+.tag {
+  display:inline-block;padding:5px 16px;
+  border:1px solid #087bff88;border-radius:30px;
+  color:var(--cyan);font-size:12px;
+}
+.hero h1 {font-size:clamp(35px,7vw,65px);font-weight:900;margin-top:18px}
+.hero h1 span {color:var(--blue)}
+.hero p {color:var(--muted);max-width:600px;margin:12px auto 25px}
+.btn {
+  display:inline-block;background:linear-gradient(90deg,#087bff,#00aaff);
+  color:white;padding:11px 25px;border-radius:12px;
+  font-weight:700;box-shadow:0 0 25px #087bff55;
+  transition:.2s;
+}
+.btn:hover {transform:translateY(-3px);box-shadow:0 0 32px #087bff99}
+section {max-width:1100px;margin:auto;padding:55px 20px}
+.section-title {text-align:center;margin-bottom:30px}
+.section-title h2 {font-size:27px}
+.section-title p {color:var(--muted);font-size:13px}
+.grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:17px;
+}
+.card {
+  background:linear-gradient(145deg,#10213b,#091326);
+  border:1px solid #19385e;border-radius:17px;
+  padding:22px;transition:.25s;
+}
+.card:hover {transform:translateY(-5px);border-color:var(--blue);box-shadow:0 8px 30px #087bff22}
+.card .icon {font-size:30px}
+.card h3 {font-size:17px;margin:8px 0}
+.card p {font-size:13px;color:var(--muted);margin-bottom:13px}
+.card a {color:var(--cyan);font-size:13px;font-weight:700}
+.notice {
+  background:#0b1c34;border-right:4px solid var(--blue);
+  border-radius:12px;padding:20px;color:var(--muted);
+}
+.download {
+  text-align:center;background:linear-gradient(120deg,#0c2343,#081225);
+  border:1px solid #174b81;border-radius:20px;padding:35px 20px;
+}
+.download h2 {margin-bottom:10px}
+.download p {color:var(--muted);font-size:14px;margin-bottom:20px}
+footer {
+  text-align:center;border-top:1px solid #183253;
+  padding:25px 15px;color:var(--muted);font-size:13px;
+}
+footer strong {color:var(--cyan)}
+@media(max-width:600px) {
+  .nav {justify-content:center}
+  nav {justify-content:center;gap:13px}
+  .hero {padding:65px 18px}
+  section {padding:40px 17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">🎮 PRM PS2</div>
+    <nav>
+      <a href="#home">خانه</a>
+      <a href="#tutorials">آموزش‌ها</a>
+      <a href="#files">فایل‌ها</a>
+      <a href="#about">درباره ما</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="home">
+  <span class="tag">PLAYSTATION 2 COMPLETE GUIDE</span>
+  <h1>PRM <span>PS2</span> GAMING</h1>
+  <p>آموزش جامع فلش‌خور کردن پلی‌استیشن ۲، نصب برنامه‌ها، اجرای بازی‌ها و شخصی‌سازی منوی کنسول.</p>
+  <a class="btn" href="#tutorials">شروع آموزش ←</a>
+</div>
+
+<section id="tutorials">
+  <div class="section-title">
+    <h2>آموزش‌های PS2</h2>
+    <p>تمام مراحل را قدم‌به‌قدم یاد بگیر.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="icon">💾</div>
+      <h3>Free McBoot</h3>
+      <p>آشنایی با Free McBoot و روش نصب آن روی مموری کارت.</p>
+      <a href="#files">مشاهده فایل‌ها ←</a>
+    </article>
+    <article class="card">
+      <div class="icon">🎮</div>
+      <h3>نصب OPL</h3>
+      <p>آموزش اجرای Open PS2 Loader و تنظیمات اولیه آن.</p>
+      <a href="#files">مشاهده فایل‌ها ←</a>
+    </article>
+    <article class="card">
+      <div class="icon">📀</div>
+      <h3>انتقال بازی‌ها</h3>
+      <p>آموزش آماده‌سازی فلش و انتقال بازی‌ها به پوشه‌های مناسب.</p>
+      <a href="#files">مشاهده فایل‌ها ←</a>
+    </article>
+    <article class="card">
+      <div class="icon">🖥️</div>
+      <h3>OPL Manager</h3>
+      <p>مدیریت بازی‌ها و سازمان‌دهی اطلاعات و تصاویر کاورها.</p>
+      <a href="#files">مشاهده فایل‌ها ←</a>
+    </article>
+    <article class="card">
+      <div class="icon">🖼️</div>
+      <h3>کاور بازی‌ها</h3>
+      <p>آشنایی با تصاویر کاورها و نمایش آن‌ها در OPL.</p>
+      <a href="#files">مشاهده فایل‌ها ←</a>
+    </article>
+    <article class="card">
+      <div class="icon">🎨</div>
+      <h3>تغییر تم OPL</h3>
+      <p>آموزش نصب تم و شخصی‌سازی ظاهر برنامه.</p>
+      <a href="#files">مشاهده فایل‌ها ←</a>
+    </article>
+    <article class="card">
+      <div class="icon">🔧</div>
+      <h3>رفع مشکلات</h3>
+      <p>بررسی خطاهای رایج در اجرای بازی‌ها و برنامه‌ها.</p>
+      <a href="#files">مشاهده فایل‌ها ←</a>
+    </article>
+    <article class="card">
+      <div class="icon">📚</div>
+      <h3>مدل‌های PS2</h3>
+      <p>آشنایی با مدل‌های FAT و SLIM و تفاوت‌های آن‌ها.</p>
+      <a href="#about">اطلاعات بیشتر ←</a>
+    </article>
+  </div>
+</section>
+
+<section id="files">
+  <div class="download">
+    <div class="icon">📁</div>
+    <h2>مجموعه فایل‌های آموزشی</h2>
+    <p>فایل‌های موردنیاز آموزش در پوشه‌ای با نام «فلش خور کردن ps2» قرار دارند.</p>
+    <div class="notice">
+      برای دریافت فایل‌ها، پوشه مجموعه را در بخش فایل‌های مخزن قرار بده و لینک آن را در این قسمت اضافه کن.
+    </div>
+    <br>
+    <a class="btn" href="https://github.com/" target="_blank">ورود به GitHub</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title">
+    <h2>درباره این سایت</h2>
+    <p>راهنمای ساده و کاربردی برای علاقه‌مندان پلی‌استیشن ۲</p>
+  </div>
+  <div class="notice">
+    این سایت با هدف آموزش فلش‌خور کردن PS2، راه‌اندازی OPL،
+    انتقال بازی‌ها و آشنایی با امکانات این کنسول ساخته شده است.
+    <br><br>
+    آموزش‌ها برای مدل‌های مختلف FAT و SLIM ارائه می‌شوند؛
+    البته سازگاری روش‌ها به مدل و نسخه دستگاه بستگی دارد.
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>PRM PS2 GAMING</div>
+  <div>طراحی و تهیه شده توسط <strong>پرهام</strong> ❤️</div>
+  <div>© 2026 All Rights Reserved</div>
+</footer>
+
+</body>
+</html>
