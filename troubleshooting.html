@@ -2,231 +2,213 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>رفع مشکلات PS2 و OPL | PRM PS2 GAMING</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
+  <title>رفع مشکلات PS2 و OPL | PRM PS2 GAMING</title>
 
-*{box-sizing:border-box}
-<script src="effects.js" defer></script>
-body{
- margin:0;
- font-family:Vazirmatn,sans-serif;
- background:#050b18;
- color:#eaf5ff;
- line-height:2;
-}
-
-header{
- background:#08172b;
- border-bottom:2px solid #00aaff;
- padding:25px;
- text-align:center;
-}
-
-header h1{color:#00baff;margin:0}
-
-.container{
- max-width:950px;
- margin:auto;
- padding:22px;
-}
-
-.card{
- background:#0b1b31;
- border:1px solid #123d60;
- border-radius:15px;
- padding:22px;
- margin:20px 0;
-}
-
-h2{color:#00baff}
-
-.warning{
- background:#332710;
- border-right:4px solid #ffbd35;
- padding:14px;
- border-radius:8px;
-}
-
-.info{
- background:#082b3e;
- border-right:4px solid #00baff;
- padding:14px;
- border-radius:8px;
-}
-
-code{
- background:#07101e;
- padding:3px 7px;
- border-radius:5px;
- color:#55d8ff;
- direction:ltr;
- display:inline-block;
-}
-
-.btn{
- display:inline-block;
- background:#008ed0;
- color:white;
- padding:10px 22px;
- border-radius:9px;
- text-decoration:none;
- margin:6px;
-}
-
-footer{
- text-align:center;
- padding:25px;
- color:#8daac5;
-}
-</style>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
 <header>
-<h1>PRM PS2 GAMING</h1>
-<p>راهنمای رفع مشکلات پلی‌استیشن ۲ و OPL</p>
+  <h1>PRM PS2 GAMING</h1>
+  <p>راهنمای رفع مشکلات پلی‌استیشن ۲ و OPL</p>
+
+  <nav>
+    <a href="./index.html">خانه</a>
+    <a href="./tutorial.html">آموزش‌ها</a>
+    <a href="./games.html">بازی‌ها</a>
+    <a href="./opl.html">آموزش OPL</a>
+    <a href="./news.html">اخبار PS2</a>
+  </nav>
 </header>
 
 <main class="container">
 
-<div class="card">
-<h2>۱. مقدمه</h2>
-<p>
-در این صفحه مشکلات رایج مربوط به اجرای بازی‌ها،
-فلش USB، برنامه OPL، کاورها و Free McBoot را بررسی می‌کنیم.
-</p>
-</div>
+  <section class="hero">
+    <h2>مرکز رفع مشکلات PS2</h2>
+    <p>
+      راهنمای بررسی و حل مشکلات رایج پلی‌استیشن ۲،
+      اجرای بازی‌ها، فلش USB، برنامه OPL و Free McBoot.
+    </p>
+  </section>
 
-<div class="card">
-<h2>۲. بازی‌ها در OPL نمایش داده نمی‌شوند</h2>
-<ul>
-<li>فرمت فلش را بررسی کنید.</li>
-<li>ساختار پوشه‌های بازی را بررسی کنید.</li>
-<li>مطمئن شوید USB Device در تنظیمات OPL فعال است.</li>
-<li>سلامت فایل بازی را بررسی کنید.</li>
-</ul>
-<div class="info">
-در تنظیمات OPL، گزینه USB Device Start Mode باید روی
-Manual یا Automatic باشد.
-</div>
-</div>
+  <section class="card">
+    <h2>۱. مقدمه</h2>
+    <p>
+      در این صفحه مشکلات رایج مربوط به اجرای بازی‌ها،
+      فلش USB، برنامه OPL، کاورها و Free McBoot را بررسی می‌کنیم.
+    </p>
+  </section>
 
-<div class="card">
-<h2>۳. بازی اجرا نمی‌شود</h2>
-<ul>
-<li>ممکن است فایل بازی ناقص یا خراب باشد.</li>
-<li>ممکن است بازی با نسخه OPL سازگار نباشد.</li>
-<li>شناسه بازی را بررسی کنید.</li>
-<li>تنظیمات اختصاصی بازی را به حالت پیش‌فرض برگردانید.</li>
-</ul>
-</div>
+  <section class="card">
+    <h2>۲. بازی‌ها در OPL نمایش داده نمی‌شوند</h2>
+    <ul>
+      <li>فرمت فلش را بررسی کنید.</li>
+      <li>ساختار پوشه‌های بازی را بررسی کنید.</li>
+      <li>مطمئن شوید USB Device در تنظیمات OPL فعال است.</li>
+      <li>سلامت فایل بازی را بررسی کنید.</li>
+    </ul>
 
-<div class="card">
-<h2>۴. صفحه سفید هنگام اجرای بازی</h2>
-<p>
-صفحه سفید می‌تواند نشانه مشکل در فایل بازی یا بارگذاری
-برنامه اصلی بازی باشد.
-</p>
-<ul>
-<li>سلامت فایل ISO را بررسی کنید.</li>
-<li>از سالم بودن نسخه بازی مطمئن شوید.</li>
-<li>سازگاری بازی با OPL را بررسی کنید.</li>
-</ul>
-</div>
+    <div class="info">
+      حالت شروع USB را در تنظیمات OPL بررسی کنید.
+      نام و گزینه‌های دقیق ممکن است با نسخه OPL متفاوت باشند.
+    </div>
 
-<div class="card">
-<h2>۵. OPL باز نمی‌شود یا روی لوگو می‌ماند</h2>
-<ul>
-<li>سازگاری نسخه OPL را بررسی کنید.</li>
-<li>از سالم بودن فایل اجرایی مطمئن شوید.</li>
-<li>ممکن است فایل تنظیمات قدیمی با نسخه جدید سازگار نباشد.</li>
-</ul>
-<div class="warning">
-قبل از تغییر یا حذف فایل‌های تنظیمات، از اطلاعات مهم
-مموری کارت و فلش پشتیبان بگیرید.
-</div>
-</div>
+    <a class="btn" href="./usb-games.html">آموزش انتقال بازی‌ها</a>
+  </section>
 
-<div class="card">
-<h2>۶. کاور بازی نمایش داده نمی‌شود</h2>
-<ul>
-<li>نام فایل تصویر را بررسی کنید.</li>
-<li>شناسه بازی باید درست باشد.</li>
-<li>پوشه ART باید در مسیر مناسب قرار داشته باشد.</li>
-<li>گزینه Enable Cover Art را فعال کنید.</li>
-</ul>
-<a class="btn" href="./covers.html">آموزش کامل کاورها</a>
-</div>
+  <section class="card">
+    <h2>۳. بازی اجرا نمی‌شود</h2>
+    <ul>
+      <li>ممکن است فایل بازی ناقص یا خراب باشد.</li>
+      <li>ممکن است بازی با نسخه OPL سازگار نباشد.</li>
+      <li>شناسه بازی را بررسی کنید.</li>
+      <li>تنظیمات اختصاصی بازی را به حالت پیش‌فرض برگردانید.</li>
+    </ul>
+  </section>
 
-<div class="card">
-<h2>۷. تم OPL نمایش داده نمی‌شود</h2>
-<ul>
-<li>ساختار پوشه THM را بررسی کنید.</li>
-<li>از سازگاری تم با نسخه OPL مطمئن شوید.</li>
-<li>فایل‌های تم باید کامل استخراج شده باشند.</li>
-</ul>
-<a class="btn" href="./themes.html">آموزش نصب تم</a>
-</div>
+  <section class="card">
+    <h2>۴. صفحه سفید هنگام اجرای بازی</h2>
+    <p>
+      صفحه سفید می‌تواند نشانه مشکل در فایل بازی یا بارگذاری
+      برنامه اصلی بازی باشد.
+    </p>
 
-<div class="card">
-<h2>۸. فلش USB شناسایی نمی‌شود</h2>
-<ul>
-<li>اتصال فلش را بررسی کنید.</li>
-<li>از سالم بودن فلش مطمئن شوید.</li>
-<li>فرمت و پارتیشن‌بندی فلش را بررسی کنید.</li>
-<li>سازگاری فلش با کنسول را بررسی کنید.</li>
-</ul>
-<div class="warning">
-قبل از فرمت کردن فلش، از اطلاعات آن پشتیبان بگیرید.
-</div>
-</div>
+    <ul>
+      <li>سلامت فایل ISO را بررسی کنید.</li>
+      <li>از سالم بودن نسخه بازی مطمئن شوید.</li>
+      <li>سازگاری بازی با OPL را بررسی کنید.</li>
+    </ul>
+  </section>
 
-<div class="card">
-<h2>۹. مشکل در Free McBoot</h2>
-<ul>
-<li>سازگاری مدل کنسول را بررسی کنید.</li>
-<li>سلامت مموری کارت را بررسی کنید.</li>
-<li>مطمئن شوید نصب‌کننده با مدل دستگاه سازگار است.</li>
-</ul>
-<a class="btn" href="./freemcboot.html">آموزش Free McBoot</a>
-</div>
+  <section class="card">
+    <h2>۵. OPL باز نمی‌شود یا روی لوگو می‌ماند</h2>
+    <ul>
+      <li>سازگاری نسخه OPL را بررسی کنید.</li>
+      <li>از سالم بودن فایل اجرایی مطمئن شوید.</li>
+      <li>ممکن است فایل تنظیمات قدیمی با نسخه جدید سازگار نباشد.</li>
+    </ul>
 
-<div class="card">
-<h2>۱۰. کندی اجرای بازی از USB</h2>
-<p>
-درگاه USB پلی‌استیشن ۲ محدودیت سرعت دارد و ممکن است
-بعضی بازی‌ها از طریق USB کندتر بارگذاری شوند.
-این موضوع همیشه نشانه خرابی فلش نیست.
-</p>
-</div>
+    <div class="warning">
+      قبل از تغییر یا حذف فایل‌های تنظیمات، از اطلاعات مهم
+      مموری کارت و فلش پشتیبان بگیرید.
+    </div>
+  </section>
 
-<div class="card">
-<h2>۱۱. راهنمای بیشتر</h2>
-<a class="btn" href="./opl.html">آموزش OPL</a>
-<a class="btn" href="./usb-games.html">انتقال بازی‌ها</a>
-<a class="btn" href="./covers.html">کاور بازی‌ها</a>
-<a class="btn" href="./themes.html">تم OPL</a>
-<a class="btn" href="./freemcboot.html">Free McBoot</a>
-</div>
+  <section class="card">
+    <h2>۶. کاور بازی نمایش داده نمی‌شود</h2>
+    <ul>
+      <li>نام فایل تصویر را بررسی کنید.</li>
+      <li>شناسه بازی باید درست باشد.</li>
+      <li>پوشه ART باید در مسیر مناسب قرار داشته باشد.</li>
+      <li>تنظیمات نمایش کاور را در نسخه OPL خود بررسی کنید.</li>
+    </ul>
 
-<div class="card">
-<h2>۱۲. بازگشت به سایت</h2>
-<a class="btn" href="./tutorial.html">صفحه آموزش اصلی</a>
-<a class="btn" href="./index.html">صفحه اصلی سایت</a>
-</div>
+    <a class="btn" href="./covers.html">آموزش کامل کاورها</a>
+  </section>
+
+  <section class="card">
+    <h2>۷. تم OPL نمایش داده نمی‌شود</h2>
+    <ul>
+      <li>ساختار پوشه THM را بررسی کنید.</li>
+      <li>از سازگاری تم با نسخه OPL مطمئن شوید.</li>
+      <li>فایل‌های تم باید کامل استخراج شده باشند.</li>
+    </ul>
+
+    <a class="btn" href="./themes.html">آموزش نصب تم</a>
+  </section>
+
+  <section class="card">
+    <h2>۸. فلش USB شناسایی نمی‌شود</h2>
+    <ul>
+      <li>اتصال فلش را بررسی کنید.</li>
+      <li>از سالم بودن فلش مطمئن شوید.</li>
+      <li>فرمت و پارتیشن‌بندی فلش را بررسی کنید.</li>
+      <li>سازگاری فلش با کنسول را بررسی کنید.</li>
+    </ul>
+
+    <div class="warning">
+      قبل از فرمت کردن فلش، از اطلاعات آن پشتیبان بگیرید؛
+      فرمت کردن باعث پاک شدن اطلاعات می‌شود.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>۹. مشکل در Free McBoot</h2>
+    <ul>
+      <li>سازگاری مدل کنسول را بررسی کنید.</li>
+      <li>سلامت مموری کارت را بررسی کنید.</li>
+      <li>مطمئن شوید نصب‌کننده با مدل دستگاه سازگار است.</li>
+    </ul>
+
+    <a class="btn" href="./freemcboot.html">آموزش Free McBoot</a>
+  </section>
+
+  <section class="card">
+    <h2>۱۰. کندی اجرای بازی از USB</h2>
+    <p>
+      درگاه USB پلی‌استیشن ۲ محدودیت سرعت دارد و ممکن است
+      بعضی بازی‌ها از طریق USB کندتر بارگذاری شوند.
+      این موضوع همیشه نشانه خرابی فلش نیست.
+    </p>
+
+    <div class="info">
+      سرعت بارگذاری به نوع بازی، فایل‌ها و شرایط دستگاه ذخیره‌سازی
+      نیز بستگی دارد.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>۱۱. راهنمای بیشتر</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>آموزش OPL</h3>
+        <a class="btn" href="./opl.html">مشاهده</a>
+      </div>
+
+      <div class="card">
+        <h3>انتقال بازی‌ها</h3>
+        <a class="btn" href="./usb-games.html">مشاهده</a>
+      </div>
+
+      <div class="card">
+        <h3>کاور بازی‌ها</h3>
+        <a class="btn" href="./covers.html">مشاهده</a>
+      </div>
+
+      <div class="card">
+        <h3>تم OPL</h3>
+        <a class="btn" href="./themes.html">مشاهده</a>
+      </div>
+
+      <div class="card">
+        <h3>Free McBoot</h3>
+        <a class="btn" href="./freemcboot.html">مشاهده</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>۱۲. بازگشت به سایت</h2>
+    <a class="btn" href="./tutorial.html">صفحه آموزش اصلی</a>
+    <a class="btn" href="./index.html">صفحه اصلی سایت</a>
+  </section>
 
 </main>
 
 <footer>
-تهیه شده توسط پرهام ❤️
-<br>
-PRM PS2 GAMING
+  <p>تهیه شده توسط پرهام ❤️</p>
+  <p>PRM PS2 GAMING</p>
 </footer>
+
+<script src="effects.js" defer></script>
 
 </body>
 </html>
