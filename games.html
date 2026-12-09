@@ -2,235 +2,308 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>گالری بازی‌های PS2 | PRM</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گالری بازی‌های PS2 | PRM PS2 GAMING</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-*{box-sizing:border-box}
-<script src="effects.js" defer></script>
-body{
- margin:0;
- font-family:Vazirmatn,sans-serif;
- background:#050b18;
- color:white;
-}
+  <style>
+    .games-hero {
+      text-align: center;
+      padding: 45px 20px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #07152d, #06365c, #07152d);
+      margin-bottom: 30px;
+      box-shadow: 0 0 30px #008cff18;
+    }
 
-header{
- text-align:center;
- padding:35px 15px;
- background:linear-gradient(135deg,#07152c,#003b75);
- border-bottom:2px solid #00aaff;
-}
+    .games-hero h1 {
+      color: var(--cyan);
+      font-size: clamp(26px, 5vw, 38px);
+      margin: 0 0 12px;
+    }
 
-header h1{
- color:#35bdff;
- margin:0 0 10px;
-}
+    .games-hero p {
+      color: var(--muted);
+      line-height: 2;
+      margin: 0;
+    }
 
-nav{
- text-align:center;
- padding:18px;
- background:#081426;
-}
+    .games-info {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 30px;
+    }
 
-nav a{
- color:#55caff;
- text-decoration:none;
- margin:8px;
-}
+    .games-info span {
+      background: #0c1930;
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
 
-.container{
- max-width:1150px;
- margin:auto;
- padding:20px;
-}
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 22px;
+      margin-top: 25px;
+    }
 
-.intro{
- text-align:center;
- margin:25px 0 35px;
-}
+    .game-card {
+      background: linear-gradient(145deg, #101f36, #091426);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      overflow: hidden;
+      text-align: center;
+      transition: .25s;
+      box-shadow: 0 8px 25px #0003;
+    }
 
-.intro h2{
- color:#27baff;
-}
+    .game-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px #008cff33;
+    }
 
-.games{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:22px;
-}
+    .game-cover {
+      width: 100%;
+      height: 260px;
+      object-fit: contain;
+      display: block;
+      background: #101e33;
+      padding: 8px;
+    }
 
-.game{
- background:#0c1930;
- border:1px solid #087fc4;
- border-radius:15px;
- overflow:hidden;
- text-align:center;
- transition:.25s;
-}
+    .game-content {
+      padding: 14px 12px 18px;
+    }
 
-.game:hover{
- transform:translateY(-6px);
- box-shadow:0 0 20px #008cff77;
-}
+    .game-card h3 {
+      color: var(--cyan);
+      font-size: 17px;
+      margin: 4px 0 12px;
+      min-height: 28px;
+    }
 
-.game img{
- width:100%;
- height:260px;
- object-fit:contain;
- background:#101e33;
-}
+    .game-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 8px 0;
+    }
 
-.game h3{
- color:#4cc8ff;
- margin:14px 5px 8px;
-}
+    .game-id {
+      display: inline-block;
+      background: #06101f;
+      border: 1px solid var(--border);
+      color: #42c4ff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      direction: ltr;
+      font-size: 12px;
+    }
 
-.game p{
- color:#c4d9ed;
- font-size:13px;
-}
+    .games-bottom {
+      text-align: center;
+      margin: 35px 0 10px;
+    }
 
-.game-id{
- display:inline-block;
- background:#06101f;
- border:1px solid #087fc4;
- color:#42c4ff;
- padding:7px 12px;
- border-radius:8px;
- margin:5px 0 18px;
- direction:ltr;
-}
+    .games-bottom p {
+      color: var(--muted);
+      line-height: 2;
+      margin-bottom: 18px;
+    }
 
-.back{
- display:inline-block;
- background:#008de0;
- color:white;
- padding:12px 25px;
- border-radius:10px;
- text-decoration:none;
- margin:35px 0;
-}
+    .games-back {
+      display: inline-block;
+      background: linear-gradient(135deg, #008de0, #0065ad);
+      color: white;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 11px;
+      font-weight: 700;
+      transition: .2s;
+    }
 
-footer{
- text-align:center;
- padding:25px;
- background:#030812;
- color:#8db8d8;
- border-top:1px solid #07558b;
-}
-</style>
+    .games-back:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px #008cff66;
+    }
+
+    @media(max-width:480px) {
+      .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .game-cover {
+        height: 210px;
+      }
+
+      .game-content {
+        padding: 12px 7px 15px;
+      }
+
+      .game-card h3 {
+        font-size: 14px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
- <h1>🎮 PRM PS2 GAMING</h1>
- <p>گالری بازی‌های پلی استیشن ۲</p>
+  <div class="logo">PRM PS2 GAMING</div>
+  <p>گالری بازی‌های خاطره‌انگیز پلی‌استیشن ۲</p>
 </header>
 
 <nav>
- <a href="index.html">صفحه اصلی</a>
- <a href="tutorial.html">آموزش‌ها</a>
+  <a href="index.html">صفحه اصلی</a>
+  <a href="tutorial.html">آموزش‌ها</a>
+  <a href="news.html">اخبار</a>
+  <a href="games.html">گالری بازی‌ها</a>
+  <a href="controller.html">دسته</a>
+  <a href="console.html">کنسول</a>
+  <a href="opl.html">آموزش OPL</a>
 </nav>
 
-<div class="container">
+<main class="container">
 
- <div class="intro">
-  <h2>گالری بازی‌های PS2</h2>
-  <p>مجموعه‌ای از بازی‌های محبوب پلی استیشن ۲</p>
- </div>
+  <section class="games-hero">
+    <h1>🎮 گالری بازی‌های PS2</h1>
+    <p>
+      به مجموعه بازی‌های PRM PS2 GAMING خوش آمدید.
+      کاورها و مشخصات بازی‌های پلی‌استیشن ۲ را مشاهده کنید.
+    </p>
+  </section>
 
- <div class="games">
-
-  <div class="game">
-   <img src="images/games/game1.jpg" alt="PES 2013">
-   <h3>PES 2013</h3>
-   <p>شناسه بازی:</p>
-   <span class="game-id">SLES-55676</span>
+  <div class="games-info">
+    <span>🎮 کنسول: PlayStation 2</span>
+    <span>🕹️ تعداد بازی‌ها: 10</span>
+    <span>💙 By PRM</span>
   </div>
 
-  <div class="game">
-   <img src="images/games/game2.jpg" alt="GTA San Andreas">
-   <h3>GTA San Andreas</h3>
-   <p>شناسه بازی:</p>
-   <span class="game-id">شناسه نامشخص</span>
-  </div>
+  <h2 class="section-title">مجموعه بازی‌ها</h2>
 
-  <div class="game">
-   <img src="images/games/game3.jpg" alt="God of War 2">
-   <h3>God of War 2</h3>
-   <p>شناسه بازی:</p>
-   <span class="game-id">شناسه نامشخص</span>
-  </div>
+  <section class="games-grid">
 
-  <div class="game">
-   <img src="images/games/game4.jpg" alt="NFS Most Wanted">
-   <h3>NFS Most Wanted</h3>
-   <p>شناسه بازی:</p>
-   <span class="game-id">شناسه نامشخص</span>
-  </div>
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game1.jpg" alt="PES 2013">
+      <div class="game-content">
+        <h3>PES 2013</h3>
+        <p>شناسه بازی:</p>
+        <span class="game-id">SLES-55676</span>
+      </div>
+    </article>
 
-  <div class="game">
-   <img src="images/games/game5.jpg" alt="Tekken 5">
-   <h3>Tekken 5</h3>
-   <p>شناسه بازی:</p>
-   <span class="game-id">شناسه نامشخص</span>
-  </div>
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game2.jpg" alt="GTA San Andreas">
+      <div class="game-content">
+        <h3>GTA San Andreas</h3>
+        <p>شناسه بازی:</p>
+        <span class="game-id">شناسه نامشخص</span>
+      </div>
+    </article>
 
-  <div class="game">
-   <img src="images/games/game6.jpg" alt="Mortal Kombat Shaolin Monks">
-   <h3>Mortal Kombat</h3>
-   <p>شناسه بازی:</p>
-   <span class="game-id">شناسه نامشخص</span>
-  </div>
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game3.jpg" alt="God of War 2">
+      <div class="game-content">
+        <h3>God of War 2</h3>
+        <p>شناسه بازی:</p>
+        <span class="game-id">شناسه نامشخص</span>
+      </div>
+    </article>
 
-  <div class="game">
-   <img src="images/games/game7.jpg" alt="Resident Evil 4">
-   <h3>Resident Evil 4</h3>
-   <p>شناسه بازی:</p>
-   <span class="game-id">شناسه نامشخص</span>
-  </div>
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game4.jpg" alt="NFS Most Wanted">
+      <div class="game-content">
+        <h3>NFS Most Wanted</h3>
+        <p>شناسه بازی:</p>
+        <span class="game-id">شناسه نامشخص</span>
+      </div>
+    </article>
 
-  <div class="game">
-   <img src="images/games/game8.jpg" alt="Black">
-   <h3>Black</h3>
-   <p>شناسه بازی:</p>
-   <span class="game-id">شناسه نامشخص</span>
-  </div>
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game5.jpg" alt="Tekken 5">
+      <div class="game-content">
+        <h3>Tekken 5</h3>
+        <p>شناسه بازی:</p>
+        <span class="game-id">شناسه نامشخص</span>
+      </div>
+    </article>
 
-  <div class="game">
-   <img src="images/games/game9.jpg" alt="Prince of Persia">
-   <h3>Prince of Persia</h3>
-   <p>شناسه بازی:</p>
-   <span class="game-id">شناسه نامشخص</span>
-  </div>
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game6.jpg" alt="Mortal Kombat Shaolin Monks">
+      <div class="game-content">
+        <h3>Mortal Kombat</h3>
+        <p>شناسه بازی:</p>
+        <span class="game-id">شناسه نامشخص</span>
+      </div>
+    </article>
 
-  <div class="game">
-   <img src="images/games/game10.jpg" alt="Burnout 3">
-   <h3>Burnout 3</h3>
-   <p>شناسه بازی:</p>
-   <span class="game-id">شناسه نامشخص</span>
-  </div>
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game7.jpg" alt="Resident Evil 4">
+      <div class="game-content">
+        <h3>Resident Evil 4</h3>
+        <p>شناسه بازی:</p>
+        <span class="game-id">شناسه نامشخص</span>
+      </div>
+    </article>
 
- </div>
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game8.jpg" alt="Black">
+      <div class="game-content">
+        <h3>Black</h3>
+        <p>شناسه بازی:</p>
+        <span class="game-id">شناسه نامشخص</span>
+      </div>
+    </article>
 
- <center>
-  <a class="back" href="index.html">بازگشت به صفحه اصلی</a>
- </center>
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game9.jpg" alt="Prince of Persia">
+      <div class="game-content">
+        <h3>Prince of Persia</h3>
+        <p>شناسه بازی:</p>
+        <span class="game-id">شناسه نامشخص</span>
+      </div>
+    </article>
 
-</div>
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game10.jpg" alt="Burnout 3">
+      <div class="game-content">
+        <h3>Burnout 3</h3>
+        <p>شناسه بازی:</p>
+        <span class="game-id">شناسه نامشخص</span>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="games-bottom">
+    <p>
+      از گشت‌وگذار در گالری بازی‌های PS2 لذت ببرید!
+      برای مشاهده آموزش‌ها و مطالب بیشتر به صفحه اصلی برگردید.
+    </p>
+    <a class="games-back" href="index.html">بازگشت به صفحه اصلی</a>
+  </section>
+
+</main>
 
 <footer>
- PRM PS2 GAMING
- <br>
- تهیه‌کننده: پرهام
- <br>
- By PRM
+  <p>PRM PS2 GAMING</p>
+  <p>تهیه‌کننده: پرهام</p>
+  <p>By PRM</p>
+  <p>© تمامی حقوق محفوظ است.</p>
 </footer>
 
+<script src="effects.js" defer></script>
 </body>
 </html>
