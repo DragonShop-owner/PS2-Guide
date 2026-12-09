@@ -2,216 +2,204 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>انتقال بازی PS2 به فلش | PRM PS2 GAMING</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
+  <title>انتقال بازی PS2 به فلش | PRM PS2 GAMING</title>
 
-*{box-sizing:border-box}
-<script src="effects.js" defer></script>
-body{
- margin:0;
- font-family:Vazirmatn,sans-serif;
- background:#050b18;
- color:#eaf5ff;
- line-height:2;
-}
-
-header{
- background:#08172b;
- border-bottom:2px solid #00aaff;
- padding:25px;
- text-align:center;
-}
-
-header h1{color:#00baff;margin:0}
-
-.container{max-width:950px;margin:auto;padding:22px}
-
-.card{
- background:#0b1b31;
- border:1px solid #123d60;
- border-radius:15px;
- padding:22px;
- margin:20px 0;
-}
-
-h2{color:#00baff}
-
-.warning{
- background:#332710;
- border-right:4px solid #ffbd35;
- padding:14px;
- border-radius:8px;
-}
-
-.info{
- background:#082b3e;
- border-right:4px solid #00baff;
- padding:14px;
- border-radius:8px;
-}
-
-code{
- background:#07101e;
- padding:3px 7px;
- border-radius:5px;
- color:#55d8ff;
- direction:ltr;
- display:inline-block;
-}
-
-.btn{
- display:inline-block;
- background:#008ed0;
- color:white;
- padding:10px 22px;
- border-radius:9px;
- text-decoration:none;
- margin:6px;
-}
-
-footer{
- text-align:center;
- padding:25px;
- color:#8daac5;
-}
-</style>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
 <header>
-<h1>PRM PS2 GAMING</h1>
-<p>آموزش انتقال بازی‌های پلی‌استیشن ۲ به فلش USB</p>
+  <h1>PRM PS2 GAMING</h1>
+  <p>آموزش انتقال بازی‌های پلی‌استیشن ۲ به فلش USB</p>
+
+  <nav>
+    <a href="./index.html">خانه</a>
+    <a href="./tutorial.html">آموزش‌ها</a>
+    <a href="./games.html">بازی‌ها</a>
+    <a href="./opl.html">آموزش OPL</a>
+    <a href="./news.html">اخبار PS2</a>
+  </nav>
 </header>
 
 <main class="container">
 
-<div class="card">
-<h2>۱. مقدمه</h2>
-<p>
-با استفاده از برنامه OPL می‌توان بازی‌های سازگار PS2 را
-از طریق فلش USB اجرا کرد. در این آموزش با آماده‌سازی فلش،
-شناخت فایل بازی و انتقال آن آشنا می‌شویم.
-</p>
-</div>
+  <section class="hero">
+    <h2>انتقال بازی‌های PS2 به فلش</h2>
+    <p>
+      راهنمای آشنایی با آماده‌سازی فلش USB و مدیریت
+      بازی‌ها برای استفاده در برنامه OPL.
+    </p>
+  </section>
 
-<div class="card">
-<h2>۲. وسایل مورد نیاز</h2>
-<ul>
-<li>کنسول PlayStation 2 سازگار</li>
-<li>فلش USB</li>
-<li>کامپیوتر یا لپ‌تاپ</li>
-<li>برنامه OPL</li>
-<li>فایل بازی PS2 با فرمت ISO</li>
-</ul>
-</div>
+  <section class="card">
+    <h2>۱. مقدمه</h2>
+    <p>
+      با استفاده از برنامه OPL می‌توان بازی‌های سازگار PS2 را
+      از طریق فلش USB اجرا کرد. در این آموزش با آماده‌سازی فلش،
+      شناخت فایل بازی و انتقال آن آشنا می‌شویم.
+    </p>
+  </section>
 
-<div class="card">
-<h2>۳. آماده‌سازی فلش</h2>
-<p>
-برای روش معمول USB در OPL، فلش باید FAT32 باشد.
-قبل از فرمت کردن، تمام فایل‌های مهم فلش را در جای دیگری ذخیره کنید.
-</p>
-<div class="warning">
-فرمت کردن فلش باعث پاک شدن اطلاعات آن می‌شود.
-قبل از انجام این کار حتماً از اطلاعات خود پشتیبان بگیرید.
-</div>
-</div>
+  <section class="card">
+    <h2>۲. وسایل مورد نیاز</h2>
+    <ul>
+      <li>کنسول PlayStation 2 سازگار</li>
+      <li>فلش USB</li>
+      <li>کامپیوتر یا لپ‌تاپ</li>
+      <li>برنامه OPL</li>
+      <li>فایل بازی PS2 با فرمت ISO</li>
+    </ul>
+  </section>
 
-<div class="card">
-<h2>۴. شناخت فایل بازی</h2>
-<p>
-بازی‌های PS2 ممکن است به شکل فایل ISO در اختیار شما باشند.
-برای استفاده از آن‌ها باید شناسه و ساختار فایل را مطابق
-روش انتخابی OPL آماده کنید.
-</p>
-<div class="info">
-نکته: نام فایل ISO به‌تنهایی برای شناسایی درست بازی کافی نیست؛
-شناسه بازی نیز اهمیت دارد.
-</div>
-</div>
+  <section class="card">
+    <h2>۳. آماده‌سازی فلش</h2>
+    <p>
+      برای روش معمول USB در OPL، فلش باید FAT32 باشد.
+      قبل از فرمت کردن، تمام فایل‌های مهم فلش را در جای دیگری ذخیره کنید.
+    </p>
 
-<div class="card">
-<h2>۵. محدودیت FAT32</h2>
-<p>
-در FAT32 اندازه هر فایل نمی‌تواند بیشتر از ۴ گیگابایت باشد.
-بنابراین بعضی بازی‌های PS2 که فایل ISO بزرگ‌تری دارند،
-با کپی معمولی روی این فلش قابل انتقال نیستند.
-</p>
-<p>
-برای این بازی‌ها باید از روش تقسیم فایل یا روش ذخیره‌سازی
-سازگار با نسخه OPL استفاده کنید.
-</p>
-</div>
+    <div class="warning">
+      <strong>هشدار:</strong>
+      فرمت کردن فلش باعث پاک شدن اطلاعات آن می‌شود.
+      قبل از انجام این کار حتماً از اطلاعات خود پشتیبان بگیرید.
+    </div>
+  </section>
 
-<div class="card">
-<h2>۶. انتقال بازی به فلش</h2>
-<p>
-پس از آماده‌سازی فایل بازی و ساختار پوشه‌ها مطابق راهنمای
-نسخه OPL، فایل‌های مورد نیاز را به فلش منتقل کنید.
-سپس فلش را با گزینه Safely Remove از کامپیوتر جدا کنید.
-</p>
-</div>
+  <section class="card">
+    <h2>۴. شناخت فایل بازی</h2>
+    <p>
+      بازی‌های PS2 ممکن است به شکل فایل ISO در اختیار شما باشند.
+      برای استفاده از آن‌ها باید شناسه و ساختار فایل را مطابق
+      روش انتخابی OPL آماده کنید.
+    </p>
 
-<div class="card">
-<h2>۷. اجرای بازی در PS2</h2>
-<ol>
-<li>فلش را به کنسول متصل کنید.</li>
-<li>برنامه OPL را اجرا کنید.</li>
-<li>بخش بازی‌های USB را باز کنید.</li>
-<li>فهرست بازی‌ها را بررسی کنید.</li>
-<li>بازی سازگار مورد نظر را انتخاب کنید.</li>
-</ol>
-</div>
+    <div class="info">
+      نام فایل ISO به‌تنهایی برای شناسایی درست بازی کافی نیست؛
+      شناسه بازی نیز اهمیت دارد.
+    </div>
+  </section>
 
-<div class="card">
-<h2>۸. اگر بازی نمایش داده نشد</h2>
-<ul>
-<li>فرمت فلش را بررسی کنید.</li>
-<li>نام و ساختار فایل‌ها را بررسی کنید.</li>
-<li>شناسه بازی را کنترل کنید.</li>
-<li>سازگاری بازی با نسخه OPL را بررسی کنید.</li>
-<li>مطمئن شوید فایل بازی سالم است.</li>
-</ul>
-</div>
+  <section class="card">
+    <h2>۵. محدودیت FAT32</h2>
+    <p>
+      در FAT32 اندازه هر فایل نمی‌تواند بیشتر از ۴ گیگابایت باشد.
+      بنابراین بعضی بازی‌های PS2 که فایل ISO بزرگ‌تری دارند،
+      با کپی معمولی روی این فلش قابل انتقال نیستند.
+    </p>
 
-<div class="card">
-<h2>۹. برنامه OPL Manager</h2>
-<p>
-برای مدیریت بازی‌ها و اطلاعات آن‌ها می‌توانید از OPL Manager
-استفاده کنید.
-</p>
-<a class="btn" href="https://oplmanager.com/site/" target="_blank" rel="noopener">
-ورود به سایت OPL Manager
-</a>
-</div>
+    <p>
+      برای این بازی‌ها باید از روش تقسیم فایل یا روش ذخیره‌سازی
+      سازگار با نسخه OPL استفاده کنید.
+    </p>
+  </section>
 
-<div class="card">
-<h2>۱۰. دانلود فایل آموزشی</h2>
-<a class="btn" href="./%D9%81%D9%84%D8%B4%20%D8%AE%D9%88%D8%B1%20%DA%A9%D8%B1%D8%AF%D9%86%20ps2.zip">
-دانلود فایل ZIP
-</a>
-</div>
+  <section class="card">
+    <h2>۶. انتقال بازی به فلش</h2>
+    <p>
+      پس از آماده‌سازی فایل بازی و ساختار پوشه‌ها مطابق راهنمای
+      نسخه OPL، فایل‌های مورد نیاز را به فلش منتقل کنید.
+      سپس فلش را با گزینه Safely Remove از کامپیوتر جدا کنید.
+    </p>
 
-<div class="card">
-<h2>۱۱. صفحات مرتبط</h2>
-<a class="btn" href="./opl.html">آموزش OPL</a>
-<a class="btn" href="./freemcboot.html">آموزش Free McBoot</a>
-<a class="btn" href="./tutorial.html">صفحه آموزش اصلی</a>
-<a class="btn" href="./index.html">صفحه اصلی</a>
-</div>
+    <div class="info">
+      همیشه قبل از جدا کردن فلش، مطمئن شوید انتقال فایل‌ها کامل شده است.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>۷. اجرای بازی در PS2</h2>
+
+    <ol>
+      <li>فلش را به کنسول متصل کنید.</li>
+      <li>برنامه OPL را اجرا کنید.</li>
+      <li>بخش بازی‌های USB را باز کنید.</li>
+      <li>فهرست بازی‌ها را بررسی کنید.</li>
+      <li>بازی سازگار مورد نظر را انتخاب کنید.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>۸. اگر بازی نمایش داده نشد</h2>
+
+    <ul>
+      <li>فرمت فلش را بررسی کنید.</li>
+      <li>نام و ساختار فایل‌ها را بررسی کنید.</li>
+      <li>شناسه بازی را کنترل کنید.</li>
+      <li>سازگاری بازی با نسخه OPL را بررسی کنید.</li>
+      <li>مطمئن شوید فایل بازی سالم است.</li>
+    </ul>
+
+    <a class="btn" href="./troubleshooting.html">
+      راهنمای رفع مشکلات
+    </a>
+  </section>
+
+  <section class="card">
+    <h2>۹. برنامه OPL Manager</h2>
+
+    <p>
+      برای مدیریت بازی‌ها و اطلاعات آن‌ها می‌توانید از OPL Manager
+      استفاده کنید.
+    </p>
+
+    <a class="btn" href="https://oplmanager.com/site/" target="_blank" rel="noopener noreferrer">
+      ورود به سایت OPL Manager
+    </a>
+  </section>
+
+  <section class="card">
+    <h2>۱۰. دانلود فایل آموزشی</h2>
+
+    <p>
+      برای دریافت مجموعه فایل‌های آموزشی از لینک زیر استفاده کنید.
+    </p>
+
+    <a class="btn" href="./%D9%81%D9%84%D8%B4%20%D8%AE%D9%88%D8%B1%20%DA%A9%D8%B1%D8%AF%D9%86%20ps2.zip">
+      ⬇️ دانلود فایل ZIP
+    </a>
+  </section>
+
+  <section class="card">
+    <h2>۱۱. صفحات مرتبط</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>آموزش OPL</h3>
+        <a class="btn" href="./opl.html">مشاهده آموزش</a>
+      </div>
+
+      <div class="card">
+        <h3>Free McBoot</h3>
+        <a class="btn" href="./freemcboot.html">مشاهده آموزش</a>
+      </div>
+
+      <div class="card">
+        <h3>آموزش اصلی</h3>
+        <a class="btn" href="./tutorial.html">مشاهده آموزش‌ها</a>
+      </div>
+
+      <div class="card">
+        <h3>صفحه اصلی</h3>
+        <a class="btn" href="./index.html">ورود به خانه</a>
+      </div>
+
+    </div>
+  </section>
 
 </main>
 
 <footer>
-تهیه شده توسط پرهام ❤️
-<br>
-PRM PS2 GAMING
+  <p>تهیه شده توسط پرهام ❤️</p>
+  <p>PRM PS2 GAMING</p>
 </footer>
+
+<script src="effects.js" defer></script>
 
 </body>
 </html>
