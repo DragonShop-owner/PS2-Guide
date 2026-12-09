@@ -1,4 +1,4 @@
-
+                                                                                                                  
 /* =====================================
    PRM PS2 GAMING - MODERN DESIGN
    ===================================== */
@@ -394,3 +394,63 @@ hr {
     font-size: 12px;
   }
 }
+
+/* PRM bilingual language support */
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  margin: 8px;
+  border: 1px solid #08aaff;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #06365c, #087bc0);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.language-switch:hover {
+  background: #08aaff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px #008cff66;
+}
+
+body.english-mode {
+  direction: ltr;
+  text-align: left;
+}
+
+body.english-mode nav {
+  direction: ltr;
+}
+
+body.english-mode .section-title {
+  border-right: 0;
+  border-left: 4px solid #00aaff;
+  padding-right: 0;
+  padding-left: 12px;
+}
+
+body.english-mode .game-id {
+  direction: ltr;
+}
+
+.game-cover {
+  transition: transform .35s ease;
+}
+
+.game-card:hover .game-cover {
+  transform: scale(1.07);
+}
+
+.game-card {
+  overflow: hidden;
+}
+
+
+
