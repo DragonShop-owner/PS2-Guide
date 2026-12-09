@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>PRM PS2 GAMING | آموزش PS2</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -15,6 +16,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Vazirmatn', sans-serif;
     background: #050b16;
@@ -22,11 +27,15 @@ body {
     line-height: 1.9;
 }
 
+/* HEADER */
+
 header {
-    padding: 22px 8%;
+    padding: 18px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     background: #081426;
     border-bottom: 1px solid #123b64;
 }
@@ -37,48 +46,66 @@ header {
     font-weight: 900;
 }
 
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
 nav a {
     color: #c9eaff;
     text-decoration: none;
-    margin: 0 9px;
     font-size: 14px;
+    transition: .3s;
 }
 
+nav a:hover {
+    color: #00bfff;
+}
+
+/* MAIN BANNER */
+
+.main-banner {
+    width: 100%;
+    padding: 25px 5%;
+    background: #050b16;
+    text-align: center;
+}
+
+.main-banner img {
+    display: block;
+    width: 100%;
+    max-width: 1500px;
+    height: auto;
+    margin: auto;
+    border-radius: 18px;
+    border: 1px solid #008cff;
+    box-shadow: 0 0 25px #008cff55;
+}
+
+/* HERO */
+
 .hero {
-    min-height: 490px;
-    padding: 65px 8%;
+    min-height: 330px;
+    padding: 55px 8%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 35px;
-    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
     background:
-    radial-gradient(circle at 80% 40%, #073a68 0%, transparent 40%),
+    radial-gradient(circle at 50% 40%, #073a68 0%, transparent 55%),
     linear-gradient(135deg, #071426, #030811);
 }
 
-.hero-text {
-    flex: 1;
-    min-width: 260px;
-}
-
 .hero h1 {
-    font-size: clamp(30px, 5vw, 48px);
+    font-size: clamp(30px, 5vw, 45px);
     color: #00bfff;
-    line-height: 1.5;
 }
 
 .hero p {
     color: #b5c9dc;
-    margin: 15px 0 25px;
-}
-
-.hero img {
-    width: 100%;
-    max-width: 390px;
-    border-radius: 18px;
-    border: 1px solid #087dcc;
-    box-shadow: 0 0 35px #0077bb55;
+    margin: 15px auto 25px;
+    max-width: 650px;
 }
 
 .btn {
@@ -103,8 +130,10 @@ nav a {
     border: 1px solid #009dff;
 }
 
+/* SECTIONS */
+
 section {
-    padding: 65px 8%;
+    padding: 60px 8%;
 }
 
 .section-title {
@@ -120,6 +149,8 @@ section {
 .section-title p {
     color: #91a9c0;
 }
+
+/* CARDS */
 
 .cards {
     display: grid;
@@ -143,8 +174,9 @@ section {
 
 .card img {
     width: 100%;
-    height: 165px;
+    height: 175px;
     object-fit: cover;
+    display: block;
     background: #10253b;
 }
 
@@ -169,6 +201,8 @@ section {
     font-weight: 700;
 }
 
+/* DOWNLOAD */
+
 .download {
     text-align: center;
     background: linear-gradient(135deg, #092442, #071222);
@@ -185,6 +219,8 @@ section {
     color: #b5c9dc;
 }
 
+/* ABOUT */
+
 .about {
     text-align: center;
 }
@@ -199,6 +235,8 @@ section {
     margin: 12px auto;
 }
 
+/* FOOTER */
+
 footer {
     text-align: center;
     padding: 25px;
@@ -212,28 +250,33 @@ footer span {
     color: #00bfff;
 }
 
+/* MOBILE */
+
 @media(max-width:650px) {
     header {
         flex-direction: column;
-        gap: 12px;
-    }
-
-    nav {
-        text-align: center;
-    }
-
-    nav a {
-        display: inline-block;
-        margin: 3px 5px;
-    }
-
-    .hero {
-        text-align: center;
         justify-content: center;
     }
 
-    .hero img {
-        max-width: 300px;
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .main-banner {
+        padding: 12px 3%;
+    }
+
+    .main-banner img {
+        border-radius: 10px;
+    }
+
+    .hero {
+        padding: 40px 5%;
+    }
+
+    section {
+        padding: 45px 5%;
     }
 }
 </style>
@@ -241,8 +284,11 @@ footer span {
 
 <body>
 
+<!-- HEADER -->
+
 <header>
     <div class="logo">PRM PS2 GAMING</div>
+
     <nav>
         <a href="#home">خانه</a>
         <a href="#tutorials">آموزش‌ها</a>
@@ -251,26 +297,41 @@ footer span {
     </nav>
 </header>
 
+<!-- SPECIAL BANNER -->
+
+<div class="main-banner">
+    <img
+        src="images/banner.png"
+        alt="PRM PS2 GAMING - آموزش پلی استیشن ۲"
+    >
+</div>
+
+<!-- HERO -->
+
 <div class="hero" id="home">
-    <div class="hero-text">
-        <h1>دنیای بازی‌های<br>PlayStation 2</h1>
+    <div>
+        <h1>به دنیای PS2 خوش آمدید!</h1>
+
         <p>
             آموزش فلش‌خور کردن PS2، نصب و اجرای بازی‌ها،
             تنظیم OPL و شخصی‌سازی منوی کنسول.
         </p>
-        <a class="btn" href="tutorial.html">شروع آموزش</a>
-        <a class="btn secondary" href="#download">دانلود فایل آموزشی</a>
-    </div>
 
-    <img src="images/ps2-console.jpg"
-         alt="کنسول پلی استیشن 2"
-         onerror="this.style.display='none'">
+        <a class="btn" href="tutorial.html">شروع آموزش</a>
+
+        <a class="btn secondary" href="#download">
+            دانلود فایل آموزشی
+        </a>
+    </div>
 </div>
 
+<!-- TUTORIALS -->
+
 <section id="tutorials">
+
     <div class="section-title">
         <h2>آموزش‌های PS2</h2>
-        <p>راهنمای مرحله‌به‌مرحله کنسول پلی استیشن ۲</p>
+        <p>راهنمای مرحله‌به‌مرحله پلی استیشن ۲</p>
     </div>
 
     <div class="cards">
@@ -287,7 +348,7 @@ footer span {
         <div class="card">
             <img src="images/opl.jpg" alt="OPL">
             <div class="card-content">
-                <h3>OPL Manager و OPL</h3>
+                <h3>OPL و OPL Manager</h3>
                 <p>آشنایی با برنامه OPL و تنظیمات آن.</p>
                 <a href="opl.html">مشاهده آموزش ←</a>
             </div>
@@ -297,7 +358,7 @@ footer span {
             <img src="images/usb-games.jpg" alt="بازی های PS2">
             <div class="card-content">
                 <h3>انتقال بازی به فلش</h3>
-                <p>آشنایی با آماده‌سازی فلش و انتقال بازی‌ها.</p>
+                <p>آماده‌سازی فلش و انتقال بازی‌ها.</p>
                 <a href="usb-games.html">مشاهده آموزش ←</a>
             </div>
         </div>
@@ -306,7 +367,7 @@ footer span {
             <img src="images/covers.jpg" alt="کاور بازی">
             <div class="card-content">
                 <h3>کاور بازی‌ها</h3>
-                <p>آشنایی با نمایش تصاویر بازی‌ها در OPL.</p>
+                <p>نمایش تصاویر بازی‌ها در OPL.</p>
                 <a href="covers.html">مشاهده آموزش ←</a>
             </div>
         </div>
@@ -332,8 +393,12 @@ footer span {
     </div>
 </section>
 
+<!-- DOWNLOAD -->
+
 <section class="download" id="download">
+
     <h2>دانلود فایل کامل آموزش</h2>
+
     <p>فایل ZIP آموزش فلش‌خور کردن PS2</p>
 
     <a class="btn"
@@ -342,25 +407,35 @@ footer span {
        دانلود فایل ZIP
     </a>
 
-    <p style="margin-top:12px;font-size:12px">
-        برای دانلود OPL Manager از سایت رسمی آن استفاده کنید.
+    <p style="margin-top:15px;font-size:13px">
+        دانلود برنامه OPL Manager از سایت رسمی
     </p>
 
     <a class="btn secondary"
        href="https://oplmanager.com/site/"
-       target="_blank">
-       سایت رسمی OPL Manager
+       target="_blank"
+       rel="noopener">
+       سایت OPL Manager
     </a>
+
 </section>
 
+<!-- ABOUT -->
+
 <section class="about" id="about">
+
     <h2>درباره این پروژه</h2>
+
     <p>
         این وب‌سایت با هدف آموزش ساده و مرحله‌به‌مرحله
         فلش‌خور کردن و استفاده از کنسول PlayStation 2 ساخته شده است.
     </p>
+
     <p>تهیه‌کننده: پرهام</p>
+
 </section>
+
+<!-- FOOTER -->
 
 <footer>
     <p>PRM PS2 GAMING</p>
