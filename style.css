@@ -1,40 +1,256 @@
 
-/* ==============================
-   PRM PS2 GAMING - Main Styles
-   ============================== */
+/* =====================================
+   PRM PS2 GAMING - MODERN DESIGN
+   ===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #050914;
+  --surface: #0c1629;
+  --surface-light: #12233d;
+  --blue: #12aaff;
+  --cyan: #45d5ff;
+  --text: #f2f8ff;
+  --muted: #a9bed4;
+  --border: rgba(31,174,255,.25);
+  --glow: 0 0 25px rgba(0,153,255,.15);
+}
 
 * {
   box-sizing: border-box;
 }
-<script src="effects.js" defer></script>
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   padding: 0;
   direction: rtl;
-  font-family: Tahoma, Arial, sans-serif;
-  background: #050b18;
-  color: #ffffff;
+  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at top, #10274a 0%, transparent 45%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.9;
+  min-height: 100vh;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+  transition: .25s ease;
 }
 
 img {
   max-width: 100%;
+  height: auto;
 }
 
-/* تصویر دسته PS2 */
+/* نوار بالای سایت */
+
+header {
+  background: rgba(5,13,28,.92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  padding: 15px 5%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: var(--cyan);
+  font-size: 23px;
+  font-weight: 900;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav a {
+  color: #d7eaff;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 9px;
+}
+
+nav a:hover {
+  color: white;
+  background: #0879bd;
+  box-shadow: var(--glow);
+}
+
+/* بخش اصلی */
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+  background:
+    radial-gradient(circle at center, #07518b 0%, #0a1a34 45%, transparent 75%);
+}
+
+.hero h1 {
+  color: var(--cyan);
+  font-size: clamp(26px, 5vw, 43px);
+  margin-bottom: 12px;
+  font-weight: 900;
+  text-shadow: 0 0 25px #009dff55;
+}
+
+.hero h2 {
+  font-size: 21px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 750px;
+  margin: 15px auto 25px;
+}
+
+/* بنر */
+
+.main-banner {
+  width: 90%;
+  max-width: 1100px;
+  margin: 30px auto;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 35px #008cff25;
+}
+
+.main-banner img {
+  display: block;
+  width: 100%;
+}
+
+/* دکمه ها */
+
+.btn,
+button {
+  display: inline-block;
+  background: linear-gradient(135deg, #08aaff, #0759a9);
+  color: white;
+  padding: 11px 23px;
+  border: 1px solid #35c5ff55;
+  border-radius: 11px;
+  margin: 6px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.btn:hover,
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 22px #008cff66;
+}
+
+.btn.secondary {
+  background: #10233c;
+  border: 1px solid #087fc4;
+}
+
+/* محتوای صفحات */
+
+.container,
+main {
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--cyan);
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.section-description {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+/* کارت ها */
+
+.cards,
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card,
+.news-card,
+.download-box,
+.about,
+article {
+  background: linear-gradient(145deg, #12233d, #091426);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 23px;
+  margin-bottom: 18px;
+  box-shadow: var(--glow);
+  transition: .25s ease;
+}
+
+.card:hover,
+.news-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--cyan);
+  box-shadow: 0 0 28px #008cff35;
+}
+
+.card .emoji {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.card h3,
+.news-card h3,
+.download-box h3,
+.about h3 {
+  color: var(--cyan);
+  margin-top: 0;
+}
+
+.card p,
+.news-card p,
+.download-box p {
+  color: var(--muted);
+}
+
+.card a {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+/* تصاویر */
 
 .controller-image {
   max-width: 650px;
   margin: 30px auto;
   padding: 12px;
-  border: 1px solid #078bd3;
+  border: 1px solid var(--border);
   border-radius: 20px;
-  background: #0c1930;
-  box-shadow: 0 0 25px #008cff33;
+  background: var(--surface);
+  box-shadow: var(--glow);
 }
 
 .controller-image img {
@@ -44,11 +260,137 @@ img {
   object-fit: contain;
 }
 
-/* نمایش مناسب در موبایل */
+/* جداول */
 
-@media (max-width: 600px) {
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+th,
+td {
+  padding: 12px;
+  border: 1px solid var(--border);
+  text-align: right;
+}
+
+th {
+  background: #10365b;
+  color: var(--cyan);
+}
+
+tr:nth-child(even) {
+  background: #102039;
+}
+
+/* فرم ها */
+
+input,
+textarea,
+select {
+  max-width: 100%;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #081426;
+  color: white;
+  font-family: inherit;
+}
+
+/* بخش دانلود و درباره */
+
+.download-box {
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.about {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+}
+
+/* پاورقی */
+
+footer {
+  background: #020711;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 30px 15px;
+  color: #8db8d8;
+  margin-top: 35px;
+}
+
+footer strong {
+  color: var(--cyan);
+}
+
+/* متن ها و فهرست ها */
+
+h1, h2, h3, h4 {
+  line-height: 1.7;
+}
+
+p {
+  line-height: 2;
+}
+
+ul, ol {
+  padding-right: 25px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 25px 0;
+}
+
+/* موبایل */
+
+@media(max-width: 700px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 5px;
+  }
+
+  nav a {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+
+  .hero {
+    padding: 45px 15px;
+  }
+
+  .container,
+  main {
+    padding: 25px 15px;
+  }
+
+  .cards,
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
   .controller-image {
-    margin: 20px 10px;
+    margin: 20px 5px;
     padding: 8px;
+  }
+
+  table {
+    font-size: 12px;
   }
 }
