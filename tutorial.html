@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آموزش فلش خور کردن PS2 | PRM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#050914;color:#fff;
+  font-family:'Vazirmatn',sans-serif;line-height:2;
+}
+a{text-decoration:none;color:#00c8ff}
+header{
+  padding:18px;text-align:center;
+  background:#09172b;border-bottom:1px solid #164477;
+}
+header h2{color:#00c8ff}
+.container{max-width:900px;margin:auto;padding:25px 18px}
+.hero{
+  text-align:center;padding:40px 15px;
+  background:radial-gradient(ellipse,#0755a755,transparent 70%);
+}
+.hero h1{font-size:clamp(26px,5vw,40px)}
+.hero p{color:#a9bad3;margin-top:10px}
+.box{
+  background:#0c1930;border:1px solid #19385e;
+  border-radius:15px;padding:22px;margin:20px 0;
+}
+.box h2{color:#36a8ff;font-size:21px;margin-bottom:12px}
+.box h3{color:#00c8ff;margin:12px 0 5px}
+p,li{color:#c4d2e5;font-size:14px}
+ul,ol{padding-right:22px}
+li{margin:6px 0}
+.warning{
+  background:#2b2111;border-right:4px solid #e8a32c;
+  padding:15px;border-radius:10px;margin:15px 0;
+  color:#ffda94;font-size:13px;
+}
+.note{
+  background:#0b1e37;border-right:4px solid #087bff;
+  padding:15px;border-radius:10px;margin:15px 0;
+  color:#c4d2e5;font-size:13px;
+}
+.btn{
+  display:inline-block;background:#087bff;
+  color:#fff;padding:9px 20px;border-radius:10px;
+  margin-top:12px;font-weight:700;
+}
+footer{
+  text-align:center;padding:25px;
+  border-top:1px solid #19385e;color:#a9bad3;
+}
+footer strong{color:#00c8ff}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>🎮 PRM PS2 GAMING</h2>
+  <p>راهنمای جامع پلی‌استیشن ۲</p>
+</header>
+
+<div class="hero">
+  <h1>آموزش فلش خور کردن PS2</h1>
+  <p>راهنمای آشنایی با Free McBoot و Open PS2 Loader</p>
+</div>
+
+<main class="container">
+
+<div class="box">
+  <h2>۱. معرفی پلی‌استیشن ۲</h2>
+  <p>
+    پلی‌استیشن ۲ یکی از کنسول‌های محبوب شرکت سونی است.
+    این دستگاه در دو خانواده اصلی FAT و SLIM تولید شده است.
+    برای استفاده از روش‌های اجرای بازی از USB باید سازگاری
+    مدل کنسول و روش موردنظر بررسی شود.
+  </p>
+</div>
+
+<div class="box">
+  <h2>۲. آشنایی با مدل‌های FAT و SLIM</h2>
+  <ul>
+    <li><b>FAT:</b> مدل بزرگ‌تر پلی‌استیشن ۲.</li>
+    <li><b>SLIM:</b> مدل کوچک‌تر و باریک‌تر.</li>
+    <li>شماره مدل دستگاه با عبارت SCPH روی بدنه نوشته شده است.</li>
+  </ul>
+  <div class="warning">
+    توجه: سازگاری Free McBoot به مدل و نسخه سخت‌افزاری دستگاه بستگی دارد.
+    بعضی از نسخه‌های SCPH-90000 با روش معمول سازگار نیستند.
+  </div>
+</div>
+
+<div class="box">
+  <h2>۳. وسایل موردنیاز</h2>
+  <ul>
+    <li>کنسول پلی‌استیشن ۲ سازگار</li>
+    <li>مموری کارت PS2</li>
+    <li>فلش USB با فایل‌سیستم مناسب</li>
+    <li>کامپیوتر یا لپ‌تاپ</li>
+    <li>ابزارهای سازگار Free McBoot و uLaunchELF</li>
+    <li>برنامه Open PS2 Loader</li>
+  </ul>
+</div>
+
+<div class="box">
+  <h2>۴. آشنایی با Free McBoot</h2>
+  <p>
+    Free McBoot یک نرم‌افزار خانگی برای پلی‌استیشن ۲ است
+    که از روی مموری کارت اجرا می‌شود و امکان دسترسی به
+    برنامه‌هایی مانند uLaunchELF و OPL را فراهم می‌کند.
+  </p>
+  <div class="warning">
+    فایل نصب FMCB به‌تنهایی روی کنسول عادی اجرا نمی‌شود.
+    برای نصب اولیه به یک روش سازگار برای اجرای برنامه‌های خانگی نیاز است.
+  </div>
+</div>
+
+<div class="box">
+  <h2>۵. آشنایی با OPL</h2>
+  <p>
+    Open PS2 Loader یا OPL برنامه‌ای است که امکان اجرای
+    بازی‌های سازگار را از روش‌های ذخیره‌سازی مختلف فراهم می‌کند.
+  </p>
+  <ul>
+    <li>اجرای بازی از USB</li>
+    <li>اجرای بازی از شبکه در شرایط سازگار</li>
+    <li>پشتیبانی از هارد داخلی در مدل‌های مناسب</li>
+    <li>نمایش نام و تصویر بازی‌ها</li>
+  </ul>
+  <div class="note">
+    عملکرد بازی‌ها از USB ممکن است به دلیل محدودیت سرعت
+    USB پلی‌استیشن ۲ متفاوت باشد.
+  </div>
+</div>
+
+<div class="box">
+  <h2>۶. آماده‌سازی فلش USB</h2>
+  <p>
+    برای استفاده از فلش در OPL، سازگاری فلش و فایل‌سیستم
+    اهمیت دارد. FAT32 یکی از قالب‌های رایج برای این کار است.
+  </p>
+  <div class="warning">
+    قبل از فرمت کردن فلش، از فایل‌های مهم آن نسخه پشتیبان تهیه کن؛
+    فرمت کردن اطلاعات قبلی را پاک می‌کند.
+  </div>
+</div>
+
+<div class="box">
+  <h2>۷. انتقال بازی‌ها</h2>
+  <p>
+    بازی‌های قانونی و نسخه‌های پشتیبان تهیه‌شده از دیسک‌های
+    خودتان باید با ساختار مورد پشتیبانی نسخه OPL آماده شوند.
+  </p>
+  <ul>
+    <li>سازگاری فرمت بازی را بررسی کنید.</li>
+    <li>محدودیت اندازه فایل FAT32 را در نظر بگیرید.</li>
+    <li>برای فایل‌های بزرگ‌تر از ۴ گیگابایت، روش ذخیره‌سازی
+      سازگار با OPL را بررسی کنید.</li>
+  </ul>
+</div>
+
+<div class="box">
+  <h2>۸. برنامه OPL Manager</h2>
+  <p>
+    OPL Manager برای مدیریت اطلاعات بازی‌ها و تصاویر کاورها
+    استفاده می‌شود. این برنامه جایگزین OPL نیست.
+  </p>
+  <a class="btn" href="https://oplmanager.com/site/" target="_blank" rel="noopener">
+    سایت رسمی OPL Manager
+  </a>
+</div>
+
+<div class="box">
+  <h2>۹. کاور و تم OPL</h2>
+  <p>
+    OPL از تصاویر و تم‌های سازگار با نسخه خودش پشتیبانی می‌کند.
+    امکانات ظاهری به نسخه OPL و تم انتخاب‌شده بستگی دارند.
+  </p>
+</div>
+
+<div class="box">
+  <h2>۱۰. مشکلات رایج</h2>
+  <ul>
+    <li>نمایش ندادن فلش: سازگاری فلش و تنظیمات را بررسی کنید.</li>
+    <li>نمایش ندادن بازی: ساختار پوشه و نام فایل را بررسی کنید.</li>
+    <li>نمایش ندادن کاور: نام و شناسه بازی و محل تصاویر را بررسی کنید.</li>
+    <li>اجرا نشدن یک بازی: ممکن است بازی با نسخه OPL یا روش ذخیره‌سازی سازگار نباشد.</li>
+  </ul>
+</div>
+
+<div class="box">
+  <h2>۱۱. دانلود مجموعه فایل‌های آموزشی</h2>
+  <p>برای دریافت فایل‌های همراه این راهنما از لینک زیر استفاده کنید.</p>
+  <a class="btn"
+     href="./%D9%81%D9%84%D8%B4%20%D8%AE%D9%88%D8%B1%20%DA%A9%D8%B1%D8%AF%D9%86%20ps2.zip"
+     download>
+    دانلود فایل‌های PS2
+  </a>
+</div>
+
+<div class="box">
+  <h2>پایان آموزش</h2>
+  <p>
+    امیدواریم این راهنما برای آشنایی با امکانات پلی‌استیشن ۲
+    مفید باشد. پیش از انجام هر تغییر، سازگاری مدل کنسول خود
+    را بررسی کنید.
+  </p>
+</div>
+
+</main>
+
+<footer>
+  <div><strong>PRM PS2 GAMING</strong></div>
+  <div>تهیه شده توسط پرهام ❤️</div>
+  <div>© 2026</div>
+  <a href="./index.html">بازگشت به صفحه اصلی</a>
+</footer>
+
+</body>
+</html>
