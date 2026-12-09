@@ -86,13 +86,12 @@ jobs:
           EOF
 
       - name: Upload maintenance page
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages-maintenance
           path: maintenance
 
       - name: Publish maintenance page
-        id: deployment
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-maintenance
@@ -108,7 +107,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Upload website
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages-site
           path: .
