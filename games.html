@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گالری بازی‌های PS2 | PRM</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Vazirmatn,sans-serif;
+  background:#050b18;
+  color:#fff;
+}
+header{
+  text-align:center;
+  padding:35px 15px;
+  background:linear-gradient(135deg,#07152c,#003b75);
+  border-bottom:2px solid #00aaff;
+}
+header h1{color:#35bdff;margin:0 0 10px}
+header p{color:#c5eaff}
+nav{text-align:center;padding:18px}
+nav a{
+  display:inline-block;
+  color:#55caff;
+  text-decoration:none;
+  margin:5px 12px;
+}
+.container{max-width:1100px;margin:auto;padding:20px}
+.intro{text-align:center;margin:20px 0 35px}
+.intro h2{color:#27baff}
+.games{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:22px;
+}
+.game{
+  background:#0c1930;
+  border:1px solid #087fc4;
+  border-radius:16px;
+  overflow:hidden;
+  text-align:center;
+  transition:.25s;
+  box-shadow:0 0 12px #0066aa33;
+}
+.game:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 22px #008cff77;
+}
+.game img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  background:#101e33;
+}
+.game h3{color:#4cc8ff;margin:15px 8px 8px}
+.game p{color:#c4d9ed;font-size:14px}
+.game-id{
+  display:inline-block;
+  background:#06101f;
+  border:1px solid #087fc4;
+  color:#42c4ff;
+  padding:7px 13px;
+  border-radius:8px;
+  margin:5px 0 18px;
+  direction:ltr;
+}
+.back{
+  display:inline-block;
+  background:#008de0;
+  color:white;
+  padding:12px 25px;
+  border-radius:10px;
+  text-decoration:none;
+  margin:30px 0;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  background:#030812;
+  color:#8db8d8;
+  border-top:1px solid #07558b;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎮 PRM PS2 GAMING</h1>
+  <p>گالری بازی‌های پلی استیشن ۲</p>
+</header>
+
+<nav>
+  <a href="index.html">صفحه اصلی</a>
+  <a href="tutorial.html">آموزش‌ها</a>
+</nav>
+
+<div class="container">
+  <div class="intro">
+    <h2>گالری بازی‌ها</h2>
+    <p>کاورها و مشخصات بازی‌های محبوب PS2</p>
+  </div>
+
+  <div class="games">
+
+    <div class="game">
+      <img src="images/games/game1.jpg" alt="کاور بازی اول">
+      <h3>نام بازی اول</h3>
+      <p>شناسه بازی:</p>
+      <span class="game-id">GAME-ID</span>
+    </div>
+
+    <div class="game">
+      <img src="images/games/game2.jpg" alt="کاور بازی دوم">
+      <h3>نام بازی دوم</h3>
+      <p>شناسه بازی:</p>
+      <span class="game-id">GAME-ID</span>
+    </div>
+
+    <div class="game">
+      <img src="images/games/game3.jpg" alt="کاور بازی سوم">
+      <h3>نام بازی سوم</h3>
+      <p>شناسه بازی:</p>
+      <span class="game-id">GAME-ID</span>
+    </div>
+
+  </div>
+
+  <center>
+    <a class="back" href="index.html">بازگشت به صفحه اصلی</a>
+  </center>
+</div>
+
+<footer>
+  PRM PS2 GAMING
+  <br>
+  تهیه‌کننده: پرهام
+</footer>
+
+</body>
+</html>
