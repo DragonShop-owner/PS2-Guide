@@ -50,7 +50,6 @@
       font-size: 14px;
     }
 
-    /* نوار جست‌وجو */
     .games-search {
       max-width: 650px;
       margin: 25px auto 10px;
@@ -145,6 +144,7 @@
       display: block;
       background: #101e33;
       padding: 8px;
+      box-sizing: border-box;
       transition: transform .35s ease;
     }
 
@@ -281,7 +281,7 @@
 
   <div class="games-info">
     <span>🎮 کنسول: PlayStation 2</span>
-    <span>🕹️ تعداد بازی‌ها: <b id="totalGames">10</b></span>
+    <span>🕹️ تعداد بازی‌ها: <b id="totalGames">0</b></span>
     <span>💙 By PRM</span>
   </div>
 
@@ -307,104 +307,12 @@
   </div>
 
   <div class="search-result" id="searchResult" aria-live="polite">
-    نمایش همه ۱۰ بازی
+    در حال نمایش بازی‌ها...
   </div>
 
   <h2 class="section-title">مجموعه بازی‌ها</h2>
 
-  <section class="games-grid" id="gamesGrid">
-
-    <article class="game-card">
-      <img class="game-cover" src="images/games/game1.jpg" alt="PES 2013">
-      <div class="game-content">
-        <h3>PES 2013</h3>
-        <p>شناسه بازی:</p>
-        <span class="game-id">SLES-55676</span>
-      </div>
-    </article>
-
-    <article class="game-card">
-      <img class="game-cover" src="images/games/game2.jpg" alt="GTA San Andreas">
-      <div class="game-content">
-        <h3>GTA San Andreas</h3>
-        <p>شناسه بازی:</p>
-        <span class="game-id">شناسه نامشخص</span>
-      </div>
-    </article>
-
-    <article class="game-card">
-      <img class="game-cover" src="images/games/game3.jpg" alt="God of War 2">
-      <div class="game-content">
-        <h3>God of War 2</h3>
-        <p>شناسه بازی:</p>
-        <span class="game-id">شناسه نامشخص</span>
-      </div>
-    </article>
-
-    <article class="game-card">
-      <img class="game-cover" src="images/games/game4.jpg" alt="NFS Most Wanted">
-      <div class="game-content">
-        <h3>NFS Most Wanted</h3>
-        <p>شناسه بازی:</p>
-        <span class="game-id">شناسه نامشخص</span>
-      </div>
-    </article>
-
-    <article class="game-card">
-      <img class="game-cover" src="images/games/game5.jpg" alt="Tekken 5">
-      <div class="game-content">
-        <h3>Tekken 5</h3>
-        <p>شناسه بازی:</p>
-        <span class="game-id">شناسه نامشخص</span>
-      </div>
-    </article>
-
-    <article class="game-card">
-      <img class="game-cover" src="images/games/game6.jpg" alt="Mortal Kombat Shaolin Monks">
-      <div class="game-content">
-        <h3>Mortal Kombat</h3>
-        <p>شناسه بازی:</p>
-        <span class="game-id">شناسه نامشخص</span>
-      </div>
-    </article>
-
-    <article class="game-card">
-      <img class="game-cover" src="images/games/game7.jpg" alt="Resident Evil 4">
-      <div class="game-content">
-        <h3>Resident Evil 4</h3>
-        <p>شناسه بازی:</p>
-        <span class="game-id">شناسه نامشخص</span>
-      </div>
-    </article>
-
-    <article class="game-card">
-      <img class="game-cover" src="images/games/game8.jpg" alt="Black">
-      <div class="game-content">
-        <h3>Black</h3>
-        <p>شناسه بازی:</p>
-        <span class="game-id">شناسه نامشخص</span>
-      </div>
-    </article>
-
-    <article class="game-card">
-      <img class="game-cover" src="images/games/game9.jpg" alt="Prince of Persia">
-      <div class="game-content">
-        <h3>Prince of Persia</h3>
-        <p>شناسه بازی:</p>
-        <span class="game-id">شناسه نامشخص</span>
-      </div>
-    </article>
-
-    <article class="game-card">
-      <img class="game-cover" src="images/games/game10.jpg" alt="Burnout 3">
-      <div class="game-content">
-        <h3>Burnout 3</h3>
-        <p>شناسه بازی:</p>
-        <span class="game-id">شناسه نامشخص</span>
-      </div>
-    </article>
-
-  </section>
+  <section class="games-grid" id="gamesGrid"></section>
 
   <div class="no-results" id="noResults">
     <strong>😕 بازی پیدا نشد!</strong>
@@ -433,73 +341,179 @@
 
 <script>
 (function () {
-  function initGameSearch() {
-    const input = document.getElementById("gameSearch");
-    const clearButton = document.getElementById("clearSearch");
-    const result = document.getElementById("searchResult");
-    const noResults = document.getElementById("noResults");
-    const grid = document.getElementById("gamesGrid");
 
-    if (!input || !clearButton || !result || !noResults || !grid) {
-      return;
+  // =====================================
+  // فهرست بازی‌ها
+  // برای اضافه کردن بازی فقط یک مورد جدید
+  // به این آرایه اضافه کن.
+  // =====================================
+
+  const games = [
+    {
+      name: "PES 2013",
+      id: "SLES-55676",
+      image: "images/games/game1.jpg"
+    },
+    {
+      name: "GTA San Andreas",
+      id: "شناسه نامشخص",
+      image: "images/games/game2.jpg"
+    },
+    {
+      name: "God of War 2",
+      id: "شناسه نامشخص",
+      image: "images/games/game3.jpg"
+    },
+    {
+      name: "NFS Most Wanted",
+      id: "شناسه نامشخص",
+      image: "images/games/game4.jpg"
+    },
+    {
+      name: "Tekken 5",
+      id: "شناسه نامشخص",
+      image: "images/games/game5.jpg"
+    },
+    {
+      name: "Mortal Kombat",
+      id: "شناسه نامشخص",
+      image: "images/games/game6.jpg"
+    },
+    {
+      name: "Resident Evil 4",
+      id: "شناسه نامشخص",
+      image: "images/games/game7.jpg"
+    },
+    {
+      name: "Black",
+      id: "شناسه نامشخص",
+      image: "images/games/game8.jpg"
+    },
+    {
+      name: "Prince of Persia",
+      id: "شناسه نامشخص",
+      image: "images/games/game9.jpg"
+    },
+    {
+      name: "Burnout 3",
+      id: "شناسه نامشخص",
+      image: "images/games/game10.jpg"
     }
 
-    const cards = Array.from(grid.querySelectorAll(".game-card"));
-    const total = cards.length;
+    // بازی‌های جدید را از اینجا اضافه کن:
+    // ,
+    // {
+    //   name: "نام بازی جدید",
+    //   id: "شناسه بازی",
+    //   image: "images/games/game11.jpg"
+    // }
 
-    document.getElementById("totalGames").textContent = total;
+  ];
 
-    function normalize(value) {
-      return value
-        .toLocaleLowerCase()
-        .replace(/[\s\-_.]+/g, "")
-        .trim();
-    }
+  // =====================================
+  // ساخت خودکار کارت‌های بازی
+  // =====================================
 
-    function filterGames() {
-      const query = normalize(input.value);
-      let count = 0;
+  const grid = document.getElementById("gamesGrid");
+  const totalGames = document.getElementById("totalGames");
+  const input = document.getElementById("gameSearch");
+  const clearButton = document.getElementById("clearSearch");
+  const result = document.getElementById("searchResult");
+  const noResults = document.getElementById("noResults");
 
-      cards.forEach(function (card) {
-        const name = card.querySelector("h3").textContent;
-        const id = card.querySelector(".game-id").textContent;
-        const text = normalize(name + " " + id);
+  function createGameCard(game) {
+    const card = document.createElement("article");
+    card.className = "game-card";
 
-        const matches = text.includes(query);
+    const image = document.createElement("img");
+    image.className = "game-cover";
+    image.src = game.image;
+    image.alt = game.name;
+    image.loading = "lazy";
 
-        card.hidden = !matches;
+    const content = document.createElement("div");
+    content.className = "game-content";
 
-        if (matches) {
-          count++;
-        }
-      });
+    const title = document.createElement("h3");
+    title.textContent = game.name;
 
-      clearButton.style.display = input.value ? "block" : "none";
-      noResults.style.display = count === 0 ? "block" : "none";
+    const label = document.createElement("p");
+    label.textContent = "شناسه بازی:";
 
-      if (query === "") {
-        result.textContent = "نمایش همه " + total + " بازی";
-      } else {
-        result.textContent = "تعداد بازی‌های پیدا شده: " + count + " از " + total;
+    const id = document.createElement("span");
+    id.className = "game-id";
+    id.textContent = game.id;
+
+    content.appendChild(title);
+    content.appendChild(label);
+    content.appendChild(id);
+
+    card.appendChild(image);
+    card.appendChild(content);
+
+    return card;
+  }
+
+  games.forEach(function (game) {
+    grid.appendChild(createGameCard(game));
+  });
+
+  const cards = Array.from(grid.querySelectorAll(".game-card"));
+  const total = cards.length;
+
+  totalGames.textContent = total;
+
+  // =====================================
+  // جست‌وجوی هوشمند
+  // =====================================
+
+  function normalize(value) {
+    return value
+      .toLocaleLowerCase()
+      .replace(/[\s\-_.]+/g, "")
+      .trim();
+  }
+
+  function filterGames() {
+    const query = normalize(input.value);
+    let count = 0;
+
+    cards.forEach(function (card) {
+      const name = card.querySelector("h3").textContent;
+      const id = card.querySelector(".game-id").textContent;
+
+      const text = normalize(name + " " + id);
+      const matches = text.includes(query);
+
+      card.hidden = !matches;
+
+      if (matches) {
+        count++;
       }
-    }
-
-    input.addEventListener("input", filterGames);
-
-    clearButton.addEventListener("click", function () {
-      input.value = "";
-      filterGames();
-      input.focus();
     });
 
-    filterGames();
+    clearButton.style.display = input.value ? "block" : "none";
+
+    noResults.style.display = count === 0 ? "block" : "none";
+
+    if (query === "") {
+      result.textContent = "نمایش همه " + total + " بازی";
+    } else {
+      result.textContent =
+        "تعداد بازی‌های پیدا شده: " + count + " از " + total;
+    }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initGameSearch);
-  } else {
-    initGameSearch();
-  }
+  input.addEventListener("input", filterGames);
+
+  clearButton.addEventListener("click", function () {
+    input.value = "";
+    filterGames();
+    input.focus();
+  });
+
+  filterGames();
+
 })();
 </script>
 
