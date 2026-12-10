@@ -1,229 +1,323 @@
 
-(() => {
-  const translations = {
-    fa: {
-      "nav-home": "خانه",
-      "nav-tutorials": "آموزش‌ها",
-      "nav-news": "📰 اخبار PS2",
-      "nav-games": "🎮 بازی‌ها",
-      "nav-controller": "🕹️ دسته",
-      "nav-console": "🖥️ کنسول",
-      "nav-downloads": "دانلودها",
-      "nav-about": "درباره ما",
-      "language-label": "🇬🇧 English",
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="games-page-title">گالری بازی‌های PS2 | PRM PS2 GAMING</title>
 
-      "hero-title": "🎮 آموزش جامع پلی‌استیشن ۲",
-      "hero-description": "مرجع آموزش فلش‌خور کردن پلی‌استیشن ۲، اجرای بازی‌ها با OPL، نصب Free McBoot، انتقال بازی‌ها و شخصی‌سازی منوی کنسول.",
-      "hero-start": "شروع آموزش‌ها",
-      "hero-gallery": "گالری بازی‌ها",
-      "hero-news": "📰 اخبار PS2",
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-      "welcome-title": "به PRM PS2 GAMING خوش آمدید",
-      "welcome-description": "هر چیزی که برای آشنایی با پلی‌استیشن ۲ نیاز دارید، اینجاست.",
-      "stat-ps2": "آموزش پلی‌استیشن ۲",
-      "stat-opl": "اجرای بازی‌ها",
-      "stat-fmcb": "اجرای برنامه‌ها",
-      "stat-prm": "ساخته شده توسط پرهام",
-
-      "tutorials-title": "آموزش‌های PS2",
-      "tutorials-description": "تمام آموزش‌های موردنیاز برای استفاده از پلی‌استیشن ۲",
-
-      "card-news-title": "اخبار PS2",
-      "card-news-desc": "مطالب، اطلاعیه‌ها و معرفی‌های دنیای پلی‌استیشن ۲.",
-      "card-news-link": "مشاهده اخبار ←",
-
-      "card-fmcb-desc": "آشنایی با Free McBoot و اجرای برنامه‌های کاربردی PS2.",
-      "view-guide": "مشاهده آموزش ←",
-
-      "card-opl-title": "نصب و اجرای OPL",
-      "card-opl-desc": "آشنایی با برنامه OPL و اجرای بازی‌ها از طریق USB.",
-
-      "card-usb-title": "انتقال بازی به فلش",
-      "card-usb-desc": "آشنایی با پوشه‌بندی و انتقال فایل‌های بازی به فلش.",
-
-      "card-manager-desc": "معرفی برنامه مدیریت بازی‌ها و اطلاعات آن‌ها.",
-      "open-program-site": "ورود به سایت برنامه ←",
-
-      "card-covers-title": "کاور بازی‌ها",
-      "card-covers-desc": "آشنایی با نمایش تصاویر کاور بازی‌ها در OPL.",
-
-      "card-themes-title": "تم‌های OPL",
-      "card-themes-desc": "آشنایی با تغییر ظاهر و تم‌های برنامه OPL.",
-
-      "card-fix-title": "رفع مشکلات PS2",
-      "card-fix-desc": "راهنمای بررسی مشکلات متداول و راه‌حل‌های آن‌ها.",
-
-      "card-models-title": "مدل‌های PS2",
-      "card-models-desc": "آشنایی با مدل‌های FAT و SLIM پلی‌استیشن ۲.",
-      "view-info": "مشاهده اطلاعات ←",
-
-      "card-games-title": "گالری بازی‌های PS2",
-      "card-games-desc": "مشاهده کاورها، نام و شناسه بازی‌های محبوب.",
-      "enter-gallery": "ورود به گالری بازی‌ها ←",
-
-      "card-controller-title": "راهنمای دسته PS2",
-      "card-controller-desc": "آشنایی با دکمه‌ها، آنالوگ‌ها و کاربردهای دسته.",
-      "open-guide": "باز کردن راهنما ←",
-
-      "card-console-title": "مشخصات کنسول PS2",
-      "card-console-desc": "معرفی مدل‌های FAT و SLIM و مشخصات فنی کنسول.",
-      "view-specs": "مشاهده مشخصات ←",
-
-      "card-connections-title": "کابل‌ها و اتصالات",
-      "card-connections-desc": "معرفی کابل تصویر، برق، درگاه USB و اتصالات کنسول.",
-
-      "card-memory-title": "کارت حافظه PS2",
-      "card-memory-desc": "آشنایی با کارت حافظه، ظرفیت و نکات نگهداری.",
-
-      "card-features-title": "امکانات سایت",
-      "card-features-desc": "معرفی قابلیت‌ها، بخش‌ها و امکانات PRM PS2 GAMING.",
-      "view-features": "مشاهده امکانات ←",
-
-      "downloads-title": "دانلود فایل‌ها",
-      "downloads-description": "فایل آموزشی و ابزارهای موردنیاز",
-      "download-package-title": "📦 بسته آموزشی فلش‌خور کردن PS2",
-      "download-package-desc": "دریافت فایل ZIP آموزش‌ها و فایل‌های همراه",
-      "download-package-button": "⬇️ دانلود بسته آموزشی",
-      "manager-official-desc": "برنامه OPL Manager از سایت رسمی آن قابل دریافت است.",
-      "manager-official-link": "سایت رسمی OPL Manager",
-
-      "about-title": "درباره سایت",
-      "about-description": "این سایت با هدف آموزش و آشنایی با امکانات پلی‌استیشن ۲ ساخته شده است.",
-      "about-creator": "تهیه‌کننده و سازنده سایت: پرهام ❤️",
-
-      "footer-rights": "تمامی حقوق این وب‌سایت محفوظ است."
-    },
-
-    en: {
-      "nav-home": "Home",
-      "nav-tutorials": "Tutorials",
-      "nav-news": "📰 PS2 News",
-      "nav-games": "🎮 Games",
-      "nav-controller": "🕹️ Controller",
-      "nav-console": "🖥️ Console",
-      "nav-downloads": "Downloads",
-      "nav-about": "About Us",
-      "language-label": "🇮🇷 فارسی",
-
-      "hero-title": "🎮 Complete PlayStation 2 Guide",
-      "hero-description": "Your guide to modding the PlayStation 2, playing games with OPL, installing Free McBoot, transferring games, and customizing the console menu.",
-      "hero-start": "Start Tutorials",
-      "hero-gallery": "Game Gallery",
-      "hero-news": "📰 PS2 News",
-
-      "welcome-title": "Welcome to PRM PS2 GAMING",
-      "welcome-description": "Everything you need to know about the PlayStation 2 is here.",
-      "stat-ps2": "PlayStation 2 Tutorials",
-      "stat-opl": "Playing Games",
-      "stat-fmcb": "Running Applications",
-      "stat-prm": "Created by Parham",
-
-      "tutorials-title": "PS2 Tutorials",
-      "tutorials-description": "All the tutorials you need to use your PlayStation 2.",
-
-      "card-news-title": "PS2 News",
-      "card-news-desc": "Articles, announcements, and introductions from the PlayStation 2 world.",
-      "card-news-link": "View News ←",
-
-      "card-fmcb-desc": "Learn about Free McBoot and running useful PS2 applications.",
-      "view-guide": "View Guide ←",
-
-      "card-opl-title": "Installing and Using OPL",
-      "card-opl-desc": "Learn about OPL and playing games through USB.",
-
-      "card-usb-title": "Transferring Games to USB",
-      "card-usb-desc": "Learn how to organize folders and transfer game files to a USB drive.",
-
-      "card-manager-desc": "Introduction to the game management application and its information.",
-      "open-program-site": "Visit Program Website ←",
-
-      "card-covers-title": "Game Covers",
-      "card-covers-desc": "Learn how game cover images are displayed in OPL.",
-
-      "card-themes-title": "OPL Themes",
-      "card-themes-desc": "Learn how to change the appearance and themes of OPL.",
-
-      "card-fix-title": "Fixing PS2 Problems",
-      "card-fix-desc": "A guide to common problems and their solutions.",
-
-      "card-models-title": "PS2 Models",
-      "card-models-desc": "Learn about FAT and SLIM PlayStation 2 models.",
-      "view-info": "View Information ←",
-
-      "card-games-title": "PS2 Game Gallery",
-      "card-games-desc": "Explore covers, names, and IDs of popular games.",
-      "enter-gallery": "Enter Game Gallery ←",
-
-      "card-controller-title": "PS2 Controller Guide",
-      "card-controller-desc": "Learn about the buttons, analog sticks, and controller functions.",
-      "open-guide": "Open Guide ←",
-
-      "card-console-title": "PS2 Console Specifications",
-      "card-console-desc": "Introduction to FAT and SLIM models and console specifications.",
-      "view-specs": "View Specifications ←",
-
-      "card-connections-title": "Cables and Connections",
-      "card-connections-desc": "Introduction to video cables, power cables, USB ports, and console connections.",
-
-      "card-memory-title": "PS2 Memory Card",
-      "card-memory-desc": "Learn about memory cards, storage capacity, and maintenance tips.",
-
-      "card-features-title": "Website Features",
-      "card-features-desc": "Discover the features, sections, and tools of PRM PS2 GAMING.",
-      "view-features": "View Features ←",
-
-      "downloads-title": "File Downloads",
-      "downloads-description": "Tutorial files and useful tools",
-      "download-package-title": "📦 PS2 Modding Tutorial Package",
-      "download-package-desc": "Download the ZIP file containing tutorials and additional files.",
-      "download-package-button": "⬇️ Download Tutorial Package",
-      "manager-official-desc": "OPL Manager is available from its official website.",
-      "manager-official-link": "Official OPL Manager Website",
-
-      "about-title": "About This Website",
-      "about-description": "This website was created to teach and introduce the features of the PlayStation 2.",
-      "about-creator": "Website creator: Parham ❤️",
-
-      "footer-rights": "All rights reserved."
+  <style>
+    .games-hero {
+      text-align: center;
+      padding: 45px 20px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #07152d, #06365c, #07152d);
+      margin-bottom: 30px;
+      box-shadow: 0 0 30px #008cff18;
     }
-  };
 
-  function applyLanguage(language) {
-    const lang = language === "en" ? "en" : "fa";
+    .games-hero h1 {
+      color: var(--cyan);
+      font-size: clamp(26px, 5vw, 38px);
+      margin: 0 0 12px;
+    }
 
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+    .games-hero p {
+      color: var(--muted);
+      line-height: 2;
+      margin: 0;
+    }
 
-    document.body.classList.toggle("english-mode", lang === "en");
+    .games-info {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 30px;
+    }
 
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-      const key = element.dataset.i18n;
-      const translation = translations[lang][key];
+    .games-info span {
+      background: #0c1930;
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
 
-      if (translation !== undefined) {
-        element.textContent = translation;
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .game-card {
+      background: linear-gradient(145deg, #101f36, #091426);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      overflow: hidden;
+      text-align: center;
+      transition: .25s;
+      box-shadow: 0 8px 25px #0003;
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px #008cff33;
+    }
+
+    .game-cover {
+      width: 100%;
+      height: 260px;
+      object-fit: contain;
+      display: block;
+      background: #101e33;
+      padding: 8px;
+      transition: transform .35s ease;
+    }
+
+    .game-card:hover .game-cover {
+      transform: scale(1.07);
+    }
+
+    .game-content {
+      padding: 14px 12px 18px;
+    }
+
+    .game-card h3 {
+      color: var(--cyan);
+      font-size: 17px;
+      margin: 4px 0 12px;
+      min-height: 28px;
+    }
+
+    .game-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 8px 0;
+    }
+
+    .game-id {
+      display: inline-block;
+      background: #06101f;
+      border: 1px solid var(--border);
+      color: #42c4ff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      direction: ltr;
+      font-size: 12px;
+    }
+
+    .games-bottom {
+      text-align: center;
+      margin: 35px 0 10px;
+    }
+
+    .games-bottom p {
+      color: var(--muted);
+      line-height: 2;
+      margin-bottom: 18px;
+    }
+
+    .games-back {
+      display: inline-block;
+      background: linear-gradient(135deg, #008de0, #0065ad);
+      color: white;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 11px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .games-back:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px #008cff66;
+    }
+
+    @media(max-width:480px) {
+      .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
       }
-    });
 
-    document.querySelectorAll("[data-language-button]").forEach(button => {
-      button.textContent = translations[lang]["language-label"];
-    });
+      .game-cover {
+        height: 210px;
+      }
 
-    localStorage.setItem("prm-language", lang);
-  }
+      .game-content {
+        padding: 12px 7px 15px;
+      }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const savedLanguage = localStorage.getItem("prm-language") || "fa";
+      .game-card h3 {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
 
-    document.querySelectorAll("[data-language-button]").forEach(button => {
-      button.addEventListener("click", () => {
-        const currentLanguage = document.documentElement.lang || "fa";
-        applyLanguage(currentLanguage === "fa" ? "en" : "fa");
-      });
-    });
+<body>
 
-    applyLanguage(savedLanguage);
-  });
+<header>
+  <div class="logo">PRM PS2 GAMING</div>
+  <p data-i18n="games-header-subtitle">گالری بازی‌های خاطره‌انگیز پلی‌استیشن ۲</p>
+</header>
 
-  window.PRMChangeLanguage = applyLanguage;
-})();
+<nav>
+  <a href="index.html" data-i18n="nav-home">صفحه اصلی</a>
+  <a href="tutorial.html" data-i18n="nav-tutorials">آموزش‌ها</a>
+  <a href="news.html" data-i18n="nav-news">اخبار</a>
+  <a href="games.html" data-i18n="nav-games">گالری بازی‌ها</a>
+  <a href="controller.html" data-i18n="nav-controller">دسته</a>
+  <a href="console.html" data-i18n="nav-console">کنسول</a>
+  <a href="opl.html" data-i18n="nav-opl">آموزش OPL</a>
+
+  <button class="language-switch" type="button" data-language-button>
+    🇬🇧 English
+  </button>
+</nav>
+
+<main class="container">
+
+  <section class="games-hero">
+    <h1 data-i18n="games-hero-title">🎮 گالری بازی‌های PS2</h1>
+    <p data-i18n="games-hero-description">
+      به مجموعه بازی‌های PRM PS2 GAMING خوش آمدید.
+      کاورها و مشخصات بازی‌های پلی‌استیشن ۲ را مشاهده کنید.
+    </p>
+  </section>
+
+  <div class="games-info">
+    <span data-i18n="games-console">🎮 کنسول: PlayStation 2</span>
+    <span data-i18n="games-count">🕹️ تعداد بازی‌ها: 10</span>
+    <span>💙 By PRM</span>
+  </div>
+
+  <h2 class="section-title" data-i18n="games-collection-title">مجموعه بازی‌ها</h2>
+
+  <section class="games-grid">
+
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game1.jpg" alt="PES 2013">
+      <div class="game-content">
+        <h3>PES 2013</h3>
+        <p data-i18n="games-id-label">شناسه بازی:</p>
+        <span class="game-id">SLES-55676</span>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game2.jpg" alt="GTA San Andreas">
+      <div class="game-content">
+        <h3>GTA San Andreas</h3>
+        <p data-i18n="games-id-label">شناسه بازی:</p>
+        <span class="game-id" data-i18n="games-id-unknown">شناسه نامشخص</span>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game3.jpg" alt="God of War 2">
+      <div class="game-content">
+        <h3>God of War 2</h3>
+        <p data-i18n="games-id-label">شناسه بازی:</p>
+        <span class="game-id" data-i18n="games-id-unknown">شناسه نامشخص</span>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game4.jpg" alt="NFS Most Wanted">
+      <div class="game-content">
+        <h3>NFS Most Wanted</h3>
+        <p data-i18n="games-id-label">شناسه بازی:</p>
+        <span class="game-id" data-i18n="games-id-unknown">شناسه نامشخص</span>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game5.jpg" alt="Tekken 5">
+      <div class="game-content">
+        <h3>Tekken 5</h3>
+        <p data-i18n="games-id-label">شناسه بازی:</p>
+        <span class="game-id" data-i18n="games-id-unknown">شناسه نامشخص</span>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game6.jpg" alt="Mortal Kombat Shaolin Monks">
+      <div class="game-content">
+        <h3>Mortal Kombat</h3>
+        <p data-i18n="games-id-label">شناسه بازی:</p>
+        <span class="game-id" data-i18n="games-id-unknown">شناسه نامشخص</span>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game7.jpg" alt="Resident Evil 4">
+      <div class="game-content">
+        <h3>Resident Evil 4</h3>
+        <p data-i18n="games-id-label">شناسه بازی:</p>
+        <span class="game-id" data-i18n="games-id-unknown">شناسه نامشخص</span>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game8.jpg" alt="Black">
+      <div class="game-content">
+        <h3>Black</h3>
+        <p data-i18n="games-id-label">شناسه بازی:</p>
+        <span class="game-id" data-i18n="games-id-unknown">شناسه نامشخص</span>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game9.jpg" alt="Prince of Persia">
+      <div class="game-content">
+        <h3>Prince of Persia</h3>
+        <p data-i18n="games-id-label">شناسه بازی:</p>
+        <span class="game-id" data-i18n="games-id-unknown">شناسه نامشخص</span>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <img class="game-cover" src="images/games/game10.jpg" alt="Burnout 3">
+      <div class="game-content">
+        <h3>Burnout 3</h3>
+        <p data-i18n="games-id-label">شناسه بازی:</p>
+        <span class="game-id" data-i18n="games-id-unknown">شناسه نامشخص</span>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="games-bottom">
+    <p data-i18n="games-bottom-description">
+      از گشت‌وگذار در گالری بازی‌های PS2 لذت ببرید!
+      برای مشاهده آموزش‌ها و مطالب بیشتر به صفحه اصلی برگردید.
+    </p>
+
+    <a class="games-back" href="index.html" data-i18n="games-back-home">
+      بازگشت به صفحه اصلی
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <p>PRM PS2 GAMING</p>
+  <p data-i18n="games-footer-creator">تهیه‌کننده: پرهام</p>
+  <p>By PRM</p>
+  <p data-i18n="games-footer-rights">© تمامی حقوق محفوظ است.</p>
+</footer>
+
+<script src="effects.js" defer></script>
+<script src="language.js" defer></script>
+
+</body>
+</html>
