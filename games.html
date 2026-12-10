@@ -50,17 +50,17 @@
       font-size: 14px;
     }
 
-    /* جست‌وجوی بازی‌ها */
+    /* نوار جست‌وجو */
     .games-search {
       max-width: 650px;
-      margin: 25px auto 15px;
+      margin: 25px auto 10px;
       position: relative;
     }
 
     .games-search input {
       width: 100%;
       box-sizing: border-box;
-      padding: 16px 48px 16px 48px;
+      padding: 16px 48px;
       border: 1px solid var(--border);
       border-radius: 14px;
       outline: none;
@@ -68,9 +68,9 @@
       color: white;
       font-family: inherit;
       font-size: 15px;
-      transition: .25s;
       direction: ltr;
       text-align: left;
+      transition: .25s;
     }
 
     .games-search input:focus {
@@ -84,7 +84,7 @@
 
     .search-icon {
       position: absolute;
-      left: 16px;
+      left: 15px;
       top: 50%;
       transform: translateY(-50%);
       font-size: 21px;
@@ -99,17 +99,12 @@
       border: none;
       background: #123253;
       color: #7bd5ff;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       cursor: pointer;
       display: none;
-      font-size: 17px;
-    }
-
-    .clear-search:hover {
-      background: #075b91;
-      color: white;
+      font-size: 20px;
     }
 
     .search-result {
@@ -184,6 +179,10 @@
       direction: ltr;
       unicode-bidi: isolate;
       font-size: 12px;
+    }
+
+    .game-card[hidden] {
+      display: none !important;
     }
 
     .no-results {
@@ -286,7 +285,7 @@
     <span>💙 By PRM</span>
   </div>
 
-  <h2 class="section-title">جست‌وجوی بازی‌ها</h2>
+  <h2 class="section-title">🔎 جست‌وجوی بازی‌ها</h2>
 
   <div class="games-search">
     <input
@@ -296,8 +295,15 @@
       autocomplete="off"
       aria-label="جست‌وجوی بازی"
     >
+
     <span class="search-icon">🔎</span>
-    <button class="clear-search" id="clearSearch" type="button" aria-label="پاک کردن جست‌وجو">×</button>
+
+    <button
+      class="clear-search"
+      id="clearSearch"
+      type="button"
+      aria-label="پاک کردن جست‌وجو"
+    >×</button>
   </div>
 
   <div class="search-result" id="searchResult" aria-live="polite">
@@ -426,59 +432,75 @@
 </footer>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const searchInput = document.getElementById("gameSearch");
-  const clearButton = document.getElementById("clearSearch");
-  const resultText = document.getElementById("searchResult");
-  const noResults = document.getElementById("noResults");
-  const gameCards = Array.from(document.querySelectorAll(".game-card"));
+(function () {
+  function initGameSearch() {
+    const input = document.getElementById("gameSearch");
+    const clearButton = document.getElementById("clearSearch");
+    const result = document.getElementById("searchResult");
+    const noResults = document.getElementById("noResults");
+    const grid = document.getElementById("gamesGrid");
 
-  const totalGames = gameCards.length;
-  document.getElementById("totalGames").textContent = totalGames;
+    if (!input || !clearButton || !result || !noResults || !grid) {
+      return;
+    }
 
-  function normalizeText(text) {
-    return text
-      .toLowerCase()
-      .replace(/[\s-]+/g, "")
-      .trim();
-  }
+    const cards = Array.from(grid.querySelectorAll(".game-card"));
+    const total = cards.length;
 
-  function searchGames() {
-    const query = normalizeText(searchInput.value);
-    let visibleCount = 0;
+    document.getElementById("totalGames").textContent = total;
 
-    gameCards.forEach(function (card) {
-      const name = card.querySelector("h3").textContent;
-      const gameId = card.querySelector(".game-id").textContent;
-      const searchableText = normalizeText(name + " " + gameId);
+    function normalize(value) {
+      return value
+        .toLocaleLowerCase()
+        .replace(/[\s\-_.]+/g, "")
+        .trim();
+    }
 
-      const matched = searchableText.includes(query);
+    function filterGames() {
+      const query = normalize(input.value);
+      let count = 0;
 
-      card.style.display = matched ? "" : "none";
+      cards.forEach(function (card) {
+        const name = card.querySelector("h3").textContent;
+        const id = card.querySelector(".game-id").textContent;
+        const text = normalize(name + " " + id);
 
-      if (matched) {
-        visibleCount++;
+        const matches = text.includes(query);
+
+        card.hidden = !matches;
+
+        if (matches) {
+          count++;
+        }
+      });
+
+      clearButton.style.display = input.value ? "block" : "none";
+      noResults.style.display = count === 0 ? "block" : "none";
+
+      if (query === "") {
+        result.textContent = "نمایش همه " + total + " بازی";
+      } else {
+        result.textContent = "تعداد بازی‌های پیدا شده: " + count + " از " + total;
       }
+    }
+
+    input.addEventListener("input", filterGames);
+
+    clearButton.addEventListener("click", function () {
+      input.value = "";
+      filterGames();
+      input.focus();
     });
 
-    clearButton.style.display = searchInput.value ? "block" : "none";
-    noResults.style.display = visibleCount === 0 ? "block" : "none";
-
-    if (query === "") {
-      resultText.textContent = "نمایش همه " + totalGames + " بازی";
-    } else {
-      resultText.textContent = "تعداد بازی‌های پیدا شده: " + visibleCount;
-    }
+    filterGames();
   }
 
-  searchInput.addEventListener("input", searchGames);
-
-  clearButton.addEventListener("click", function () {
-    searchInput.value = "";
-    searchGames();
-    searchInput.focus();
-  });
-});
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initGameSearch);
+  } else {
+    initGameSearch();
+  }
+})();
 </script>
 
 <script src="effects.js" defer></script>
