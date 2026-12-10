@@ -488,6 +488,64 @@
     content.appendChild(title);
     content.appendChild(label);
     content.appendChild(id);
+content.appendChild(id);
+
+// سیستم امتیازدهی بازی
+const ratingBox = document.createElement("div");
+ratingBox.className = "game-rating";
+
+const ratingTitle = document.createElement("div");
+ratingTitle.className = "rating-title";
+ratingTitle.textContent = "به این بازی امتیاز بده:";
+
+const starsBox = document.createElement("div");
+starsBox.className = "rating-stars";
+
+const ratingText = document.createElement("div");
+ratingText.className = "rating-text";
+
+const storageKey = "PRM_GAME_RATING_" + game.name;
+
+let selectedRating = Number(localStorage.getItem(storageKey)) || 0;
+
+function updateStars() {
+  const starButtons = starsBox.querySelectorAll("button");
+
+  starButtons.forEach(function (star, index) {
+    star.classList.toggle("active", index < selectedRating);
+  });
+
+  ratingText.textContent = selectedRating
+    ? "امتیاز شما: " + selectedRating + " از ۵"
+    : "هنوز امتیازی ثبت نشده";
+}
+
+for (let i = 1; i <= 5; i++) {
+  const star = document.createElement("button");
+
+  star.type = "button";
+  star.textContent = "★";
+  star.setAttribute("aria-label", i + " ستاره");
+
+  star.addEventListener("click", function () {
+    selectedRating = i;
+    localStorage.setItem(storageKey, String(i));
+    updateStars();
+  });
+
+  starsBox.appendChild(star);
+}
+
+ratingBox.appendChild(ratingTitle);
+ratingBox.appendChild(starsBox);
+ratingBox.appendChild(ratingText);
+
+content.appendChild(ratingBox);
+
+updateStars();
+
+card.appendChild(image);
+
 
     card.appendChild(image);
     card.appendChild(content);
