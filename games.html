@@ -2,305 +2,397 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>گالری بازی‌های PS2 | PRM PS2 GAMING</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گالری بازی‌های PS2 | PRM PS2 GAMING</title>
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    .games-hero {
-      text-align: center;
-      padding: 45px 20px;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      background: linear-gradient(135deg, #07152d, #06365c, #07152d);
-      margin-bottom: 30px;
-      box-shadow: 0 0 30px #008cff18;
-    }
+<style>
+.games-hero {
+  text-align:center;
+  padding:45px 20px;
+  border:1px solid var(--border);
+  border-radius:22px;
+  background:linear-gradient(135deg,#07152d,#06365c,#07152d);
+  margin-bottom:30px;
+  box-shadow:0 0 30px #008cff18;
+}
+.games-hero h1 {
+  color:var(--cyan);
+  font-size:clamp(26px,5vw,38px);
+  margin:0 0 12px;
+}
+.games-hero p {color:var(--muted);line-height:2;margin:0}
+.games-info {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:22px 0 30px;
+}
+.games-info span {
+  background:#0c1930;
+  border:1px solid var(--border);
+  color:var(--cyan);
+  padding:10px 18px;
+  border-radius:12px;
+  font-size:14px;
+}
+.games-search {
+  max-width:650px;
+  margin:25px auto 10px;
+  position:relative;
+}
+.games-search input {
+  width:100%;
+  box-sizing:border-box;
+  padding:16px 48px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  outline:none;
+  background:#09182c;
+  color:white;
+  font-family:inherit;
+  font-size:15px;
+  direction:ltr;
+  text-align:left;
+}
+.games-search input:focus {
+  border-color:#00aaff;
+  box-shadow:0 0 18px #008cff35;
+}
+.games-search input::placeholder {color:#8296ad}
+.search-icon {
+  position:absolute;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:21px;
+  pointer-events:none;
+}
+.clear-search {
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  border:none;
+  background:#123253;
+  color:#7bd5ff;
+  width:30px;
+  height:30px;
+  border-radius:8px;
+  cursor:pointer;
+  display:none;
+  font-size:20px;
+}
+.search-result {
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  margin:12px 0 25px;
+  min-height:24px;
+}
+.games-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:22px;
+  margin-top:25px;
+}
+.game-card {
+  background:linear-gradient(145deg,#101f36,#091426);
+  border:1px solid var(--border);
+  border-radius:17px;
+  overflow:hidden;
+  text-align:center;
+  transition:.25s;
+  box-shadow:0 8px 25px #0003;
+}
+.game-card:hover {
+  transform:translateY(-4px);
+  border-color:var(--cyan);
+  box-shadow:0 0 22px #008cff33;
+}
+.game-cover {
+  width:100%;
+  height:260px;
+  object-fit:contain;
+  display:block;
+  background:#101e33;
+  padding:8px;
+  box-sizing:border-box;
+}
+.game-content {padding:14px 12px 18px}
+.game-card h3 {
+  color:var(--cyan);
+  font-size:17px;
+  margin:4px 0 12px;
+  min-height:28px;
+}
+.game-card p {
+  color:var(--muted);
+  font-size:13px;
+  margin:8px 0;
+}
+.game-id {
+  display:inline-block;
+  background:#06101f;
+  border:1px solid var(--border);
+  color:#42c4ff;
+  padding:7px 12px;
+  border-radius:8px;
+  direction:ltr;
+  unicode-bidi:isolate;
+  font-size:12px;
+}
+.game-rating {
+  margin-top:16px;
+  padding:12px 5px;
+  border-top:1px solid var(--border);
+}
+.rating-title {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:8px;
+}
+.rating-stars {
+  display:flex;
+  justify-content:center;
+  direction:ltr;
+  gap:5px;
+}
+.rating-stars button {
+  background:transparent;
+  border:none;
+  color:#526174;
+  font-size:25px;
+  cursor:pointer;
+  padding:2px;
+  margin:0;
+  transition:.2s;
+  line-height:1.3;
+}
+.rating-stars button.active {
+  color:#ffc928;
+  text-shadow:0 0 10px #ffc92888;
+}
+.rating-stars button:hover {transform:scale(1.2)}
+.rating-stars button:disabled {cursor:wait;opacity:.6}
+.rating-text {
+  color:var(--cyan);
+  font-size:12px;
+  margin-top:7px;
+}
 
-    .games-hero h1 {
-      color: var(--cyan);
-      font-size: clamp(26px, 5vw, 38px);
-      margin: 0 0 12px;
-    }
+/* Comments */
 
-    .games-hero p {
-      color: var(--muted);
-      line-height: 2;
-      margin: 0;
-    }
+.comments-area {
+  margin-top:16px;
+  padding-top:13px;
+  border-top:1px solid var(--border);
+}
 
-    .games-info {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 22px 0 30px;
-    }
+.comments-toggle {
+  width:100%;
+  padding:11px 8px;
+  background:#092847;
+  border:1px solid #0879bd;
+  color:#65ceff;
+  border-radius:10px;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+.comments-toggle:hover {
+  background:#0c3b64;
+  box-shadow:0 0 14px #008cff33;
+}
 
-    .games-info span {
-      background: #0c1930;
-      border: 1px solid var(--border);
-      color: var(--cyan);
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 14px;
-    }
+.comments-panel {
+  display:none;
+  text-align:right;
+  margin-top:13px;
+}
+.comments-panel.open {display:block}
 
-    .games-search {
-      max-width: 650px;
-      margin: 25px auto 10px;
-      position: relative;
-    }
+.comments-form {
+  background:#08182c;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  margin-bottom:15px;
+}
+.comments-form input,
+.comments-form textarea {
+  width:100%;
+  box-sizing:border-box;
+  display:block;
+  background:#101f36;
+  color:white;
+  border:1px solid #234263;
+  border-radius:9px;
+  padding:11px;
+  font-family:inherit;
+  font-size:13px;
+  outline:none;
+  margin-bottom:10px;
+}
+.comments-form input:focus,
+.comments-form textarea:focus {
+  border-color:#00aaff;
+}
+.comments-form textarea {
+  min-height:85px;
+  resize:vertical;
+  line-height:1.9;
+}
+.comments-form button {
+  width:100%;
+  padding:10px;
+  background:linear-gradient(135deg,#008de0,#0065ad);
+  color:white;
+  border:0;
+  border-radius:9px;
+  font-family:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+.comments-form button:disabled {
+  opacity:.5;
+  cursor:wait;
+}
 
-    .games-search input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 16px 48px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      outline: none;
-      background: #09182c;
-      color: white;
-      font-family: inherit;
-      font-size: 15px;
-      direction: ltr;
-      text-align: left;
-      transition: .25s;
-    }
+.comments-status {
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  margin:10px 0;
+  line-height:1.8;
+}
 
-    .games-search input:focus {
-      border-color: #00aaff;
-      box-shadow: 0 0 18px #008cff35;
-    }
+.comment-item {
+  background:#0b1c31;
+  border:1px solid #1d3854;
+  border-radius:11px;
+  padding:12px;
+  margin-bottom:10px;
+  overflow-wrap:anywhere;
+}
+.comment-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.comment-author {
+  color:#65ceff;
+  font-size:13px;
+  font-weight:700;
+}
+.comment-date {
+  color:#8398ae;
+  font-size:10px;
+}
+.comment-text {
+  color:#e0eaf4;
+  font-size:13px;
+  line-height:2;
+  white-space:pre-wrap;
+  text-align:right;
+  margin:8px 0;
+}
+.comment-actions {
+  display:flex;
+  gap:7px;
+  margin-top:9px;
+}
+.comment-actions button {
+  border:1px solid #31516d;
+  background:#102a43;
+  color:#8edbff;
+  border-radius:7px;
+  padding:6px 10px;
+  font-family:inherit;
+  font-size:11px;
+  cursor:pointer;
+}
+.comment-actions .delete-comment {
+  color:#ff9999;
+  border-color:#633b48;
+  background:#321c2a;
+}
+.comment-edit {
+  width:100%;
+  box-sizing:border-box;
+  background:#101f36;
+  color:white;
+  border:1px solid #234263;
+  border-radius:8px;
+  padding:9px;
+  font-family:inherit;
+  min-height:75px;
+  resize:vertical;
+}
+.comment-empty {
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+  padding:15px 5px;
+  line-height:2;
+}
 
-    .games-search input::placeholder {
-      color: #8296ad;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 15px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 21px;
-      pointer-events: none;
-    }
-
-    .clear-search {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: #123253;
-      color: #7bd5ff;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: none;
-      font-size: 20px;
-    }
-
-    .search-result {
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      margin: 12px 0 25px;
-      min-height: 24px;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 22px;
-      margin-top: 25px;
-    }
-
-    .game-card {
-      background: linear-gradient(145deg, #101f36, #091426);
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      overflow: hidden;
-      text-align: center;
-      transition: .25s;
-      box-shadow: 0 8px 25px #0003;
-    }
-
-    .game-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--cyan);
-      box-shadow: 0 0 22px #008cff33;
-    }
-
-    .game-cover {
-      width: 100%;
-      height: 260px;
-      object-fit: contain;
-      display: block;
-      background: #101e33;
-      padding: 8px;
-      box-sizing: border-box;
-      transition: transform .35s ease;
-    }
-
-    .game-card:hover .game-cover {
-      transform: scale(1.07);
-    }
-
-    .game-content {
-      padding: 14px 12px 18px;
-    }
-
-    .game-card h3 {
-      color: var(--cyan);
-      font-size: 17px;
-      margin: 4px 0 12px;
-      min-height: 28px;
-    }
-
-    .game-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 8px 0;
-    }
-
-    .game-id {
-      display: inline-block;
-      background: #06101f;
-      border: 1px solid var(--border);
-      color: #42c4ff;
-      padding: 7px 12px;
-      border-radius: 8px;
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-size: 12px;
-    }
-
-    .game-rating {
-      margin-top: 16px;
-      padding: 12px 5px;
-      border-top: 1px solid var(--border);
-    }
-
-    .rating-title {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
-
-    .rating-stars {
-      display: flex;
-      justify-content: center;
-      direction: ltr;
-      gap: 5px;
-    }
-
-    .rating-stars button {
-      background: transparent;
-      border: none;
-      color: #526174;
-      font-size: 25px;
-      cursor: pointer;
-      padding: 2px;
-      margin: 0;
-      transition: .2s;
-      line-height: 1.3;
-    }
-
-    .rating-stars button.active {
-      color: #ffc928;
-      text-shadow: 0 0 10px #ffc92888;
-    }
-
-    .rating-stars button:hover {
-      transform: scale(1.25);
-    }
-
-    .rating-stars button:disabled {
-      cursor: wait;
-      opacity: .6;
-    }
-
-    .rating-text {
-      color: var(--cyan);
-      font-size: 12px;
-      margin-top: 7px;
-    }
-
-    .game-card[hidden] {
-      display: none !important;
-    }
-
-    .no-results {
-      display: none;
-      text-align: center;
-      padding: 35px 15px;
-      margin-top: 20px;
-      background: #09182c;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      color: var(--muted);
-      line-height: 2;
-    }
-
-    .no-results strong {
-      display: block;
-      color: var(--cyan);
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-
-    .games-bottom {
-      text-align: center;
-      margin: 35px 0 10px;
-    }
-
-    .games-bottom p {
-      color: var(--muted);
-      line-height: 2;
-      margin-bottom: 18px;
-    }
-
-    .games-back {
-      display: inline-block;
-      background: linear-gradient(135deg, #008de0, #0065ad);
-      color: white;
-      text-decoration: none;
-      padding: 12px 26px;
-      border-radius: 11px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .games-back:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0 20px #008cff66;
-    }
-
-    @media(max-width:480px) {
-      .games-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .game-cover {
-        height: 210px;
-      }
-
-      .game-content {
-        padding: 12px 7px 15px;
-      }
-
-      .game-card h3 {
-        font-size: 14px;
-      }
-    }
-  </style>
+.game-card[hidden] {display:none!important}
+.no-results {
+  display:none;
+  text-align:center;
+  padding:35px 15px;
+  margin-top:20px;
+  background:#09182c;
+  border:1px solid var(--border);
+  border-radius:16px;
+  color:var(--muted);
+  line-height:2;
+}
+.no-results strong {
+  display:block;
+  color:var(--cyan);
+  font-size:20px;
+  margin-bottom:8px;
+}
+.games-bottom {
+  text-align:center;
+  margin:35px 0 10px;
+}
+.games-bottom p {
+  color:var(--muted);
+  line-height:2;
+  margin-bottom:18px;
+}
+.games-back {
+  display:inline-block;
+  background:linear-gradient(135deg,#008de0,#0065ad);
+  color:white;
+  text-decoration:none;
+  padding:12px 26px;
+  border-radius:11px;
+  font-weight:700;
+}
+@media(max-width:480px) {
+  .games-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .game-cover {height:210px}
+  .game-content {padding:12px 7px 15px}
+  .game-card h3 {font-size:14px}
+}
+</style>
 </head>
 
 <body>
@@ -322,64 +414,54 @@
 
 <main class="container">
 
-  <section class="games-hero">
-    <h1>🎮 گالری بازی‌های PS2</h1>
-    <p>
-      به مجموعه بازی‌های PRM PS2 GAMING خوش آمدید.
-      کاورها و مشخصات بازی‌های پلی‌استیشن ۲ را مشاهده کنید.
-    </p>
-  </section>
+<section class="games-hero">
+  <h1>🎮 گالری بازی‌های PS2</h1>
+  <p>
+    به مجموعه بازی‌های PRM PS2 GAMING خوش آمدید.
+    کاورها و مشخصات بازی‌های پلی‌استیشن ۲ را مشاهده کنید.
+  </p>
+</section>
 
-  <div class="games-info">
-    <span>🎮 کنسول: PlayStation 2</span>
-    <span>🕹️ تعداد بازی‌ها: <b id="totalGames">0</b></span>
-    <span>💙 By PRM</span>
-  </div>
+<div class="games-info">
+  <span>🎮 کنسول: PlayStation 2</span>
+  <span>🕹️ تعداد بازی‌ها: <b id="totalGames">0</b></span>
+  <span>💙 By PRM</span>
+</div>
 
-  <h2 class="section-title">🔎 جست‌وجوی بازی‌ها</h2>
+<h2 class="section-title">🔎 جست‌وجوی بازی‌ها</h2>
 
-  <div class="games-search">
-    <input
-      type="search"
-      id="gameSearch"
-      placeholder="نام بازی یا شناسه بازی را وارد کنید..."
-      autocomplete="off"
-      aria-label="جست‌وجوی بازی"
-    >
+<div class="games-search">
+  <input
+    type="search"
+    id="gameSearch"
+    placeholder="نام بازی یا شناسه بازی را وارد کنید..."
+    autocomplete="off"
+    aria-label="جست‌وجوی بازی"
+  >
+  <span class="search-icon">🔎</span>
+  <button class="clear-search" id="clearSearch" type="button">×</button>
+</div>
 
-    <span class="search-icon">🔎</span>
+<div class="search-result" id="searchResult" aria-live="polite">
+  در حال نمایش بازی‌ها...
+</div>
 
-    <button
-      class="clear-search"
-      id="clearSearch"
-      type="button"
-      aria-label="پاک کردن جست‌وجو"
-    >×</button>
-  </div>
+<h2 class="section-title">مجموعه بازی‌ها</h2>
 
-  <div class="search-result" id="searchResult" aria-live="polite">
-    در حال نمایش بازی‌ها...
-  </div>
+<section class="games-grid" id="gamesGrid"></section>
 
-  <h2 class="section-title">مجموعه بازی‌ها</h2>
+<div class="no-results" id="noResults">
+  <strong>😕 بازی پیدا نشد!</strong>
+  نام بازی یا شناسه دیگری را امتحان کن.
+</div>
 
-  <section class="games-grid" id="gamesGrid"></section>
-
-  <div class="no-results" id="noResults">
-    <strong>😕 بازی پیدا نشد!</strong>
-    نام بازی یا شناسه دیگری را امتحان کن.
-  </div>
-
-  <section class="games-bottom">
-    <p>
-      از گشت‌وگذار در گالری بازی‌های PS2 لذت ببرید!
-      برای مشاهده آموزش‌ها و مطالب بیشتر به صفحه اصلی برگردید.
-    </p>
-
-    <a class="games-back" href="index.html">
-      بازگشت به صفحه اصلی
-    </a>
-  </section>
+<section class="games-bottom">
+  <p>
+    از گشت‌وگذار در گالری بازی‌های PS2 لذت ببرید!
+    برای مشاهده آموزش‌ها و مطالب بیشتر به صفحه اصلی برگردید.
+  </p>
+  <a class="games-back" href="index.html">بازگشت به صفحه اصلی</a>
+</section>
 
 </main>
 
@@ -396,237 +478,453 @@
 
 <script>
 (function () {
+"use strict";
 
-  const games = [
-    { key: "pes-2013", name: "PES 2013", id: "SLES-55676", image: "images/games/game1.jpg" },
-    { key: "gta-san-andreas", name: "GTA San Andreas", id: "شناسه نامشخص", image: "images/games/game2.jpg" },
-    { key: "god-of-war-2", name: "God of War 2", id: "شناسه نامشخص", image: "images/games/game3.jpg" },
-    { key: "nfs-most-wanted", name: "NFS Most Wanted", id: "شناسه نامشخص", image: "images/games/game4.jpg" },
-    { key: "tekken-5", name: "Tekken 5", id: "شناسه نامشخص", image: "images/games/game5.jpg" },
-    { key: "mortal-kombat", name: "Mortal Kombat", id: "شناسه نامشخص", image: "images/games/game6.jpg" },
-    { key: "resident-evil-4", name: "Resident Evil 4", id: "شناسه نامشخص", image: "images/games/game7.jpg" },
-    { key: "black", name: "Black", id: "شناسه نامشخص", image: "images/games/game8.jpg" },
-    { key: "prince-of-persia", name: "Prince of Persia", id: "شناسه نامشخص", image: "images/games/game9.jpg" },
-    { key: "burnout-3", name: "Burnout 3", id: "شناسه نامشخص", image: "images/games/game10.jpg" },
-    { key: "god-hand", name: "God Hand", id: "SLES-54490", image: "images/games/game11.jpg" },
-    { key: "gta-vice-city", name: "Grand Theft Auto: Vice City", id: "SLES-51061", image: "images/games/game12.jpg" },
-    { key: "silent-hill-2", name: "Silent Hill 2", id: "SLES-50382", image: "images/games/game13.jpg" },
-    { key: "gran-turismo-4", name: "Gran Turismo 4", id: "SCES-51719", image: "images/games/game14.jpg" },
-    { key: "red-dead-revolver", name: "Red Dead Revolver", id: "SLES-52478", image: "images/games/game15.jpg" },
-    { key: "mk-armageddon", name: "Mortal Kombat: Armageddon", id: "SLES-54156", image: "images/games/game16.jpg" },
-    { key: "shadow-colossus", name: "Shadow of the Colossus", id: "SCES-53326", image: "images/games/game17.jpg" },
-    { key: "sands-of-time", name: "Prince of Persia: The Sands of Time", id: "SLES-51918", image: "images/games/game18.jpg" },
-    { key: "ratchet-clank", name: "Ratchet & Clank", id: "SCES-50916", image: "images/games/game19.jpg" },
-    { key: "nfs-underground-2", name: "Need for Speed: Underground 2", id: "SLES-52725", image: "images/games/game20.jpg" }
-  ];
+const games = [
+  {key:"pes-2013",name:"PES 2013",id:"SLES-55676",image:"images/games/game1.jpg"},
+  {key:"gta-san-andreas",name:"GTA San Andreas",id:"شناسه نامشخص",image:"images/games/game2.jpg"},
+  {key:"god-of-war-2",name:"God of War 2",id:"شناسه نامشخص",image:"images/games/game3.jpg"},
+  {key:"nfs-most-wanted",name:"NFS Most Wanted",id:"شناسه نامشخص",image:"images/games/game4.jpg"},
+  {key:"tekken-5",name:"Tekken 5",id:"شناسه نامشخص",image:"images/games/game5.jpg"},
+  {key:"mortal-kombat",name:"Mortal Kombat",id:"شناسه نامشخص",image:"images/games/game6.jpg"},
+  {key:"resident-evil-4",name:"Resident Evil 4",id:"شناسه نامشخص",image:"images/games/game7.jpg"},
+  {key:"black",name:"Black",id:"شناسه نامشخص",image:"images/games/game8.jpg"},
+  {key:"prince-of-persia",name:"Prince of Persia",id:"شناسه نامشخص",image:"images/games/game9.jpg"},
+  {key:"burnout-3",name:"Burnout 3",id:"شناسه نامشخص",image:"images/games/game10.jpg"},
+  {key:"god-hand",name:"God Hand",id:"SLES-54490",image:"images/games/game11.jpg"},
+  {key:"gta-vice-city",name:"Grand Theft Auto: Vice City",id:"SLES-51061",image:"images/games/game12.jpg"},
+  {key:"silent-hill-2",name:"Silent Hill 2",id:"SLES-50382",image:"images/games/game13.jpg"},
+  {key:"gran-turismo-4",name:"Gran Turismo 4",id:"SCES-51719",image:"images/games/game14.jpg"},
+  {key:"red-dead-revolver",name:"Red Dead Revolver",id:"SLES-52478",image:"images/games/game15.jpg"},
+  {key:"mk-armageddon",name:"Mortal Kombat: Armageddon",id:"SLES-54156",image:"images/games/game16.jpg"},
+  {key:"shadow-colossus",name:"Shadow of the Colossus",id:"SCES-53326",image:"images/games/game17.jpg"},
+  {key:"sands-of-time",name:"Prince of Persia: The Sands of Time",id:"SLES-51918",image:"images/games/game18.jpg"},
+  {key:"ratchet-clank",name:"Ratchet & Clank",id:"SCES-50916",image:"images/games/game19.jpg"},
+  {key:"nfs-underground-2",name:"Need for Speed: Underground 2",id:"SLES-52725",image:"images/games/game20.jpg"}
+];
 
-  const grid = document.getElementById("gamesGrid");
-  const totalGames = document.getElementById("totalGames");
-  const input = document.getElementById("gameSearch");
-  const clearButton = document.getElementById("clearSearch");
-  const result = document.getElementById("searchResult");
-  const noResults = document.getElementById("noResults");
+const grid = document.getElementById("gamesGrid");
+const input = document.getElementById("gameSearch");
+const clearButton = document.getElementById("clearSearch");
+const result = document.getElementById("searchResult");
+const noResults = document.getElementById("noResults");
+const cardMap = new Map();
 
-  const cardMap = new Map();
+function makeElement(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
 
-  function createGameCard(game) {
-    const card = document.createElement("article");
-    card.className = "game-card";
+function formatDate(value) {
+  const date = new Date(value);
+  if (isNaN(date.getTime())) return "تاریخ نامشخص";
 
-    const image = document.createElement("img");
-    image.className = "game-cover";
-    image.src = game.image;
-    image.alt = game.name;
-    image.loading = "lazy";
+  return new Intl.DateTimeFormat("fa-IR", {
+    dateStyle:"medium",
+    timeStyle:"short"
+  }).format(date);
+}
 
-    const content = document.createElement("div");
-    content.className = "game-content";
+// =====================================
+// ساخت کارت بازی
+// =====================================
 
-    const title = document.createElement("h3");
-    title.textContent = game.name;
+function createGameCard(game) {
+  const card = makeElement("article","game-card");
 
-    const label = document.createElement("p");
-    label.textContent = "شناسه بازی:";
+  const image = makeElement("img","game-cover");
+  image.src = game.image;
+  image.alt = game.name;
+  image.loading = "lazy";
 
-    const id = document.createElement("span");
-    id.className = "game-id";
-    id.textContent = game.id;
+  const content = makeElement("div","game-content");
+  const title = makeElement("h3","",game.name);
+  const label = makeElement("p","","شناسه بازی:");
+  const id = makeElement("span","game-id",game.id);
 
-    const ratingBox = document.createElement("div");
-    ratingBox.className = "game-rating";
+  // امتیازدهی
+  const ratingBox = makeElement("div","game-rating");
+  const ratingTitle = makeElement("div","rating-title","به این بازی امتیاز بده:");
+  const starsBox = makeElement("div","rating-stars");
+  const ratingText = makeElement("div","rating-text","در حال دریافت امتیازها...");
+  const averageText = makeElement("div","rating-text","در حال محاسبه میانگین...");
 
-    const ratingTitle = document.createElement("div");
-    ratingTitle.className = "rating-title";
-    ratingTitle.textContent = "به این بازی امتیاز بده:";
+  let selectedRating = 0;
+  let average = 0;
+  let voteCount = 0;
+  let savingRating = false;
 
-    const starsBox = document.createElement("div");
-    starsBox.className = "rating-stars";
+  function updateStars() {
+    starsBox.querySelectorAll("button").forEach(function(star,index) {
+      star.classList.toggle("active",index < selectedRating);
+    });
 
-    const ratingText = document.createElement("div");
-    ratingText.className = "rating-text";
-    ratingText.textContent = "در حال دریافت امتیازها...";
+    ratingText.textContent = selectedRating
+      ? "امتیاز شما: " + selectedRating + " از ۵"
+      : "شما هنوز امتیازی ثبت نکرده‌اید";
 
-    const averageText = document.createElement("div");
-    averageText.className = "rating-text";
-    averageText.textContent = "در حال محاسبه میانگین...";
+    averageText.textContent = voteCount
+      ? "میانگین: " + average.toFixed(1) + " از ۵ | " + voteCount + " رأی"
+      : "هنوز رأیی ثبت نشده است";
+  }
 
-    let selectedRating = 0;
-    let average = 0;
-    let voteCount = 0;
-    let saving = false;
+  for (let i=1;i<=5;i++) {
+    const star = makeElement("button","","★");
+    star.type = "button";
+    star.setAttribute("aria-label",i+" ستاره");
 
-    function updateStars() {
-      starsBox.querySelectorAll("button").forEach(function (star, index) {
-        star.classList.toggle("active", index < selectedRating);
-      });
+    star.addEventListener("click",async function() {
+      if (savingRating) return;
 
-      ratingText.textContent = selectedRating
-        ? "امتیاز شما: " + selectedRating + " از ۵"
-        : "شما هنوز امتیازی ثبت نکرده‌اید";
+      savingRating = true;
+      starsBox.querySelectorAll("button").forEach(b=>b.disabled=true);
 
-      averageText.textContent = voteCount
-        ? "میانگین: " + average.toFixed(1) + " از ۵ | " + voteCount + " رأی"
-        : "هنوز رأیی ثبت نشده است";
+      try {
+        await window.PRMRatings.save(game.key,i);
+        await refreshAllRatings();
+      } catch(error) {
+        console.error("Rating save error:",error);
+        alert("ثبت امتیاز انجام نشد. لطفاً اتصال و دسترسی دیتابیس را بررسی کن.");
+      } finally {
+        savingRating = false;
+        starsBox.querySelectorAll("button").forEach(b=>b.disabled=false);
+      }
+    });
+
+    starsBox.appendChild(star);
+  }
+
+  ratingBox.append(
+    ratingTitle,
+    starsBox,
+    ratingText,
+    averageText
+  );
+
+  // =====================================
+  // بخش نظرات
+  // =====================================
+
+  const commentsArea = makeElement("div","comments-area");
+  const commentsToggle = makeElement("button","comments-toggle","💬 Comments");
+  commentsToggle.type = "button";
+
+  const commentsPanel = makeElement("div","comments-panel");
+
+  const commentsForm = makeElement("form","comments-form");
+
+  const nameInput = makeElement("input");
+  nameInput.type = "text";
+  nameInput.maxLength = 30;
+  nameInput.placeholder = "نام نمایشی شما";
+  nameInput.required = true;
+  nameInput.autocomplete = "nickname";
+  nameInput.setAttribute("aria-label","نام نمایشی");
+
+  const commentInput = makeElement("textarea");
+  commentInput.maxLength = 1000;
+  commentInput.placeholder = "نظر خودت درباره این بازی رو بنویس...";
+  commentInput.required = true;
+  commentInput.setAttribute("aria-label","متن نظر");
+
+  const sendButton = makeElement("button","","ارسال نظر");
+  sendButton.type = "submit";
+
+  const commentsStatus = makeElement("div","comments-status","برای دیدن نظرات، بخش Comments را باز کن.");
+  const commentsList = makeElement("div","comments-list");
+
+  commentsForm.append(nameInput,commentInput,sendButton);
+  commentsPanel.append(commentsForm,commentsStatus,commentsList);
+  commentsArea.append(commentsToggle,commentsPanel);
+
+  let commentsLoaded = false;
+  let loadingComments = false;
+  let sendingComment = false;
+
+  function renderComments(rows,userId) {
+    commentsList.replaceChildren();
+
+    if (!rows.length) {
+      commentsList.appendChild(
+        makeElement("div","comment-empty","هنوز نظری برای این بازی ثبت نشده است. اولین نفر باش!")
+      );
+      return;
     }
 
-    for (let i = 1; i <= 5; i++) {
-      const star = document.createElement("button");
-      star.type = "button";
-      star.textContent = "★";
-      star.setAttribute("aria-label", i + " ستاره");
+    rows.forEach(function(row) {
+      const item = makeElement("div","comment-item");
 
-      star.addEventListener("click", async function () {
-        if (saving) return;
+      const header = makeElement("div","comment-header");
+      const author = makeElement("span","comment-author",row.userName || "کاربر");
+      const date = makeElement("span","comment-date",formatDate(row.createdAt));
 
-        saving = true;
-        starsBox.querySelectorAll("button").forEach(function (button) {
-          button.disabled = true;
-        });
+      header.append(author,date);
 
-        try {
-          await window.PRMRatings.save(game.key, i);
-          await refreshAllRatings();
-        } catch (error) {
-          console.error("Rating save error:", error);
-          alert("ثبت امتیاز انجام نشد. اتصال و دسترسی دیتابیس را بررسی کن.");
-        } finally {
-          saving = false;
-          starsBox.querySelectorAll("button").forEach(function (button) {
-            button.disabled = false;
+      const text = makeElement("div","comment-text",row.comment || "");
+      item.append(header,text);
+
+      // فقط صاحب نظر دکمه‌های ویرایش و حذف را می‌بیند
+      if (row.userId === userId) {
+        const actions = makeElement("div","comment-actions");
+
+        const editButton = makeElement("button","","ویرایش");
+        editButton.type = "button";
+
+        const deleteButton = makeElement("button","delete-comment","حذف");
+        deleteButton.type = "button";
+
+        editButton.addEventListener("click",function() {
+          const editor = makeElement("textarea","comment-edit");
+          editor.maxLength = 1000;
+          editor.value = row.comment || "";
+
+          const saveButton = makeElement("button","","ذخیره تغییرات");
+          saveButton.type = "button";
+
+          const cancelButton = makeElement("button","","انصراف");
+          cancelButton.type = "button";
+
+          const editorActions = makeElement("div","comment-actions");
+          editorActions.append(saveButton,cancelButton);
+
+          text.replaceWith(editor);
+          actions.replaceWith(editorActions);
+
+          saveButton.addEventListener("click",async function() {
+            const newText = editor.value.trim();
+
+            if (!newText) {
+              alert("متن نظر نمی‌تواند خالی باشد.");
+              return;
+            }
+
+            saveButton.disabled = true;
+
+            try {
+              await window.PRMComments.edit(row.$id,newText);
+              await loadComments();
+            } catch(error) {
+              console.error("Edit comment error:",error);
+              alert("ویرایش نظر انجام نشد. لطفاً دوباره تلاش کن.");
+              saveButton.disabled = false;
+            }
           });
-        }
-      });
 
-      starsBox.appendChild(star);
+          cancelButton.addEventListener("click",function() {
+            loadComments();
+          });
+        });
+
+        deleteButton.addEventListener("click",async function() {
+          if (!confirm("آیا از حذف این نظر مطمئنی؟")) return;
+
+          deleteButton.disabled = true;
+
+          try {
+            await window.PRMComments.delete(row.$id);
+            await loadComments();
+          } catch(error) {
+            console.error("Delete comment error:",error);
+            alert("حذف نظر انجام نشد. لطفاً دوباره تلاش کن.");
+            deleteButton.disabled = false;
+          }
+        });
+
+        actions.append(editButton,deleteButton);
+        item.appendChild(actions);
+      }
+
+      commentsList.appendChild(item);
+    });
+  }
+
+  async function loadComments() {
+    if (loadingComments) return;
+
+    loadingComments = true;
+    commentsStatus.textContent = "در حال دریافت نظرات...";
+    commentsToggle.disabled = true;
+
+    try {
+      const user = await window.PRMComments.ready;
+      const rows = await window.PRMComments.load(game.key);
+
+      renderComments(rows,user.$id);
+
+      commentsStatus.textContent = rows.length
+        ? "تعداد نظرات: " + rows.length
+        : "هنوز نظری ثبت نشده است.";
+
+      commentsLoaded = true;
+    } catch(error) {
+      console.error("Load comments error:",error);
+      commentsStatus.textContent = "دریافت نظرات ناموفق بود. دوباره تلاش کن.";
+      commentsLoaded = false;
+    } finally {
+      loadingComments = false;
+      commentsToggle.disabled = false;
+    }
+  }
+
+  commentsToggle.addEventListener("click",async function() {
+    const isOpen = commentsPanel.classList.toggle("open");
+
+    if (isOpen && !commentsLoaded) {
+      await loadComments();
+    }
+  });
+
+  commentsForm.addEventListener("submit",async function(event) {
+    event.preventDefault();
+
+    if (sendingComment) return;
+
+    const userName = nameInput.value.trim();
+    const comment = commentInput.value.trim();
+
+    if (!userName || !comment) {
+      alert("لطفاً نام و متن نظر را وارد کن.");
+      return;
     }
 
-    ratingBox.appendChild(ratingTitle);
-    ratingBox.appendChild(starsBox);
-    ratingBox.appendChild(ratingText);
-    ratingBox.appendChild(averageText);
+    if (userName.length > 30 || comment.length > 1000) {
+      alert("نام حداکثر ۳۰ و متن نظر حداکثر ۱۰۰۰ کاراکتر است.");
+      return;
+    }
 
-    content.appendChild(title);
-    content.appendChild(label);
-    content.appendChild(id);
-    content.appendChild(ratingBox);
+    sendingComment = true;
+    sendButton.disabled = true;
+    sendButton.textContent = "در حال ارسال...";
+    commentsStatus.textContent = "در حال ثبت نظر...";
 
-    card.appendChild(image);
-    card.appendChild(content);
+    try {
+      await window.PRMComments.add(game.key,userName,comment);
 
-    cardMap.set(game.key, {
-      update: function (rows, userId) {
-        const gameRows = rows.filter(function (row) {
-          return row.gameId === game.key;
-        });
+      commentInput.value = "";
+      commentsStatus.textContent = "نظر با موفقیت ثبت شد.";
 
-        voteCount = gameRows.length;
-
-        const sum = gameRows.reduce(function (total, row) {
-          return total + Number(row.rating || 0);
-        }, 0);
-
-        average = voteCount ? sum / voteCount : 0;
-
-        const myRow = gameRows.find(function (row) {
-          return row.userId === userId;
-        });
-
-        selectedRating = myRow ? Number(myRow.rating) : 0;
-
-        updateStars();
-      }
-    });
-
-    return card;
-  }
-
-  games.forEach(function (game) {
-    grid.appendChild(createGameCard(game));
+      await loadComments();
+    } catch(error) {
+      console.error("Add comment error:",error);
+      commentsStatus.textContent = "ثبت نظر ناموفق بود.";
+      alert("نظر ثبت نشد. Console را برای بررسی خطا نگاه کن.");
+    } finally {
+      sendingComment = false;
+      sendButton.disabled = false;
+      sendButton.textContent = "ارسال نظر";
+    }
   });
 
-  const cards = Array.from(grid.querySelectorAll(".game-card"));
-  const total = cards.length;
+  // ساخت کارت
+  content.append(title,label,id,ratingBox,commentsArea);
+  card.append(image,content);
 
-  totalGames.textContent = total;
+  cardMap.set(game.key,{
+    update:function(rows,userId) {
+      const gameRows = rows.filter(row=>row.gameId===game.key);
 
-  async function refreshAllRatings() {
-    const user = await window.PRMRatings.ready;
-    const rows = await window.PRMRatings.loadAll();
+      voteCount = gameRows.length;
 
-    games.forEach(function (game) {
-      cardMap.get(game.key).update(rows, user.$id);
-    });
-  }
+      const sum = gameRows.reduce(
+        (total,row)=>total+Number(row.rating || 0),0
+      );
 
-  function normalize(value) {
-    return value
-      .toLocaleLowerCase()
-      .replace(/[\s\-_.]+/g, "")
-      .trim();
-  }
+      average = voteCount ? sum/voteCount : 0;
 
-  function filterGames() {
-    const query = normalize(input.value);
-    let count = 0;
+      const myRow = gameRows.find(row=>row.userId===userId);
+      selectedRating = myRow ? Number(myRow.rating) : 0;
 
-    cards.forEach(function (card) {
-      const name = card.querySelector("h3").textContent;
-      const id = card.querySelector(".game-id").textContent;
-
-      const matches = normalize(name + " " + id).includes(query);
-
-      card.hidden = !matches;
-
-      if (matches) count++;
-    });
-
-    clearButton.style.display = input.value ? "block" : "none";
-    noResults.style.display = count === 0 ? "block" : "none";
-
-    result.textContent = query === ""
-      ? "نمایش همه " + total + " بازی"
-      : "تعداد بازی‌های پیدا شده: " + count + " از " + total;
-  }
-
-  input.addEventListener("input", filterGames);
-
-  clearButton.addEventListener("click", function () {
-    input.value = "";
-    filterGames();
-    input.focus();
+      updateStars();
+    }
   });
 
+  return card;
+}
+
+// ساخت ۲۰ کارت بازی
+games.forEach(game=>{
+  grid.appendChild(createGameCard(game));
+});
+
+document.getElementById("totalGames").textContent = games.length;
+
+const cards = Array.from(grid.querySelectorAll(".game-card"));
+
+// =====================================
+// دریافت امتیازهای همه بازی‌ها
+// =====================================
+
+async function refreshAllRatings() {
+  const user = await window.PRMRatings.ready;
+  const rows = await window.PRMRatings.loadAll();
+
+  games.forEach(game=>{
+    cardMap.get(game.key).update(rows,user.$id);
+  });
+}
+
+// =====================================
+// جست‌وجوی بازی‌ها
+// =====================================
+
+function normalize(value) {
+  return value
+    .toLocaleLowerCase()
+    .replace(/[\s\-_.]+/g,"")
+    .trim();
+}
+
+function filterGames() {
+  const query = normalize(input.value);
+  let count = 0;
+
+  cards.forEach(card=>{
+    const name = card.querySelector("h3").textContent;
+    const id = card.querySelector(".game-id").textContent;
+
+    const matches = normalize(name+" "+id).includes(query);
+
+    card.hidden = !matches;
+
+    if (matches) count++;
+  });
+
+  clearButton.style.display = input.value ? "block" : "none";
+  noResults.style.display = count===0 ? "block" : "none";
+
+  result.textContent = query===""
+    ? "نمایش همه "+games.length+" بازی"
+    : "تعداد بازی‌های پیدا شده: "+count+" از "+games.length;
+}
+
+input.addEventListener("input",filterGames);
+
+clearButton.addEventListener("click",function() {
+  input.value = "";
   filterGames();
+  input.focus();
+});
 
-  refreshAllRatings().catch(function (error) {
-    console.error("Loading ratings error:", error);
+filterGames();
 
-    document.querySelectorAll(".rating-text").forEach(function (element) {
-      if (element.textContent.includes("در حال")) {
-        element.textContent = "دریافت امتیازها ناموفق بود";
-      }
-    });
+// =====================================
+// شروع سیستم‌ها
+// =====================================
+
+if (!window.PRMRatings || !window.PRMComments) {
+  console.error("PRM Appwrite systems not found!");
+  alert("سیستم Appwrite بارگذاری نشده است. فایل appwrite.js را بررسی کن.");
+} else {
+  refreshAllRatings().catch(error=>{
+    console.error("Loading ratings error:",error);
   });
+
+  window.PRMComments.ready.catch(error=>{
+    console.error("Comments authentication error:",error);
+  });
+}
 
 })();
 </script>
