@@ -181,7 +181,6 @@
       font-size: 12px;
     }
 
-    /* سیستم امتیازدهی */
     .game-rating {
       margin-top: 16px;
       padding: 12px 5px;
@@ -220,6 +219,11 @@
 
     .rating-stars button:hover {
       transform: scale(1.25);
+    }
+
+    .rating-stars button:disabled {
+      cursor: wait;
+      opacity: .6;
     }
 
     .rating-text {
@@ -386,30 +390,34 @@
   <p>© تمامی حقوق محفوظ است.</p>
 </footer>
 
+<script src="effects.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+<script src="appwrite.js"></script>
+
 <script>
 (function () {
 
   const games = [
-    { name: "PES 2013", id: "SLES-55676", image: "images/games/game1.jpg" },
-    { name: "GTA San Andreas", id: "شناسه نامشخص", image: "images/games/game2.jpg" },
-    { name: "God of War 2", id: "شناسه نامشخص", image: "images/games/game3.jpg" },
-    { name: "NFS Most Wanted", id: "شناسه نامشخص", image: "images/games/game4.jpg" },
-    { name: "Tekken 5", id: "شناسه نامشخص", image: "images/games/game5.jpg" },
-    { name: "Mortal Kombat", id: "شناسه نامشخص", image: "images/games/game6.jpg" },
-    { name: "Resident Evil 4", id: "شناسه نامشخص", image: "images/games/game7.jpg" },
-    { name: "Black", id: "شناسه نامشخص", image: "images/games/game8.jpg" },
-    { name: "Prince of Persia", id: "شناسه نامشخص", image: "images/games/game9.jpg" },
-    { name: "Burnout 3", id: "شناسه نامشخص", image: "images/games/game10.jpg" },
-    { name: "God Hand", id: "SLES-54490", image: "images/games/game11.jpg" },
-    { name: "Grand Theft Auto: Vice City", id: "SLES-51061", image: "images/games/game12.jpg" },
-    { name: "Silent Hill 2", id: "SLES-50382", image: "images/games/game13.jpg" },
-    { name: "Gran Turismo 4", id: "SCES-51719", image: "images/games/game14.jpg" },
-    { name: "Red Dead Revolver", id: "SLES-52478", image: "images/games/game15.jpg" },
-    { name: "Mortal Kombat: Armageddon", id: "SLES-54156", image: "images/games/game16.jpg" },
-    { name: "Shadow of the Colossus", id: "SCES-53326", image: "images/games/game17.jpg" },
-    { name: "Prince of Persia: The Sands of Time", id: "SLES-51918", image: "images/games/game18.jpg" },
-    { name: "Ratchet & Clank", id: "SCES-50916", image: "images/games/game19.jpg" },
-    { name: "Need for Speed: Underground 2", id: "SLES-52725", image: "images/games/game20.jpg" }
+    { key: "pes-2013", name: "PES 2013", id: "SLES-55676", image: "images/games/game1.jpg" },
+    { key: "gta-san-andreas", name: "GTA San Andreas", id: "شناسه نامشخص", image: "images/games/game2.jpg" },
+    { key: "god-of-war-2", name: "God of War 2", id: "شناسه نامشخص", image: "images/games/game3.jpg" },
+    { key: "nfs-most-wanted", name: "NFS Most Wanted", id: "شناسه نامشخص", image: "images/games/game4.jpg" },
+    { key: "tekken-5", name: "Tekken 5", id: "شناسه نامشخص", image: "images/games/game5.jpg" },
+    { key: "mortal-kombat", name: "Mortal Kombat", id: "شناسه نامشخص", image: "images/games/game6.jpg" },
+    { key: "resident-evil-4", name: "Resident Evil 4", id: "شناسه نامشخص", image: "images/games/game7.jpg" },
+    { key: "black", name: "Black", id: "شناسه نامشخص", image: "images/games/game8.jpg" },
+    { key: "prince-of-persia", name: "Prince of Persia", id: "شناسه نامشخص", image: "images/games/game9.jpg" },
+    { key: "burnout-3", name: "Burnout 3", id: "شناسه نامشخص", image: "images/games/game10.jpg" },
+    { key: "god-hand", name: "God Hand", id: "SLES-54490", image: "images/games/game11.jpg" },
+    { key: "gta-vice-city", name: "Grand Theft Auto: Vice City", id: "SLES-51061", image: "images/games/game12.jpg" },
+    { key: "silent-hill-2", name: "Silent Hill 2", id: "SLES-50382", image: "images/games/game13.jpg" },
+    { key: "gran-turismo-4", name: "Gran Turismo 4", id: "SCES-51719", image: "images/games/game14.jpg" },
+    { key: "red-dead-revolver", name: "Red Dead Revolver", id: "SLES-52478", image: "images/games/game15.jpg" },
+    { key: "mk-armageddon", name: "Mortal Kombat: Armageddon", id: "SLES-54156", image: "images/games/game16.jpg" },
+    { key: "shadow-colossus", name: "Shadow of the Colossus", id: "SCES-53326", image: "images/games/game17.jpg" },
+    { key: "sands-of-time", name: "Prince of Persia: The Sands of Time", id: "SLES-51918", image: "images/games/game18.jpg" },
+    { key: "ratchet-clank", name: "Ratchet & Clank", id: "SCES-50916", image: "images/games/game19.jpg" },
+    { key: "nfs-underground-2", name: "Need for Speed: Underground 2", id: "SLES-52725", image: "images/games/game20.jpg" }
   ];
 
   const grid = document.getElementById("gamesGrid");
@@ -418,6 +426,8 @@
   const clearButton = document.getElementById("clearSearch");
   const result = document.getElementById("searchResult");
   const noResults = document.getElementById("noResults");
+
+  const cardMap = new Map();
 
   function createGameCard(game) {
     const card = document.createElement("article");
@@ -442,7 +452,6 @@
     id.className = "game-id";
     id.textContent = game.id;
 
-    // سیستم امتیازدهی بازی
     const ratingBox = document.createElement("div");
     ratingBox.className = "game-rating";
 
@@ -455,33 +464,57 @@
 
     const ratingText = document.createElement("div");
     ratingText.className = "rating-text";
+    ratingText.textContent = "در حال دریافت امتیازها...";
 
-    const storageKey = "PRM_GAME_RATING_" + game.name;
-    let selectedRating = Number(localStorage.getItem(storageKey)) || 0;
+    const averageText = document.createElement("div");
+    averageText.className = "rating-text";
+    averageText.textContent = "در حال محاسبه میانگین...";
+
+    let selectedRating = 0;
+    let average = 0;
+    let voteCount = 0;
+    let saving = false;
 
     function updateStars() {
-      const starButtons = starsBox.querySelectorAll("button");
-
-      starButtons.forEach(function(star, index) {
+      starsBox.querySelectorAll("button").forEach(function (star, index) {
         star.classList.toggle("active", index < selectedRating);
       });
 
       ratingText.textContent = selectedRating
         ? "امتیاز شما: " + selectedRating + " از ۵"
-        : "هنوز امتیازی ثبت نشده";
+        : "شما هنوز امتیازی ثبت نکرده‌اید";
+
+      averageText.textContent = voteCount
+        ? "میانگین: " + average.toFixed(1) + " از ۵ | " + voteCount + " رأی"
+        : "هنوز رأیی ثبت نشده است";
     }
 
     for (let i = 1; i <= 5; i++) {
       const star = document.createElement("button");
-
       star.type = "button";
       star.textContent = "★";
       star.setAttribute("aria-label", i + " ستاره");
 
-      star.addEventListener("click", function() {
-        selectedRating = i;
-        localStorage.setItem(storageKey, String(i));
-        updateStars();
+      star.addEventListener("click", async function () {
+        if (saving) return;
+
+        saving = true;
+        starsBox.querySelectorAll("button").forEach(function (button) {
+          button.disabled = true;
+        });
+
+        try {
+          await window.PRMRatings.save(game.key, i);
+          await refreshAllRatings();
+        } catch (error) {
+          console.error("Rating save error:", error);
+          alert("ثبت امتیاز انجام نشد. اتصال و دسترسی دیتابیس را بررسی کن.");
+        } finally {
+          saving = false;
+          starsBox.querySelectorAll("button").forEach(function (button) {
+            button.disabled = false;
+          });
+        }
       });
 
       starsBox.appendChild(star);
@@ -490,21 +523,44 @@
     ratingBox.appendChild(ratingTitle);
     ratingBox.appendChild(starsBox);
     ratingBox.appendChild(ratingText);
+    ratingBox.appendChild(averageText);
 
     content.appendChild(title);
     content.appendChild(label);
     content.appendChild(id);
     content.appendChild(ratingBox);
 
-    updateStars();
-
     card.appendChild(image);
     card.appendChild(content);
+
+    cardMap.set(game.key, {
+      update: function (rows, userId) {
+        const gameRows = rows.filter(function (row) {
+          return row.gameId === game.key;
+        });
+
+        voteCount = gameRows.length;
+
+        const sum = gameRows.reduce(function (total, row) {
+          return total + Number(row.rating || 0);
+        }, 0);
+
+        average = voteCount ? sum / voteCount : 0;
+
+        const myRow = gameRows.find(function (row) {
+          return row.userId === userId;
+        });
+
+        selectedRating = myRow ? Number(myRow.rating) : 0;
+
+        updateStars();
+      }
+    });
 
     return card;
   }
 
-  games.forEach(function(game) {
+  games.forEach(function (game) {
     grid.appendChild(createGameCard(game));
   });
 
@@ -512,6 +568,15 @@
   const total = cards.length;
 
   totalGames.textContent = total;
+
+  async function refreshAllRatings() {
+    const user = await window.PRMRatings.ready;
+    const rows = await window.PRMRatings.loadAll();
+
+    games.forEach(function (game) {
+      cardMap.get(game.key).update(rows, user.$id);
+    });
+  }
 
   function normalize(value) {
     return value
@@ -524,33 +589,28 @@
     const query = normalize(input.value);
     let count = 0;
 
-    cards.forEach(function(card) {
+    cards.forEach(function (card) {
       const name = card.querySelector("h3").textContent;
       const id = card.querySelector(".game-id").textContent;
 
-      const text = normalize(name + " " + id);
-      const matches = text.includes(query);
+      const matches = normalize(name + " " + id).includes(query);
 
       card.hidden = !matches;
 
-      if (matches) {
-        count++;
-      }
+      if (matches) count++;
     });
 
     clearButton.style.display = input.value ? "block" : "none";
     noResults.style.display = count === 0 ? "block" : "none";
 
-    if (query === "") {
-      result.textContent = "نمایش همه " + total + " بازی";
-    } else {
-      result.textContent = "تعداد بازی‌های پیدا شده: " + count + " از " + total;
-    }
+    result.textContent = query === ""
+      ? "نمایش همه " + total + " بازی"
+      : "تعداد بازی‌های پیدا شده: " + count + " از " + total;
   }
 
   input.addEventListener("input", filterGames);
 
-  clearButton.addEventListener("click", function() {
+  clearButton.addEventListener("click", function () {
     input.value = "";
     filterGames();
     input.focus();
@@ -558,10 +618,18 @@
 
   filterGames();
 
+  refreshAllRatings().catch(function (error) {
+    console.error("Loading ratings error:", error);
+
+    document.querySelectorAll(".rating-text").forEach(function (element) {
+      if (element.textContent.includes("در حال")) {
+        element.textContent = "دریافت امتیازها ناموفق بود";
+      }
+    });
+  });
+
 })();
 </script>
-
-<script src="effects.js" defer></script>
 
 </body>
 </html>
