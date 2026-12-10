@@ -50,6 +50,76 @@
       font-size: 14px;
     }
 
+    /* جست‌وجوی بازی‌ها */
+    .games-search {
+      max-width: 650px;
+      margin: 25px auto 15px;
+      position: relative;
+    }
+
+    .games-search input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 16px 48px 16px 48px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      outline: none;
+      background: #09182c;
+      color: white;
+      font-family: inherit;
+      font-size: 15px;
+      transition: .25s;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .games-search input:focus {
+      border-color: #00aaff;
+      box-shadow: 0 0 18px #008cff35;
+    }
+
+    .games-search input::placeholder {
+      color: #8296ad;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 21px;
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #123253;
+      color: #7bd5ff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+      font-size: 17px;
+    }
+
+    .clear-search:hover {
+      background: #075b91;
+      color: white;
+    }
+
+    .search-result {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin: 12px 0 25px;
+      min-height: 24px;
+    }
+
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -114,6 +184,25 @@
       direction: ltr;
       unicode-bidi: isolate;
       font-size: 12px;
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 35px 15px;
+      margin-top: 20px;
+      background: #09182c;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .no-results strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 20px;
+      margin-bottom: 8px;
     }
 
     .games-bottom {
@@ -193,13 +282,31 @@
 
   <div class="games-info">
     <span>🎮 کنسول: PlayStation 2</span>
-    <span>🕹️ تعداد بازی‌ها: 10</span>
+    <span>🕹️ تعداد بازی‌ها: <b id="totalGames">10</b></span>
     <span>💙 By PRM</span>
+  </div>
+
+  <h2 class="section-title">جست‌وجوی بازی‌ها</h2>
+
+  <div class="games-search">
+    <input
+      type="search"
+      id="gameSearch"
+      placeholder="نام بازی یا شناسه بازی را وارد کنید..."
+      autocomplete="off"
+      aria-label="جست‌وجوی بازی"
+    >
+    <span class="search-icon">🔎</span>
+    <button class="clear-search" id="clearSearch" type="button" aria-label="پاک کردن جست‌وجو">×</button>
+  </div>
+
+  <div class="search-result" id="searchResult" aria-live="polite">
+    نمایش همه ۱۰ بازی
   </div>
 
   <h2 class="section-title">مجموعه بازی‌ها</h2>
 
-  <section class="games-grid">
+  <section class="games-grid" id="gamesGrid">
 
     <article class="game-card">
       <img class="game-cover" src="images/games/game1.jpg" alt="PES 2013">
@@ -293,6 +400,11 @@
 
   </section>
 
+  <div class="no-results" id="noResults">
+    <strong>😕 بازی پیدا نشد!</strong>
+    نام بازی یا شناسه دیگری را امتحان کن.
+  </div>
+
   <section class="games-bottom">
     <p>
       از گشت‌وگذار در گالری بازی‌های PS2 لذت ببرید!
@@ -312,6 +424,62 @@
   <p>By PRM</p>
   <p>© تمامی حقوق محفوظ است.</p>
 </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("gameSearch");
+  const clearButton = document.getElementById("clearSearch");
+  const resultText = document.getElementById("searchResult");
+  const noResults = document.getElementById("noResults");
+  const gameCards = Array.from(document.querySelectorAll(".game-card"));
+
+  const totalGames = gameCards.length;
+  document.getElementById("totalGames").textContent = totalGames;
+
+  function normalizeText(text) {
+    return text
+      .toLowerCase()
+      .replace(/[\s-]+/g, "")
+      .trim();
+  }
+
+  function searchGames() {
+    const query = normalizeText(searchInput.value);
+    let visibleCount = 0;
+
+    gameCards.forEach(function (card) {
+      const name = card.querySelector("h3").textContent;
+      const gameId = card.querySelector(".game-id").textContent;
+      const searchableText = normalizeText(name + " " + gameId);
+
+      const matched = searchableText.includes(query);
+
+      card.style.display = matched ? "" : "none";
+
+      if (matched) {
+        visibleCount++;
+      }
+    });
+
+    clearButton.style.display = searchInput.value ? "block" : "none";
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
+
+    if (query === "") {
+      resultText.textContent = "نمایش همه " + totalGames + " بازی";
+    } else {
+      resultText.textContent = "تعداد بازی‌های پیدا شده: " + visibleCount;
+    }
+  }
+
+  searchInput.addEventListener("input", searchGames);
+
+  clearButton.addEventListener("click", function () {
+    searchInput.value = "";
+    searchGames();
+    searchInput.focus();
+  });
+});
+</script>
 
 <script src="effects.js" defer></script>
 
