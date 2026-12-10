@@ -1,21 +1,22 @@
 
-/* =====================================
-   PRM PS2 GAMING - MODERN DESIGN
-   Persian Only Version
-   ===================================== */
+/* =========================================
+   PRM PS2 GAMING - ULTIMATE BLUE DESIGN
+   ========================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 
 :root {
   --bg: #050914;
-  --surface: #0c1629;
-  --surface-light: #12233d;
-  --blue: #12aaff;
-  --cyan: #45d5ff;
+  --surface: #0b1425;
+  --surface2: #101f35;
+  --surface3: #152b47;
+  --blue: #078cff;
+  --cyan: #38d5ff;
   --text: #f2f8ff;
-  --muted: #a9bed4;
-  --border: rgba(31,174,255,.25);
-  --glow: 0 0 25px rgba(0,153,255,.15);
+  --muted: #91a9c3;
+  --border: rgba(56, 189, 248, .2);
+  --glow: 0 0 30px rgba(0, 145, 255, .16);
+  --radius: 18px;
 }
 
 * {
@@ -28,13 +29,13 @@ html {
 
 body {
   margin: 0;
-  padding: 0;
   direction: rtl;
   font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
-  background:
-    radial-gradient(ellipse at top, #10274a 0%, transparent 45%),
-    var(--bg);
   color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% -10%, #123d70 0%, transparent 42%),
+    radial-gradient(circle at 100% 50%, #071a32 0%, transparent 35%),
+    var(--bg);
   line-height: 1.9;
   min-height: 100vh;
 }
@@ -50,13 +51,18 @@ img {
   height: auto;
 }
 
-/* نوار بالای سایت */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
 
 header {
-  background: rgba(5,13,28,.92);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-  padding: 15px 5%;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -65,53 +71,66 @@ header {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 15px;
+  padding: 14px 5%;
+  background: rgba(4, 11, 24, .91);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 8px 30px #0005;
 }
 
 .logo {
   color: var(--cyan);
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 900;
+  letter-spacing: .5px;
+  text-shadow: 0 0 18px #00aaff55;
 }
 
 nav {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
 }
 
 nav a {
-  color: #d7eaff;
+  color: #c8d9ed;
   font-size: 13px;
-  padding: 7px 12px;
-  border-radius: 9px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  transition: .25s;
 }
 
 nav a:hover {
   color: white;
-  background: #0879bd;
-  box-shadow: var(--glow);
+  background: linear-gradient(135deg, #087fc9, #064c91);
+  box-shadow: 0 0 18px #078cff55;
 }
 
-/* بخش اصلی */
+/* =========================================
+   HERO
+   ========================================= */
 
 .hero {
+  position: relative;
+  overflow: hidden;
   text-align: center;
-  padding: 75px 20px;
+  padding: 85px 20px 75px;
   background:
-    radial-gradient(circle at center, #07518b 0%, #0a1a34 45%, transparent 75%);
+    radial-gradient(ellipse at center, #07518b55 0%, transparent 70%);
 }
 
 .hero h1 {
   color: var(--cyan);
-  font-size: clamp(26px, 5vw, 43px);
-  margin-bottom: 12px;
+  font-size: clamp(28px, 5vw, 48px);
   font-weight: 900;
-  text-shadow: 0 0 25px #009dff55;
+  margin: 0 0 12px;
+  text-shadow: 0 0 28px #00aaff66;
 }
 
 .hero h2 {
-  font-size: 21px;
+  color: #e5f4ff;
+  font-size: 22px;
 }
 
 .hero p {
@@ -120,7 +139,9 @@ nav a:hover {
   margin: 15px auto 25px;
 }
 
-/* بنر */
+/* =========================================
+   BANNER
+   ========================================= */
 
 .main-banner {
   width: 90%;
@@ -129,7 +150,7 @@ nav a:hover {
   border-radius: 22px;
   overflow: hidden;
   border: 1px solid var(--border);
-  box-shadow: 0 0 35px #008cff25;
+  box-shadow: 0 0 40px #008cff25;
 }
 
 .main-banner img {
@@ -137,18 +158,19 @@ nav a:hover {
   width: 100%;
 }
 
-/* دکمه ها */
+/* =========================================
+   BUTTONS
+   ========================================= */
 
 .btn,
 button {
   display: inline-block;
-  background: linear-gradient(135deg, #08aaff, #0759a9);
+  background: linear-gradient(135deg, #0baaff, #0759ad);
   color: white;
-  padding: 11px 23px;
+  padding: 11px 22px;
   border: 1px solid #35c5ff55;
   border-radius: 11px;
-  margin: 6px;
-  font-family: inherit;
+  margin: 5px;
   font-weight: 700;
   cursor: pointer;
   transition: .25s ease;
@@ -158,6 +180,7 @@ button {
 button:hover {
   transform: translateY(-3px);
   box-shadow: 0 0 22px #008cff66;
+  filter: brightness(1.12);
 }
 
 .btn.secondary {
@@ -165,36 +188,42 @@ button:hover {
   border: 1px solid #087fc4;
 }
 
-/* محتوای صفحات */
+/* =========================================
+   PAGE CONTENT
+   ========================================= */
 
 .container,
 main {
   width: 100%;
-  max-width: 1150px;
+  max-width: 1200px;
   margin: auto;
-  padding: 35px 20px;
+  padding: 38px 20px;
 }
 
 .section-title {
   text-align: center;
   color: var(--cyan);
-  font-size: 27px;
+  font-size: 29px;
+  font-weight: 900;
   margin-bottom: 10px;
+  text-shadow: 0 0 18px #00aaff33;
 }
 
 .section-description {
   text-align: center;
   color: var(--muted);
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
-/* کارت ها */
+/* =========================================
+   GENERAL CARDS
+   ========================================= */
 
 .cards,
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 20px;
+  gap: 22px;
 }
 
 .card,
@@ -202,20 +231,20 @@ main {
 .download-box,
 .about,
 article {
-  background: linear-gradient(145deg, #12233d, #091426);
+  background: linear-gradient(145deg, #122540, #091426);
   border: 1px solid var(--border);
-  border-radius: 17px;
+  border-radius: var(--radius);
   padding: 23px;
   margin-bottom: 18px;
   box-shadow: var(--glow);
-  transition: .25s ease;
+  transition: .3s ease;
 }
 
 .card:hover,
 .news-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   border-color: var(--cyan);
-  box-shadow: 0 0 28px #008cff35;
+  box-shadow: 0 12px 35px #008cff25;
 }
 
 .card .emoji {
@@ -242,7 +271,295 @@ article {
   font-weight: 700;
 }
 
-/* تصاویر */
+/* =========================================
+   GAME GALLERY
+   ========================================= */
+
+.game-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #122743, #081323);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 14px;
+  box-shadow: 0 8px 25px #0004;
+  transition: .3s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--cyan);
+  box-shadow: 0 12px 35px #008cff30;
+}
+
+.game-cover {
+  display: block;
+  width: 100%;
+  border-radius: 13px;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.game-card:hover .game-cover {
+  transform: scale(1.045);
+}
+
+.game-card h3 {
+  color: #e8f7ff;
+  font-weight: 800;
+}
+
+.game-id {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  color: var(--cyan);
+}
+
+/* =========================================
+   SEARCH
+   ========================================= */
+
+#gameSearch,
+#searchInput,
+.search-box input {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  margin: 20px auto 30px;
+  padding: 15px 20px;
+  background: #0a1729;
+  border: 1px solid #1d5680;
+  border-radius: 14px;
+  color: white;
+  outline: none;
+  font-size: 14px;
+  transition: .25s;
+}
+
+#gameSearch:focus,
+#searchInput:focus,
+.search-box input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px #078cff30;
+}
+
+/* =========================================
+   RATING SYSTEM
+   ========================================= */
+
+.game-rating {
+  margin-top: 18px;
+  padding: 15px 7px;
+  border-top: 1px solid var(--border);
+  background: rgba(4, 14, 29, .45);
+  border-radius: 12px;
+}
+
+.rating-title {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.rating-stars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  direction: ltr;
+  gap: 5px;
+}
+
+.rating-stars button {
+  background: transparent;
+  border: none;
+  color: #526174;
+  font-size: 27px;
+  cursor: pointer;
+  padding: 2px;
+  margin: 0;
+  transition: .2s;
+}
+
+.rating-stars button.active {
+  color: #ffc928;
+  text-shadow: 0 0 13px #ffc92888;
+}
+
+.rating-stars button:hover {
+  transform: scale(1.25);
+}
+
+.rating-text {
+  color: var(--cyan);
+  font-size: 12px;
+  margin-top: 9px;
+  text-align: center;
+}
+
+/* =========================================
+   COMMENTS SYSTEM
+   ========================================= */
+
+.comments-area {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.comments-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px;
+  margin: 0;
+  border: 1px solid #1678b9;
+  border-radius: 12px;
+  color: #e7f7ff;
+  background: linear-gradient(135deg, #10365b, #0b2340);
+  font-size: 13px;
+}
+
+.comments-toggle:hover {
+  background: linear-gradient(135deg, #087fc9, #064b89);
+  box-shadow: 0 0 20px #078cff44;
+}
+
+.comments-panel {
+  margin-top: 13px;
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: linear-gradient(150deg, #0d1d32, #07111f);
+  animation: commentOpen .25s ease;
+}
+
+@keyframes commentOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.comments-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 13px;
+  border: 1px solid #1b4c70;
+  border-radius: 13px;
+  background: #0a192b;
+}
+
+.comments-form input,
+.comments-form textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #244c6c;
+  background: #06111f;
+  color: white;
+  font-size: 13px;
+  outline: none;
+  resize: vertical;
+  transition: .2s;
+}
+
+.comments-form input:focus,
+.comments-form textarea:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 14px #078cff25;
+}
+
+.comments-form textarea {
+  min-height: 90px;
+}
+
+.comments-form button {
+  width: 100%;
+  margin: 0;
+  padding: 11px;
+  border-radius: 10px;
+}
+
+.comment-item {
+  position: relative;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid rgba(56, 189, 248, .16);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #142b46, #0b192b);
+  transition: .25s;
+}
+
+.comment-item:hover {
+  border-color: #168ac8;
+  transform: translateY(-2px);
+}
+
+.comment-item strong {
+  color: var(--cyan);
+  font-size: 13px;
+}
+
+.comment-item small {
+  color: #718ba7;
+  font-size: 11px;
+}
+
+.comment-item p {
+  color: #d7e7f7;
+  font-size: 13px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+
+.comment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.comment-actions button {
+  width: auto;
+  padding: 5px 12px;
+  margin: 0;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.comment-actions button:first-child {
+  background: #12466c;
+}
+
+.comment-actions button:last-child {
+  background: #762d3d;
+  border-color: #b94b60;
+}
+
+.comments-list:empty::after {
+  content: "هنوز نظری ثبت نشده است.";
+  display: block;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 15px 5px;
+}
+
+/* =========================================
+   IMAGES
+   ========================================= */
 
 .controller-image {
   max-width: 650px;
@@ -261,27 +578,9 @@ article {
   object-fit: contain;
 }
 
-/* گالری بازی ها */
-
-.game-card {
-  overflow: hidden;
-}
-
-.game-cover {
-  transition: transform .35s ease;
-}
-
-.game-card:hover .game-cover {
-  transform: scale(1.07);
-}
-
-.game-id {
-  direction: ltr;
-  unicode-bidi: isolate;
-  display: inline-block;
-}
-
-/* جداول */
+/* =========================================
+   TABLES
+   ========================================= */
 
 table {
   width: 100%;
@@ -308,7 +607,9 @@ tr:nth-child(even) {
   background: #102039;
 }
 
-/* فرم ها */
+/* =========================================
+   FORMS
+   ========================================= */
 
 input,
 textarea,
@@ -319,10 +620,16 @@ select {
   border-radius: 9px;
   background: #081426;
   color: white;
-  font-family: inherit;
 }
 
-/* بخش دانلود و درباره */
+input::placeholder,
+textarea::placeholder {
+  color: #718ba7;
+}
+
+/* =========================================
+   DOWNLOAD AND ABOUT
+   ========================================= */
 
 .download-box {
   text-align: center;
@@ -335,24 +642,31 @@ select {
   padding: 30px;
 }
 
-/* پاورقی */
+/* =========================================
+   FOOTER
+   ========================================= */
 
 footer {
-  background: #020711;
+  background: linear-gradient(180deg, #071426, #020711);
   border-top: 1px solid var(--border);
   text-align: center;
-  padding: 30px 15px;
+  padding: 32px 15px;
   color: #8db8d8;
-  margin-top: 35px;
+  margin-top: 40px;
 }
 
 footer strong {
   color: var(--cyan);
 }
 
-/* متن ها و فهرست ها */
+/* =========================================
+   GLOBAL TEXT
+   ========================================= */
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   line-height: 1.7;
 }
 
@@ -360,7 +674,8 @@ p {
   line-height: 2;
 }
 
-ul, ol {
+ul,
+ol {
   padding-right: 25px;
 }
 
@@ -374,17 +689,24 @@ hr {
   margin: 25px 0;
 }
 
-/* موبایل */
+/* =========================================
+   RESPONSIVE
+   ========================================= */
 
-@media(max-width: 700px) {
+@media (max-width: 700px) {
   header {
     justify-content: center;
     text-align: center;
+    padding: 12px 10px;
+  }
+
+  .logo {
+    font-size: 21px;
   }
 
   nav {
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
   }
 
   nav a {
@@ -393,17 +715,26 @@ hr {
   }
 
   .hero {
-    padding: 45px 15px;
+    padding: 48px 15px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
   }
 
   .container,
   main {
-    padding: 25px 15px;
+    padding: 25px 13px;
   }
 
   .cards,
   .card-grid {
     grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .game-card {
+    padding: 12px;
   }
 
   .controller-image {
@@ -414,54 +745,34 @@ hr {
   table {
     font-size: 12px;
   }
-}
-/* =====================================
-   سیستم امتیازدهی بازی‌های PRM
-   ===================================== */
 
-.game-rating {
-  margin-top: 16px;
-  padding: 12px 5px;
-  border-top: 1px solid var(--border);
-}
+  .comments-panel {
+    padding: 11px;
+  }
 
-.rating-title {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 8px;
+  .comment-item {
+    padding: 11px;
+  }
 }
 
-.rating-stars {
-  display: flex;
-  justify-content: center;
-  direction: ltr;
-  gap: 5px;
+/* =========================================
+   ACCESSIBILITY AND MOTION
+   ========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
 }
 
-.rating-stars button {
-  background: transparent;
-  border: none;
-  color: #526174;
-  font-size: 25px;
-  cursor: pointer;
-  padding: 2px;
-  margin: 0;
-  transition: .2s;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
-
-.rating-stars button.active {
-  color: #ffc928;
-  text-shadow: 0 0 10px #ffc92888;
-}
-
-.rating-stars button:hover {
-  transform: scale(1.25);
-}
-
-.rating-text {
-  color: var(--cyan);
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-
