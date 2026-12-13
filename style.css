@@ -1253,3 +1253,23 @@ textarea:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+/* تصاویر بخش‌های آموزشی PRM PS2 GAMING */
+
+.image-box {
+  width: 100%;
+  margin: 22px auto;
+  text-align: center;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.image-box img {
+  display: block;
+  width: 100%;
+  max-width: 750px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+  object-fit: contain;
+}
+
