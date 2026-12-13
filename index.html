@@ -38,6 +38,43 @@
       margin: 0 auto 25px;
     }
 
+
+    .flash-tutorial-promo {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      padding: 16px 18px;
+      border: 1px solid #087fc4;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0d2b4d, #071629);
+      box-shadow: 0 0 18px #008cff22;
+    }
+
+    .flash-tutorial-promo p {
+      color: #d3e8fa;
+      margin: 0 0 12px;
+    }
+
+    .flash-tutorial-promo a {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #008de0, #0056a5);
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .flash-tutorial-promo a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 16px #008cff66;
+    }
+
+    @media(max-width: 600px) {
+      .flash-tutorial-promo { padding: 14px; }
+      .flash-tutorial-promo a { width: 100%; box-sizing: border-box; }
+    }
+
     .main-banner {
       width: 90%;
       max-width: 1100px;
@@ -236,10 +273,13 @@
   <h1>🎮 آموزش جامع پلی‌استیشن ۲</h1>
   <h2>PRM PS2 GAMING</h2>
 
-  <p>
-    مرجع آموزش فلش‌خور کردن پلی‌استیشن ۲، اجرای بازی‌ها با OPL،
-    نصب Free McBoot، انتقال بازی‌ها و شخصی‌سازی منوی کنسول.
-  </p>
+  <div class="flash-tutorial-promo">
+    <p>
+      PS2 Slim خود را از ابتدا فلش‌خور کنید؛ از آماده‌سازی دیسک بوت و نصب Free McBoot
+      تا انتقال بازی با USBUtil و اجرای آن‌ها در OPL.
+    </p>
+    <a href="ps2-flash.html">شروع آموزش کامل فلش‌خور کردن PS2</a>
+  </div>
 
   <a class="home-button" href="#tutorials">شروع آموزش‌ها</a>
   <a class="home-button secondary" href="games.html">گالری بازی‌ها</a>
