@@ -249,3 +249,64 @@ window.PRMComments = {
 
 console.log("PRM Ratings system initialized!");
 console.log("PRM Comments system initialized!");
+
+// =====================================
+// سیستم پشتیبانی آموزش فلش‌خور کردن PS2
+// =====================================
+
+const SUPPORT_TABLE_ID = "ps2_support";
+
+async function loadSupportQuestions() {
+  await ready;
+
+  const response = await tablesDB.listRows({
+    databaseId: DATABASE_ID,
+    tableId: SUPPORT_TABLE_ID,
+    queries: [
+      Appwrite.Query.orderDesc("createdAt"),
+      Appwrite.Query.limit(100)
+    ]
+  });
+
+  return response.rows;
+}
+
+async function addSupportQuestion(userName, question) {
+  await ready;
+
+  userName = userName.trim();
+  question = question.trim();
+
+  if (!userName || userName.length > 30) {
+    throw new Error("نام باید بین 1 تا 30 کاراکتر باشد.");
+  }
+
+  if (!question || question.length > 2000) {
+    throw new Error("متن سؤال باید بین 1 تا 2000 کاراکتر باشد.");
+  }
+
+  return await tablesDB.createRow({
+    databaseId: DATABASE_ID,
+    tableId: SUPPORT_TABLE_ID,
+    rowId: Appwrite.ID.unique(),
+    data: {
+      userId: currentUser.$id,
+      userName,
+      question,
+      createdAt: new Date().toISOString(),
+      status: "pending"
+    },
+    permissions: [
+      Appwrite.Permission.read(Appwrite.Role.any())
+    ]
+  });
+}
+
+// دسترسی عمومی به سیستم پشتیبانی
+window.PRMSupport = {
+  ready,
+  load: loadSupportQuestions,
+  add: addSupportQuestion
+};
+
+console.log("PRM Support system initialized!");
