@@ -254,7 +254,7 @@ console.log("PRM Comments system initialized!");
 // سیستم پشتیبانی آموزش فلش‌خور کردن PS2
 // =====================================
 
-const SUPPORT_TABLE_ID = "ps2_support";
+const SUPPORT_TABLE_ID = "6b1fcae40018c0b9fc43";
 
 async function loadSupportQuestions() {
   await ready;
