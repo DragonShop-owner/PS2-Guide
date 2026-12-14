@@ -1,37 +1,311 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>آموزش فلش‌خور کردن PS2 Slim | PRM PS2 GAMING</title>
+
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
-    .ps2-guide { max-width: 1050px; margin: 35px auto; padding: 0 18px; }
-    .ps2-guide-hero { overflow: hidden; border: 1px solid #078bd3; border-radius: 18px; background: #071629; box-shadow: 0 0 25px #008cff22; margin-bottom: 25px; }
-    .ps2-guide-hero img { display:block; width:100%; height:auto; }
-    .ps2-guide-hero-text { padding: 22px; text-align:center; }
-    .ps2-guide-hero-text h2 { color:#35bdff; margin:0 0 10px; }
-    .ps2-guide-hero-text p { color:#c6def2; margin:0; }
-    .ps2-guide-intro, .ps2-guide-step { background:linear-gradient(145deg,#10213b,#091426); border:1px solid #075b91; border-radius:15px; padding:22px; margin:18px 0; box-shadow:0 0 12px #008cff12; }
-    .ps2-guide-step h2 { color:#43c5ff; margin-top:0; font-size:21px; }
-    .ps2-guide-step p, .ps2-guide-step li, .ps2-guide-intro p { color:#d0e0ef; line-height:2; }
-    .ps2-guide-step ul, .ps2-guide-step ol { padding-right:24px; }
-    .ps2-guide-step img { display:block; width:100%; max-width:760px; height:auto; margin:18px auto; border:1px solid #087fc4; border-radius:13px; box-shadow:0 0 18px #008cff22; }
-    .ps2-guide-note { padding:13px 15px; margin:15px 0; border-right:4px solid #23a9f4; border-radius:8px; background:#0b2945; color:#d8eafa; line-height:1.9; }
-    .ps2-guide-warning { border-right-color:#e0a52e; background:#352a12; }
-    .ps2-guide-download { display:inline-block; padding:11px 20px; margin:8px 0; border-radius:9px; background:linear-gradient(135deg,#008de0,#0056a5); color:#fff; font-weight:800; text-decoration:none; }
-    .ps2-guide-download:hover { box-shadow:0 0 15px #008cff77; transform:translateY(-2px); }
-    .ps2-guide code { direction:ltr; unicode-bidi:isolate; display:inline-block; padding:2px 6px; border-radius:5px; background:#06101e; color:#75d2ff; }
-    .ps2-guide-end { text-align:center; color:#43c5ff; font-weight:800; }
-    @media(max-width:600px) { .ps2-guide { padding:0 12px; margin:22px auto; } .ps2-guide-step,.ps2-guide-intro { padding:16px; } .ps2-guide-step h2 { font-size:18px; } }
+    /* =====================================
+       PS2 GUIDE
+    ===================================== */
+
+    .ps2-guide {
+      max-width: 1050px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    .ps2-guide-hero {
+      overflow: hidden;
+      border: 1px solid #078bd3;
+      border-radius: 18px;
+      background: #071629;
+      box-shadow: 0 0 25px #008cff22;
+      margin-bottom: 25px;
+    }
+
+    .ps2-guide-hero img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .ps2-guide-hero-text {
+      padding: 22px;
+      text-align: center;
+    }
+
+    .ps2-guide-hero-text h2 {
+      color: #35bdff;
+      margin: 0 0 10px;
+    }
+
+    .ps2-guide-hero-text p {
+      color: #c6def2;
+      margin: 0;
+    }
+
+    .ps2-guide-intro,
+    .ps2-guide-step {
+      background: linear-gradient(145deg,#10213b,#091426);
+      border: 1px solid #075b91;
+      border-radius: 15px;
+      padding: 22px;
+      margin: 18px 0;
+      box-shadow: 0 0 12px #008cff12;
+    }
+
+    .ps2-guide-step h2 {
+      color: #43c5ff;
+      margin-top: 0;
+      font-size: 21px;
+    }
+
+    .ps2-guide-step p,
+    .ps2-guide-step li,
+    .ps2-guide-intro p {
+      color: #d0e0ef;
+      line-height: 2;
+    }
+
+    .ps2-guide-step ul,
+    .ps2-guide-step ol {
+      padding-right: 24px;
+    }
+
+    .ps2-guide-step img {
+      display: block;
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+      margin: 18px auto;
+      border: 1px solid #087fc4;
+      border-radius: 13px;
+      box-shadow: 0 0 18px #008cff22;
+    }
+
+    .ps2-guide-note {
+      padding: 13px 15px;
+      margin: 15px 0;
+      border-right: 4px solid #23a9f4;
+      border-radius: 8px;
+      background: #0b2945;
+      color: #d8eafa;
+      line-height: 1.9;
+    }
+
+    .ps2-guide-warning {
+      border-right-color: #e0a52e;
+      background: #352a12;
+    }
+
+    .ps2-guide-download {
+      display: inline-block;
+      padding: 11px 20px;
+      margin: 8px 0;
+      border-radius: 9px;
+      background: linear-gradient(135deg,#008de0,#0056a5);
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .ps2-guide-download:hover {
+      box-shadow: 0 0 15px #008cff77;
+      transform: translateY(-2px);
+    }
+
+    .ps2-guide code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #06101e;
+      color: #75d2ff;
+    }
+
+    .ps2-guide-end {
+      text-align: center;
+      color: #43c5ff;
+      font-weight: 800;
+    }
+
+    /* =====================================
+       PRM PS2 SUPPORT
+    ===================================== */
+
+    .psm-support {
+      background: linear-gradient(145deg,#10213b,#071426);
+      border: 1px solid #087fc4;
+      border-radius: 17px;
+      padding: 22px;
+      margin: 30px 0;
+      box-shadow: 0 0 18px #008cff18;
+    }
+
+    .psm-support h2 {
+      color: #43c5ff;
+      margin-top: 0;
+    }
+
+    .psm-support p {
+      color: #c6def2;
+      line-height: 2;
+    }
+
+    .psm-form {
+      display: grid;
+      gap: 13px;
+      margin-top: 20px;
+    }
+
+    .psm-form input,
+    .psm-form textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      border: 1px solid #17618e;
+      border-radius: 9px;
+      background: #071426;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .psm-form input:focus,
+    .psm-form textarea:focus {
+      border-color: #35bdff;
+      box-shadow: 0 0 10px #008cff33;
+    }
+
+    .psm-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .psm-submit {
+      border: none;
+      border-radius: 9px;
+      padding: 13px;
+      background: linear-gradient(135deg,#008de0,#0056a5);
+      color: white;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .psm-submit:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .psm-message {
+      padding: 11px;
+      border-radius: 8px;
+      display: none;
+      line-height: 1.8;
+    }
+
+    .psm-message.success {
+      display: block;
+      background: #103a2b;
+      color: #8df0b5;
+    }
+
+    .psm-message.error {
+      display: block;
+      background: #421c25;
+      color: #ffb1b9;
+    }
+
+    .psm-question {
+      background: #0b1b30;
+      border: 1px solid #164d75;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 15px;
+    }
+
+    .psm-question-name {
+      color: #43c5ff;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .psm-question-text {
+      color: #e0edf8;
+      line-height: 2;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .psm-question-date {
+      color: #819db5;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .psm-admin-reply {
+      background: #102c43;
+      border-right: 3px solid #35bdff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+
+    .psm-admin-reply strong {
+      color: #43c5ff;
+    }
+
+    .psm-admin-reply p {
+      margin-bottom: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .psm-empty {
+      text-align: center;
+      color: #91a9bf;
+      padding: 20px;
+    }
+
+    @media(max-width:600px) {
+      .ps2-guide {
+        padding: 0 12px;
+        margin: 22px auto;
+      }
+
+      .ps2-guide-step,
+      .ps2-guide-intro {
+        padding: 16px;
+      }
+
+      .ps2-guide-step h2 {
+        font-size: 18px;
+      }
+
+      .psm-support {
+        padding: 16px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
 <header>
   <h1>PRM PS2 GAMING</h1>
   <p>آموزش تصویری فلش‌خور کردن PS2 Slim</p>
+
   <nav>
     <a href="./index.html">خانه</a>
     <a href="./tutorial.html">آموزش‌ها</a>
@@ -42,8 +316,10 @@
 </header>
 
 <main class="ps2-guide">
+
   <section class="ps2-guide-hero">
     <img src="./images/Parham.jpg" alt="آموزش فلش‌خور کردن PS2 توسط پرهام">
+
     <div class="ps2-guide-hero-text">
       <h2>آموزش کامل فلش‌خور کردن PS2 Slim از صفر تا صد</h2>
       <p>از دیسک بوت و نصب Free McBoot تا انتقال بازی با USBUtil و اجرای بازی در OPL</p>
@@ -72,27 +348,46 @@
   <section class="ps2-guide-step">
     <h2>مرحله ۲: دانلود فایل‌های مورد نیاز</h2>
     <p>ابتدا بسته آموزشی را از لینک زیر دریافت کنید:</p>
-    <a class="ps2-guide-download" href="./%D9%81%D9%84%D8%B4%20%D8%AE%D9%88%D8%B1%20%DA%A9%D8%B1%D8%AF%D9%86%20ps2.zip" download>⬇️ دانلود فایل فلش خور کردن ps2.zip</a>
+
+    <a class="ps2-guide-download"
+       href="./%D9%81%D9%84%D8%B4%20%D8%AE%D9%88%D8%B1%20%DA%A9%D8%B1%D8%AF%D9%86%20ps2.zip"
+       download>
+      ⬇️ دانلود فایل فلش خور کردن ps2.zip
+    </a>
+
     <p>پس از دانلود، فایل ZIP را استخراج کنید. اگر هنگام استخراج فایل‌های فشرده داخل مجموعه رمز خواسته شد، رمز زیر را وارد کنید:</p>
+
     <p><strong>رمز فایل‌ها: <code>Parham_ps2</code></strong></p>
+
     <p>محتویات بسته شامل نصب‌کننده Free McBoot، فایل اجرایی OPL، برنامه USBUtil، تم OPL و فایل‌های بوت uLaunchELF برای CD و DVD است.</p>
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۳: نصب برنامه UltraISO</h2>
     <p>برای رایت فایل ISO روی دیسک از برنامه UltraISO استفاده می‌کنیم. برنامه را نصب و سپس اجرا کنید.</p>
-    <a class="ps2-guide-download" href="https://soft98.ir/software/cd-dvd-tools/288-ultraiso-premium-edition.html#tbdbc-description2" target="_blank" rel="noopener noreferrer">دریافت UltraISO از Soft98</a>
+
+    <a class="ps2-guide-download"
+       href="https://soft98.ir/software/cd-dvd-tools/288-ultraiso-premium-edition.html#tbdbc-description2"
+       target="_blank"
+       rel="noopener noreferrer">
+      دریافت UltraISO از Soft98
+    </a>
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۴: انتخاب فایل بوت</h2>
     <p>در پوشه استخراج‌شده، وارد پوشه <code>ulE v4.38</code> شوید. داخل این قسمت فایل‌های بوت uLaunchELF برای DVD و CD قرار دارند. فایل متناسب با دیسک خامی را که در اختیار دارید انتخاب کنید. در ادامه، روش رایت نسخه DVD توضیح داده می‌شود.</p>
-    <div class="ps2-guide-note">فایل ISO را با ساختار اصلی خود نگه دارید و آن را مانند یک فایل عادی داخل دیسک کپی نکنید.</div>
+
+    <div class="ps2-guide-note">
+      فایل ISO را با ساختار اصلی خود نگه دارید و آن را مانند یک فایل عادی داخل دیسک کپی نکنید.
+    </div>
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۵: رایت دیسک بوت با UltraISO</h2>
+
     <img src="./images/UltraISO.jpg" alt="محیط برنامه UltraISO">
+
     <ol>
       <li>دیسک DVD-R خام را داخل رایتر کامپیوتر قرار دهید.</li>
       <li>برنامه UltraISO را باز کنید.</li>
@@ -103,19 +398,26 @@
       <li>در قسمت Write Speed سرعت 8X را انتخاب کنید.</li>
       <li>روی Burn کلیک کنید و منتظر بمانید تا رایت و نهایی‌سازی دیسک تمام شود.</li>
     </ol>
-    <div class="ps2-guide-note ps2-guide-warning">سرعت 8X پیشنهاد می‌شود، به شرطی که دیسک خام و رایتر از آن پشتیبانی کنند. در غیر این صورت سرعت پایین‌ترِ پشتیبانی‌شده را انتخاب کنید.</div>
+
+    <div class="ps2-guide-note ps2-guide-warning">
+      سرعت 8X پیشنهاد می‌شود، به شرطی که دیسک خام و رایتر از آن پشتیبانی کنند. در غیر این صورت سرعت پایین‌ترِ پشتیبانی‌شده را انتخاب کنید.
+    </div>
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۶: اجرای دیسک بوت روی PS2 Slim</h2>
+
     <ol>
       <li>دیسک رایت‌شده را از کامپیوتر خارج کنید.</li>
       <li>آن را داخل کنسول PS2 Slim قرار دهید.</li>
       <li>کنسول را روشن کنید.</li>
       <li>پس از اجرای دیسک، محیط uLaunchELF را مشاهده می‌کنید.</li>
     </ol>
+
     <img src="./images/Boot.jpg" alt="محیط uLaunchELF در PS2">
+
     <p>uLaunchELF یک فایل‌منیجر برای PS2 است که امکان مشاهده فایل‌های فلش، مموری کارت و دیسک را فراهم می‌کند.</p>
+
     <ul>
       <li><code>mc0:</code> مموری کارت شماره یک</li>
       <li><code>mc1:</code> مموری کارت شماره دو</li>
@@ -132,6 +434,7 @@
 
   <section class="ps2-guide-step">
     <h2>مرحله ۸: اجرای نصب‌کننده Free McBoot</h2>
+
     <ol>
       <li>در محیط uLaunchELF وارد FileBrowser شوید.</li>
       <li>گزینه <code>mass:</code> را انتخاب کنید.</li>
@@ -139,34 +442,43 @@
       <li>فایل اجرایی نصب‌کننده را پیدا و انتخاب کنید.</li>
       <li>برای اجرای آن دکمه X دسته را فشار دهید.</li>
     </ol>
+
     <img src="./images/FMCB.jpg" alt="صفحه نصب Free McBoot">
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۹: نصب Free McBoot روی مموری کارت</h2>
+
     <ol>
       <li>مموری کارت سازگار را در اسلات شماره یک قرار دهید.</li>
       <li>در نصب‌کننده، مموری کارت مقصد را با دقت بررسی کنید.</li>
       <li>گزینه نصب مناسب را انتخاب کنید. برای نصب روی همان کنسول، طبق راهنمای نصب‌کننده از گزینه Normal Install استفاده کنید.</li>
       <li>تا پایان نصب صبر کنید و سپس کنسول را خاموش کنید.</li>
     </ol>
-    <div class="ps2-guide-note ps2-guide-warning">اگر اطلاعات مهمی روی مموری کارت دارید، پیش از نصب از آن نسخه پشتیبان تهیه کنید و مطمئن شوید مموری کارت درست را انتخاب کرده‌اید.</div>
+
+    <div class="ps2-guide-note ps2-guide-warning">
+      اگر اطلاعات مهمی روی مموری کارت دارید، پیش از نصب از آن نسخه پشتیبان تهیه کنید و مطمئن شوید مموری کارت درست را انتخاب کرده‌اید.
+    </div>
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۱۰: ورود به منوی Free McBoot</h2>
+
     <ol>
       <li>دیسک بوت را از کنسول خارج کنید.</li>
       <li>مموری کارت دارای Free McBoot را در اسلات شماره یک قرار دهید.</li>
       <li>کنسول را روشن کنید.</li>
       <li>منتظر بمانید تا منوی Free McBoot نمایش داده شود.</li>
     </ol>
+
     <img src="./images/FMCB-Menu.jpg" alt="منوی Free McBoot">
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۱۱: اجرای برنامه OPL</h2>
+
     <p>در بسته آموزشی فایل اجرایی <code>OPNPS2LD.ELF</code> قرار دارد. این فایل مربوط به برنامه Open PS2 Loader است.</p>
+
     <ol>
       <li>فایل <code>OPNPS2LD.ELF</code> را روی فلش USB کپی کنید.</li>
       <li>فلش را به کنسول متصل کنید.</li>
@@ -174,12 +486,15 @@
       <li>وارد بخش <code>mass:</code> شوید.</li>
       <li>فایل <code>OPNPS2LD.ELF</code> را انتخاب کنید و دکمه X را فشار دهید.</li>
     </ol>
+
     <img src="./images/OPL2.jpg" alt="محیط برنامه OPL">
+
     <p>برای دسترسی راحت‌تر می‌توانید پس از اطمینان از اجرای OPL، مسیر اجرای آن را در تنظیمات منوی Free McBoot اضافه کنید.</p>
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۱۲: آماده‌سازی فلش USB برای بازی‌ها</h2>
+
     <ol>
       <li>فلش USB را به کامپیوتر وصل کنید.</li>
       <li>از اطلاعات مهم آن نسخه پشتیبان بگیرید.</li>
@@ -187,18 +502,25 @@
       <li>در قسمت File System، گزینه FAT32 را انتخاب کنید.</li>
       <li>روی Start کلیک کنید و منتظر پایان فرمت بمانید.</li>
     </ol>
-    <div class="ps2-guide-note ps2-guide-warning">فرمت کردن، تمام اطلاعات فلش را پاک می‌کند. پیش از شروع از فایل‌های مهم خود نسخه پشتیبان تهیه کنید.</div>
+
+    <div class="ps2-guide-note ps2-guide-warning">
+      فرمت کردن، تمام اطلاعات فلش را پاک می‌کند. پیش از شروع از فایل‌های مهم خود نسخه پشتیبان تهیه کنید.
+    </div>
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۱۳: استخراج و اجرای USBUtil</h2>
+
     <p>برنامه USBUtil در مجموعه فایل‌های آموزشی قرار دارد. نام فایل آن <code>USBUTIL v2.2 rev1.0 EN_Update.rar</code> است.</p>
+
     <p>فایل را استخراج کنید و در صورت درخواست رمز، <code>Parham_ps2</code> را وارد کنید. سپس برنامه USBUtil را اجرا کنید.</p>
+
     <img src="./images/USBUtil.jpg" alt="محیط برنامه USBUtil">
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۱۴: انتقال بازی PS2 به فلش با USBUtil</h2>
+
     <ol>
       <li>فلش FAT32 را به کامپیوتر متصل کنید.</li>
       <li>برنامه USBUtil را اجرا کنید.</li>
@@ -208,13 +530,19 @@
       <li>نام بازی را بررسی کنید و عملیات Create را شروع کنید.</li>
       <li>تا پایان انتقال و آماده‌سازی بازی صبر کنید.</li>
     </ol>
+
     <img src="./images/USBUtil-Transfer.jpg" alt="انتقال بازی با USBUtil">
+
     <p>USBUtil فایل‌های مورد نیاز بازی را روی فلش ایجاد می‌کند. در این روش فایلی مانند <code>ul.cfg</code> اطلاعات بازی‌ها را نگهداری می‌کند.</p>
-    <div class="ps2-guide-note">فایل‌ها و پوشه‌هایی را که USBUtil ایجاد کرده است تغییر نام ندهید و جابه‌جا نکنید. برای انتقال بازی‌های دیگر نیز همین مراحل را تکرار کنید.</div>
+
+    <div class="ps2-guide-note">
+      فایل‌ها و پوشه‌هایی را که USBUtil ایجاد کرده است تغییر نام ندهید و جابه‌جا نکنید. برای انتقال بازی‌های دیگر نیز همین مراحل را تکرار کنید.
+    </div>
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۱۵: اجرای بازی‌ها در OPL</h2>
+
     <ol>
       <li>فلش آماده‌شده را به درگاه USB کنسول متصل کنید.</li>
       <li>مموری کارت دارای Free McBoot را در اسلات شماره یک قرار دهید.</li>
@@ -223,12 +551,15 @@
       <li>به بخش بازی‌های USB بروید و منتظر بارگذاری فهرست بمانید.</li>
       <li>بازی مورد نظر را انتخاب کنید و دکمه X را فشار دهید.</li>
     </ol>
+
     <p>اگر بازی به‌درستی منتقل شده باشد و با نسخه OPL سازگار باشد، اجرا خواهد شد.</p>
   </section>
 
   <section class="ps2-guide-step">
     <h2>مرحله ۱۶: نصب تم OPL</h2>
+
     <p>در مجموعه فایل‌ها تم <code>thm_PS2-POPS-Standard_v0.4.zip</code> قرار دارد.</p>
+
     <ol>
       <li>فایل تم را استخراج کنید.</li>
       <li>در صورت درخواست رمز، <code>Parham_ps2</code> را وارد کنید.</li>
@@ -239,25 +570,308 @@
 
   <section class="ps2-guide-step">
     <h2>مرحله ۱۷: مشکلات رایج</h2>
+
     <p><strong>دیسک بوت اجرا نمی‌شود:</strong> فایل ISO، نوع دیسک، کیفیت رایت و وضعیت لنز را بررسی کنید.</p>
+
     <p><strong>Free McBoot نصب نمی‌شود:</strong> سازگاری مموری کارت، کامل بودن فایل‌های نصب و اجرای درست نصب‌کننده را بررسی کنید.</p>
+
     <p><strong>OPL اجرا نمی‌شود:</strong> وجود فایل <code>OPNPS2LD.ELF</code> و سالم بودن آن را بررسی کنید.</p>
+
     <p><strong>بازی‌ها نمایش داده نمی‌شوند:</strong> انتقال بازی با USBUtil، وجود فایل <code>ul.cfg</code>، ساختار فلش و تنظیمات USB در OPL را بررسی کنید.</p>
+
     <p><strong>بازی اجرا نمی‌شود:</strong> سالم بودن فایل بازی و سازگاری آن با OPL را بررسی کنید. برخی بازی‌ها ممکن است به تنظیمات مخصوص نیاز داشته باشند.</p>
   </section>
 
   <section class="ps2-guide-step">
     <h2>پایان آموزش</h2>
+
     <p>تبریک! پس از انجام مراحل، می‌توانید از Free McBoot برای ورود به منوی برنامه‌ها استفاده کنید، OPL را اجرا کنید و بازی‌های سازگار را از فلش USB بارگذاری کنید.</p>
-    <p class="ps2-guide-end">PRM PS2 GAMING<br>تهیه شده توسط پرهام</p>
-    <a class="ps2-guide-download" href="./index.html">بازگشت به صفحه اصلی</a>
+
+    <p class="ps2-guide-end">
+      PRM PS2 GAMING<br>
+      تهیه شده توسط پرهام
+    </p>
+
+    <a class="ps2-guide-download" href="./index.html">
+      بازگشت به صفحه اصلی
+    </a>
   </section>
+
+  <!-- =====================================
+       PRM SUPPORT SECTION
+  ====================================== -->
+
+  <section class="psm-support" id="ps2Support">
+
+    <h2>💬 پشتیبانی و پرسش و پاسخ</h2>
+
+    <p>
+      اگر هنگام فلش‌خور کردن PS2 به مشکلی برخوردی،
+      سؤالت را اینجا بنویس.
+      من (پرهام) سؤال تو را بررسی می‌کنم و پاسخ را
+      در همین قسمت قرار می‌دهم.
+    </p>
+
+    <form class="psm-form" id="supportForm">
+
+      <input
+        type="text"
+        id="supportName"
+        placeholder="نام شما"
+        maxlength="30"
+        required
+      >
+
+      <textarea
+        id="supportQuestion"
+        placeholder="مشکل یا سؤال خود را کامل بنویسید..."
+        maxlength="2000"
+        required
+      ></textarea>
+
+      <button
+        class="psm-submit"
+        id="supportSubmit"
+        type="submit"
+      >
+        ارسال سؤال
+      </button>
+
+      <div
+        class="psm-message"
+        id="supportMessage"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </form>
+
+    <div style="margin-top:30px;">
+
+      <h2>سؤال‌های کاربران</h2>
+
+      <div id="supportQuestions">
+        <div class="psm-empty">
+          در حال دریافت سؤال‌ها...
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
 </main>
 
 <footer>
   <p>تهیه شده توسط پرهام ❤️</p>
   <p>PRM PS2 GAMING</p>
 </footer>
+
+<!-- =====================================
+     SCRIPTS
+===================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+<script src="./appwrite.js"></script>
 <script src="effects.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+  const form = document.getElementById("supportForm");
+  const nameInput = document.getElementById("supportName");
+  const questionInput = document.getElementById("supportQuestion");
+  const submitButton = document.getElementById("supportSubmit");
+  const messageBox = document.getElementById("supportMessage");
+  const questionsBox = document.getElementById("supportQuestions");
+
+  function showMessage(message, type) {
+    messageBox.textContent = message;
+    messageBox.className = "psm-message " + type;
+  }
+
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = text;
+    return element;
+  }
+
+  function formatDate(date) {
+    const parsed = new Date(date);
+
+    if (Number.isNaN(parsed.getTime())) {
+      return "";
+    }
+
+    return parsed.toLocaleString("fa-IR");
+  }
+
+  function renderQuestions(rows) {
+
+    questionsBox.replaceChildren();
+
+    if (!rows.length) {
+      questionsBox.appendChild(
+        createElement(
+          "div",
+          "psm-empty",
+          "هنوز سؤالی ثبت نشده است. اولین سؤال را شما بپرسید!"
+        )
+      );
+      return;
+    }
+
+    rows.forEach(function (item) {
+
+      const card = document.createElement("article");
+      card.className = "psm-question";
+
+      const name = createElement(
+        "div",
+        "psm-question-name",
+        "👤 " + item.userName
+      );
+
+      const question = createElement(
+        "div",
+        "psm-question-text",
+        item.question
+      );
+
+      const date = createElement(
+        "div",
+        "psm-question-date",
+        formatDate(item.createdAt)
+      );
+
+      card.append(name, question, date);
+
+      if (item.adminReply && item.adminReply.trim()) {
+
+        const reply = document.createElement("div");
+        reply.className = "psm-admin-reply";
+
+        const title = createElement(
+          "strong",
+          "",
+          "پاسخ مدیر سایت - پرهام"
+        );
+
+        const replyText = createElement(
+          "p",
+          "",
+          item.adminReply
+        );
+
+        reply.append(title, replyText);
+
+        if (item.repliedAt) {
+          reply.appendChild(
+            createElement(
+              "div",
+              "psm-question-date",
+              formatDate(item.repliedAt)
+            )
+          );
+        }
+
+        card.appendChild(reply);
+      }
+
+      questionsBox.appendChild(card);
+
+    });
+  }
+
+  async function refreshQuestions() {
+
+    try {
+
+      const rows = await window.PRMSupport.load();
+
+      renderQuestions(rows);
+
+    } catch (error) {
+
+      console.error("Support loading error:", error);
+
+      questionsBox.textContent =
+        "دریافت سؤال‌ها با مشکل مواجه شد. لطفاً صفحه را دوباره بارگذاری کنید.";
+
+    }
+  }
+
+  // اتصال اولیه و دریافت سؤال‌ها
+
+  try {
+
+    await window.PRMSupport.ready;
+
+    await refreshQuestions();
+
+  } catch (error) {
+
+    console.error("Support connection error:", error);
+
+    questionsBox.textContent =
+      "اتصال به سیستم پشتیبانی برقرار نشد.";
+
+  }
+
+  // ثبت سؤال جدید
+
+  form.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const userName = nameInput.value.trim();
+    const question = questionInput.value.trim();
+
+    if (!userName || !question) {
+      showMessage(
+        "لطفاً نام و متن سؤال را وارد کنید.",
+        "error"
+      );
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "در حال ارسال...";
+
+    try {
+
+      await window.PRMSupport.add(userName, question);
+
+      form.reset();
+
+      showMessage(
+        "سؤال شما با موفقیت ثبت شد. ممنون از اینکه سؤال خود را مطرح کردید!",
+        "success"
+      );
+
+      await refreshQuestions();
+
+    } catch (error) {
+
+      console.error("Support submit error:", error);
+
+      showMessage(
+        "ارسال سؤال ناموفق بود. لطفاً تنظیمات Appwrite را بررسی کنید.",
+        "error"
+      );
+
+    } finally {
+
+      submitButton.disabled = false;
+      submitButton.textContent = "ارسال سؤال";
+
+    }
+
+  });
+
+});
+</script>
+
 </body>
 </html>
