@@ -1,5 +1,364 @@
 
-  // Login
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت پشتیبانی | PRM PS2 GAMING</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #050914;
+      color: #eaf6ff;
+      font-family: Vazirmatn, sans-serif;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 35px auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      color: #45d5ff;
+      font-size: 28px;
+    }
+
+    .header p {
+      color: #9aafc3;
+    }
+
+    .panel {
+      background: #0c1628;
+      border: 1px solid #20344d;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      color: #45d5ff;
+      font-size: 20px;
+      margin-top: 0;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0 15px;
+      border: 1px solid #29435e;
+      border-radius: 9px;
+      background: #07101e;
+      color: white;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #45d5ff;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .primary {
+      background: #45d5ff;
+      color: #03101c;
+    }
+
+    .danger {
+      background: #d93652;
+      color: white;
+    }
+
+    .secondary {
+      background: #20344d;
+      color: white;
+    }
+
+    .message {
+      color: #45d5ff;
+      margin-top: 12px;
+      line-height: 2;
+      overflow-wrap: anywhere;
+    }
+
+    .error {
+      color: #ff7b8c;
+    }
+
+    .question {
+      background: #101f34;
+      border: 1px solid #29435e;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 15px 0;
+    }
+
+    .question h3 {
+      color: #45d5ff;
+      margin-top: 0;
+    }
+
+    .question p {
+      line-height: 2;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .meta {
+      color: #91a8bf;
+      font-size: 12px;
+    }
+
+    .reply {
+      background: #092b32;
+      border-right: 3px solid #45d5ff;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 15px 0;
+      line-height: 2;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #4b3b12;
+      color: #ffd66b;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .status.answered {
+      background: #103c2a;
+      color: #6df0a6;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty {
+      color: #91a8bf;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: #71869d;
+      margin-top: 35px;
+      font-size: 13px;
+    }
+
+    @media(max-width:600px) {
+      body {
+        padding: 12px;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      .header h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <h1>پنل مدیریت پشتیبانی</h1>
+    <p>PRM PS2 GAMING | مدیریت سؤال‌های کاربران</p>
+  </header>
+
+  <!-- Login -->
+  <section class="panel" id="loginPanel">
+    <h2>ورود مدیر</h2>
+
+    <form id="loginForm">
+      <label for="email">ایمیل حساب Appwrite</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="ایمیل مدیر"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">رمز عبور</label>
+      <input
+        id="password"
+        type="password"
+        placeholder="رمز عبور"
+        autocomplete="current-password"
+        required
+      >
+
+      <button class="primary" id="loginButton" type="submit">
+        ورود به پنل
+      </button>
+    </form>
+
+    <div class="message" id="loginMessage" role="status"></div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard" class="hidden">
+
+    <div class="panel topbar">
+      <div>
+        <h2 style="margin:0">مدیریت سؤال‌ها</h2>
+        <div class="meta" id="adminInfo"></div>
+      </div>
+
+      <button class="danger" id="logoutButton">
+        خروج از حساب
+      </button>
+    </div>
+
+    <div class="panel">
+      <div class="topbar">
+        <h2>سؤال‌های کاربران</h2>
+
+        <button class="secondary" id="refreshButton">
+          بروزرسانی
+        </button>
+      </div>
+
+      <div id="questions">
+        <div class="empty">در حال دریافت سؤال‌ها...</div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    تهیه شده توسط پرهام | PRM PS2 GAMING
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+
+<script>
+(() => {
+  "use strict";
+
+  // Appwrite settings
+  const ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
+  const PROJECT_ID = "6b1a804b002fd7c27c3d";
+  const DATABASE_ID = "6b1a80b50008ee1f1234";
+  const TABLE_ID = "ps2_support";
+  const TEAM_ID = "6b1fd0e10000d3900668";
+
+  const client = new Appwrite.Client()
+    .setEndpoint(ENDPOINT)
+    .setProject(PROJECT_ID);
+
+  const account = new Appwrite.Account(client);
+  const tablesDB = new Appwrite.TablesDB(client);
+  const teams = new Appwrite.Teams(client);
+
+  const $ = id => document.getElementById(id);
+
+  let currentUser = null;
+  let busy = false;
+
+  function showMessage(element, message, isError = false) {
+    $(element).textContent = message;
+    $(element).classList.toggle("error", isError);
+  }
+
+  function errorText(error) {
+    console.error(error);
+    return error?.message || "خطای نامشخصی رخ داد.";
+  }
+
+  function setBusy(value) {
+    busy = value;
+    $("loginButton").disabled = value;
+    $("refreshButton").disabled = value;
+  }
+
+  // بررسی عضویت مدیر
+  async function verifyAdmin(user) {
+    const response = await teams.listMemberships({
+      teamId: TEAM_ID,
+      queries: [
+        Appwrite.Query.limit(100)
+      ]
+    });
+
+    const membership = response.memberships.find(item =>
+      item.userId === user.$id &&
+      Array.isArray(item.roles) &&
+      item.roles.includes("admin") &&
+      item.confirm === true
+    );
+
+    return Boolean(membership);
+  }
+
+  // خروج از نشست فعلی
+  async function closePreviousSession() {
+    try {
+      await account.deleteSession({
+        sessionId: "current"
+      });
+    } catch (error) {
+      // اگر نشست فعالی وجود نداشت، ادامه می‌دهیم.
+      console.log("نشست قبلی وجود نداشت.");
+    }
+  }
+
+  // ورود مدیر
   $("loginForm").addEventListener("submit", async event => {
     event.preventDefault();
 
@@ -12,18 +371,16 @@
       const email = $("email").value.trim();
       const password = $("password").value;
 
-      // بستن نشست قبلی، مثل حساب ناشناس
-      try {
-        await account.deleteSession({
-          sessionId: "current"
-        });
-      } catch (error) {
-        console.log("نشست قبلی فعالی وجود نداشت.");
+      if (!email || !password) {
+        throw new Error("ایمیل و رمز عبور را وارد کن.");
       }
+
+      // ابتدا نشست قبلی را می‌بندیم
+      await closePreviousSession();
 
       showMessage("loginMessage", "در حال ورود با حساب مدیر...");
 
-      // ورود با ایمیل و رمز عبور
+      // ایجاد نشست ایمیل و رمز عبور
       await account.createEmailPasswordSession({
         email: email,
         password: password
@@ -31,20 +388,17 @@
 
       currentUser = await account.get();
 
-      // بررسی عضویت و نقش مدیر
       showMessage("loginMessage", "در حال بررسی دسترسی مدیر...");
 
+      // بررسی Team و نقش admin
       const allowed = await verifyAdmin(currentUser);
 
       if (!allowed) {
-        await account.deleteSession({
-          sessionId: "current"
-        });
-
+        await closePreviousSession();
         currentUser = null;
 
         throw new Error(
-          "این حساب عضو تأییدشده Team مدیریت با نقش admin نیست."
+          "این حساب عضو تأییدشده Team مدیریت با نقش admin نیست. عضویت و نقش را بررسی کن."
         );
       }
 
@@ -59,8 +413,205 @@
       await loadQuestions();
 
     } catch (error) {
-      showMessage("loginMessage", errorText(error));
+      showMessage("loginMessage", errorText(error), true);
     } finally {
       setBusy(false);
     }
   });
+
+  // دریافت سؤال‌ها
+  async function loadQuestions() {
+    $("questions").textContent = "در حال دریافت سؤال‌ها...";
+
+    try {
+      const response = await tablesDB.listRows({
+        databaseId: DATABASE_ID,
+        tableId: TABLE_ID,
+        queries: [
+          Appwrite.Query.orderDesc("createdAt"),
+          Appwrite.Query.limit(100)
+        ],
+        total: false
+      });
+
+      renderQuestions(response.rows || []);
+
+    } catch (error) {
+      $("questions").textContent =
+        "خطا در دریافت سؤال‌ها: " + errorText(error);
+    }
+  }
+
+  // ساخت عنصر امن
+  function makeElement(tag, className, value) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+    if (value !== undefined) element.textContent = value;
+
+    return element;
+  }
+
+  // نمایش سؤال‌ها
+  function renderQuestions(rows) {
+    const container = $("questions");
+    container.replaceChildren();
+
+    if (!rows.length) {
+      container.appendChild(
+        makeElement("div", "empty", "هنوز سؤالی ثبت نشده است.")
+      );
+      return;
+    }
+
+    rows.forEach(item => {
+      const card = makeElement("article", "question");
+
+      const title = makeElement(
+        "h3",
+        "",
+        "سؤال از: " + (item.userName || "کاربر")
+      );
+
+      const date = makeElement(
+        "div",
+        "meta",
+        "تاریخ: " + (item.createdAt || "نامشخص")
+      );
+
+      const status = makeElement(
+        "span",
+        "status" + (
+          item.status === "answered" ? " answered" : ""
+        ),
+        item.status === "answered" ? "پاسخ داده شده" : "در انتظار پاسخ"
+      );
+
+      const question = makeElement(
+        "p",
+        "",
+        item.question || ""
+      );
+
+      card.append(title, date, status, question);
+
+      if (item.adminReply) {
+        const reply = makeElement(
+          "div",
+          "reply",
+          "پاسخ مدیر:\n" + item.adminReply
+        );
+
+        card.appendChild(reply);
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.maxLength = 2000;
+      textarea.placeholder = "پاسخ خود را اینجا بنویس...";
+      textarea.value = item.adminReply || "";
+
+      // دکمه پاسخ
+      const replyButton = makeElement(
+        "button",
+        "primary",
+        item.adminReply ? "ویرایش پاسخ" : "ارسال پاسخ"
+      );
+
+      replyButton.addEventListener("click", async () => {
+        const answer = textarea.value.trim();
+
+        if (!answer) {
+          alert("لطفاً متن پاسخ را وارد کن.");
+          return;
+        }
+
+        if (answer.length > 2000) {
+          alert("پاسخ نمی‌تواند بیشتر از ۲۰۰۰ کاراکتر باشد.");
+          return;
+        }
+
+        replyButton.disabled = true;
+
+        try {
+          await tablesDB.updateRow({
+            databaseId: DATABASE_ID,
+            tableId: TABLE_ID,
+            rowId: item.$id,
+            data: {
+              adminReply: answer,
+              repliedAt: new Date().toISOString(),
+              status: "answered"
+            }
+          });
+
+          alert("پاسخ با موفقیت ثبت شد.");
+          await loadQuestions();
+
+        } catch (error) {
+          alert("ثبت پاسخ ناموفق بود: " + errorText(error));
+          replyButton.disabled = false;
+        }
+      });
+
+      // دکمه حذف
+      const deleteButton = makeElement(
+        "button",
+        "danger",
+        "حذف سؤال"
+      );
+
+      deleteButton.addEventListener("click", async () => {
+        const confirmed = confirm(
+          "آیا مطمئنی می‌خواهی این سؤال حذف شود؟"
+        );
+
+        if (!confirmed) return;
+
+        deleteButton.disabled = true;
+
+        try {
+          await tablesDB.deleteRow({
+            databaseId: DATABASE_ID,
+            tableId: TABLE_ID,
+            rowId: item.$id
+          });
+
+          alert("سؤال حذف شد.");
+          await loadQuestions();
+
+        } catch (error) {
+          alert("حذف سؤال ناموفق بود: " + errorText(error));
+          deleteButton.disabled = false;
+        }
+      });
+
+      card.append(textarea, replyButton, deleteButton);
+      container.appendChild(card);
+    });
+  }
+
+  // بروزرسانی سؤال‌ها
+  $("refreshButton").addEventListener("click", () => {
+    if (!busy) loadQuestions();
+  });
+
+  // خروج مدیر
+  $("logoutButton").addEventListener("click", async () => {
+    if (!confirm("از پنل مدیریت خارج می‌شوی؟")) return;
+
+    try {
+      await account.deleteSession({
+        sessionId: "current"
+      });
+    } catch (error) {
+      console.error(error);
+    }
+
+    location.reload();
+  });
+
+})();
+</script>
+
+</body>
+</html>
