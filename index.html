@@ -248,6 +248,79 @@
         width: 94%;
       }
     }
+
+    /* کانال یوتیوب */
+    .youtube-channel {
+      max-width: 650px;
+      margin: 25px auto 0;
+      padding: 25px 20px;
+      text-align: center;
+      background: linear-gradient(145deg, #21101a, #091629);
+      border: 1px solid #d9233f;
+      border-radius: 16px;
+      box-shadow: 0 0 18px #ff003322;
+    }
+
+    .youtube-channel .youtube-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 44px;
+      margin-bottom: 12px;
+      color: #fff;
+      background: #ff0033;
+      border-radius: 13px;
+      font-size: 25px;
+    }
+
+    .youtube-channel h3 {
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .youtube-channel p {
+      color: #c6d5e5;
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+
+    .youtube-channel a {
+      display: inline-block;
+      padding: 11px 22px;
+      color: #fff;
+      background: #ff0033;
+      border-radius: 10px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .youtube-channel a:hover {
+      background: #d9002b;
+      transform: translateY(-3px);
+      box-shadow: 0 0 16px #ff003366;
+    }
+
+    .youtube-channel .youtube-id {
+      display: block;
+      margin-top: 12px;
+      color: #ff9aaa;
+      direction: ltr;
+      font-weight: 700;
+    }
+
+    @media(max-width: 600px) {
+      .youtube-channel {
+        padding: 22px 15px;
+      }
+
+      .youtube-channel a {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+
   </style>
 </head>
 
@@ -506,6 +579,25 @@
     <p>PLAYSTATION 2 | FAT & SLIM</p>
   </div>
 </section>
+
+
+  <!-- کانال یوتیوب -->
+  <section class="home-section" id="youtube">
+    <div class="youtube-channel">
+      <div class="youtube-icon" aria-hidden="true">▶</div>
+      <h3>کانال یوتیوب PRM PS2 GAMING</h3>
+      <p>
+        برای دیدن آموزش‌ها، گیم‌پلی‌ها و ویدیوهای جذاب پلی‌استیشن ۲،
+        به کانال یوتیوب ما سر بزنید.
+      </p>
+      <a href="https://www.youtube.com/@ps2_gaming7"
+         target="_blank"
+         rel="noopener noreferrer">
+        ▶ مشاهده کانال در یوتیوب
+      </a>
+      <span class="youtube-id">@ps2_gaming7</span>
+    </div>
+  </section>
 
 <footer>
   <strong>PRM PS2 GAMING</strong>
