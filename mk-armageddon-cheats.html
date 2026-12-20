@@ -1,5 +1,560 @@
+
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>رمزهای Mortal Kombat Armageddon | PRM PS2 GAMING</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>رازها و قابلیت‌های Mortal Kombat Armageddon | PRM PS2 GAMING</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#193657,#07111f 60%);color:#eef6ff;font-family:Vazirmatn,Tahoma,sans-serif}header{padding:16px 5%;border-bottom:1px solid #29415e}a{color:#36d7ff;text-decoration:none}main{max-width:850px;margin:55px auto;padding:0 20px}.panel{background:#102039;border:1px solid #29415e;border-radius:18px;padding:35px;text-align:center}h1{font-size:clamp(25px,5vw,40px)}p{color:#a9bdd3;line-height:2}.back{display:inline-block;margin-top:15px;padding:10px 18px;border-radius:10px;background:#1c74c9;color:white}footer{text-align:center;color:#71859e;padding:30px}
-</style></head><body><header><a href="cheats.html">PRM PS2 GAMING</a></header><main><section class="panel"><div>PLAYSTATION 2 • CHEATS</div><img class="cover" src="images/cheats/mortal-kombat-armageddon.jpg" alt="تصویر Mortal Kombat Armageddon"><h1>Mortal Kombat Armageddon</h1><p>صفحه اختصاصی رمزهای این بازی آماده شده است. رمزهای تأییدشده این بازی در این بخش قرار خواهند گرفت.</p><p>برای جلوگیری از نمایش کد اشتباه، تا زمان بررسی نسخه اصلی PS2 رمزی به‌صورت حدسی اضافه نشده است.</p><a class="back" href="cheats.html">بازگشت به فهرست بازی‌ها</a></section></main><footer>PRM PS2 GAMING</footer></body></html>
+:root{
+--bg:#0c090a;
+--panel:#1b1416;
+--line:#54252d;
+--text:#fff0f1;
+--muted:#c0a3a6;
+--accent:#e33b4c;
+--gold:#e4b66b;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% -10%,#58151f 0,transparent 55%),var(--bg);
+color:var(--text);
+font-family:Vazirmatn,Tahoma,sans-serif;
+}
+
+header{
+background:#0c090aee;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:5;
+backdrop-filter:blur(12px);
+}
+
+.nav{
+max-width:1100px;
+margin:auto;
+padding:15px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+
+.brand{
+color:var(--gold);
+font-weight:900;
+font-size:19px;
+text-decoration:none;
+}
+
+.nav a:not(.brand){
+color:var(--muted);
+text-decoration:none;
+font-size:14px;
+}
+
+main{
+max-width:950px;
+margin:35px auto;
+padding:0 18px;
+}
+
+.hero{
+text-align:center;
+margin-bottom:35px;
+}
+
+.hero img{
+display:block;
+width:min(100%,360px);
+aspect-ratio:600/850;
+object-fit:cover;
+margin:0 auto 25px;
+border-radius:16px;
+border:2px solid var(--accent);
+box-shadow:0 12px 40px #e33b4c25;
+}
+
+.eyebrow{
+color:var(--gold);
+font-weight:800;
+font-size:13px;
+}
+
+h1{
+font-size:clamp(25px,5vw,39px);
+margin:10px 0;
+}
+
+.hero p{
+color:var(--muted);
+line-height:2;
+}
+
+.section-title{
+color:var(--gold);
+font-size:20px;
+margin:35px 0 15px;
+padding-right:12px;
+border-right:4px solid var(--accent);
+}
+
+.items{
+display:grid;
+gap:13px;
+}
+
+.item{
+background:linear-gradient(145deg,#28191c,#191214);
+border:1px solid var(--line);
+border-radius:13px;
+padding:17px;
+}
+
+.item h3{
+font-size:16px;
+margin:0 0 12px;
+}
+
+.item p{
+color:var(--muted);
+font-size:14px;
+line-height:2;
+margin:0;
+}
+
+.code-row{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.code{
+flex:1;
+min-width:0;
+padding:12px;
+border-radius:9px;
+background:#100b0c;
+border:1px solid #633039;
+color:#ffd0a0;
+font-size:14px;
+line-height:2;
+text-align:center;
+font-weight:700;
+overflow-wrap:anywhere;
+}
+
+.copy{
+border:0;
+border-radius:9px;
+padding:11px 15px;
+background:var(--gold);
+color:#241309;
+font-family:inherit;
+font-weight:900;
+cursor:pointer;
+white-space:nowrap;
+transition:.2s;
+}
+
+.copy:hover{
+background:#ffdb9a;
+transform:translateY(-2px);
+}
+
+.notice{
+margin-top:30px;
+padding:15px;
+border:1px solid var(--line);
+border-radius:12px;
+background:#241416;
+color:#e8c6a2;
+font-size:13px;
+line-height:2;
+}
+
+.back{
+display:block;
+width:fit-content;
+margin:30px auto;
+padding:12px 25px;
+border-radius:10px;
+background:#32151b;
+border:1px solid var(--accent);
+color:#ff9ba5;
+text-decoration:none;
+font-weight:800;
+}
+
+footer{
+text-align:center;
+color:#987b80;
+border-top:1px solid var(--line);
+padding:25px;
+margin-top:50px;
+font-size:13px;
+}
+
+@media(max-width:600px){
+.nav{padding:12px}
+.nav a:not(.brand){display:none}
+main{padding:0 13px}
+.code-row{flex-direction:column;align-items:stretch}
+.copy{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="nav">
+<a class="brand" href="index.html">PRM PS2 GAMING</a>
+<a href="cheats.html">بازگشت به فهرست رمزها</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero">
+
+<img src="images/cheats/mortal-kombat-armageddon.jpg"
+alt="پوستر Mortal Kombat Armageddon">
+
+<div class="eyebrow">MORTAL KOMBAT</div>
+
+<h1>رازها و قابلیت‌های Mortal Kombat Armageddon</h1>
+
+<p>شخصیت‌ها، لباس‌ها، مراحل و محتوای مخفی</p>
+
+</section>
+
+<h2 class="section-title">روش وارد کردن رمزها</h2>
+
+<section class="items">
+<div class="item">
+<p>وارد منوی اصلی بازی شو، بخش Krypt را انتخاب کن و صندوق دارای علامت سؤال را باز کن. در صورت درخواست رمز، ترکیب دکمه مربوطه را وارد کن.</p>
+</div>
+</section>
+
+<h2 class="section-title">شخصیت‌های مخفی</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>Taven</h3>
+<div class="code-row">
+<div class="code">L2, ←, R1, ↑, ○, ↓</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Daegon</h3>
+<div class="code-row">
+<div class="code">R1, L1, △, ↓, ↓, □</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Meat</h3>
+<div class="code-row">
+<div class="code">↑, □, □, ○, ○, ↑</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Blaze</h3>
+<div class="code-row">
+<div class="code">△, □, ←, L1, ←, ○</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+</section>
+
+<h2 class="section-title">لباس‌های دوم شخصیت‌ها</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>Drahmin</h3>
+<div class="code-row">
+<div class="code">L2, →, X, R2, ↑, ↑</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Frost</h3>
+<div class="code-row">
+<div class="code">↓, R2, R1, L1, ○, L2</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Nitara</h3>
+<div class="code-row">
+<div class="code">↓, L1, ↑, L1, L1, →</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Shang Tsung</h3>
+<div class="code-row">
+<div class="code">L1, ←, ↑, ○, ↑, L2</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+</section>
+
+<h2 class="section-title">مراحل مخفی (Arena)</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>Shinnok's Spire</h3>
+<div class="code-row">
+<div class="code">←, ←, ○, ↑, △, L2</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Krimson Forest</h3>
+<div class="code-row">
+<div class="code">○, L1, ↑, □, ○, ↓</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Falling Cliffs</h3>
+<div class="code-row">
+<div class="code">R2, ○, □, X, ○, △</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Nethership Interior</h3>
+<div class="code-row">
+<div class="code">R1, ←, ←, ↓, L1, □</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Pyramid of Argus</h3>
+<div class="code-row">
+<div class="code">R1, L1, □, X, R2, ↑</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>General Reiko's Map Room</h3>
+<div class="code-row">
+<div class="code">R2, △, R1, ↑, X, X</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+</section>
+
+<h2 class="section-title">فیلم‌های مخفی</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>Armageddon Promo Movie</h3>
+<div class="code-row">
+<div class="code">↑, ↑, ↓, ↑, L1, X</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Armageddon Promo Movie 2</h3>
+<div class="code-row">
+<div class="code">↑, ↑, ↓, ↑, L2, X</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Motor Gameplay Movie</h3>
+<div class="code-row">
+<div class="code">△, ↑, R2, L1, R1, R2</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+</section>
+
+<h2 class="section-title">موسیقی‌های مخفی</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>Armory</h3>
+<div class="code-row">
+<div class="code">X, □, ←, △, □, X</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Lin Kuei Palace</h3>
+<div class="code-row">
+<div class="code">L2, ←, ○, X, R2, →</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Tekunin Warship</h3>
+<div class="code-row">
+<div class="code">↑, ○, L1, R1, R1, X</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Pyramid of Argus</h3>
+<div class="code-row">
+<div class="code">↓, ←, R2, L2, ↑, L1</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+</section>
+
+<h2 class="section-title">تصاویر و Concept Art</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>Pyramid of Argus</h3>
+<div class="code-row">
+<div class="code">△, ←, ←, X, ↓, ○</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Early Taven</h3>
+<div class="code-row">
+<div class="code">↑, X, R2, ↓, L2, X</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Ed Boon Drawing</h3>
+<div class="code-row">
+<div class="code">L1, ←, ↑, ○, R2, L1</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Firewall Arena</h3>
+<div class="code-row">
+<div class="code">↑, □, R1, L2, ○, L1</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Mileena's Car Design</h3>
+<div class="code-row">
+<div class="code">R2, →, ↑, R1, △, ↑</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Sektor's Pulse Blade</h3>
+<div class="code-row">
+<div class="code">R2, L1, ←, X, ↑, R1</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Unused Konquest Trap</h3>
+<div class="code-row">
+<div class="code">○, R2, △, ↓, ○, ←</div>
+<button class="copy">کپی رمز</button>
+</div>
+</div>
+
+</section>
+
+<h2 class="section-title">آزادسازی محتوا با Relic</h2>
+
+<section class="items">
+
+<div class="item"><h3>۱۰ Relic</h3><p>Meat</p></div>
+<div class="item"><h3>۲۰ Relic</h3><p>۲۰٬۰۰۰ Koins</p></div>
+<div class="item"><h3>۳۰ Relic</h3><p>Daegon</p></div>
+<div class="item"><h3>۴۰ Relic</h3><p>Pyramid of Argus</p></div>
+<div class="item"><h3>۵۰ Relic</h3><p>Blaze</p></div>
+<div class="item"><h3>۶۰ Relic</h3><p>باز شدن محتوای Krypt طبق فهرست ارسالی</p></div>
+
+</section>
+
+<div class="notice">
+توجه: رمزها و روش‌های آزادسازی این صفحه از اطلاعات ارسالی شما تنظیم شده‌اند. پیش از انتشار نهایی، کدها و محل وارد کردن آن‌ها را با نسخه اصلی PS2 بررسی کنید.
+</div>
+
+<a class="back" href="cheats.html">بازگشت به فهرست بازی‌ها</a>
+
+</main>
+
+<footer>
+PRM PS2 GAMING | تهیه‌کننده: پرهام
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(button=>{
+button.addEventListener('click',async()=>{
+const code=button.parentElement.querySelector('.code').innerText;
+const original=button.innerText;
+
+try{
+await navigator.clipboard.writeText(code);
+button.innerText='کپی شد!';
+}catch(error){
+const temp=document.createElement('textarea');
+temp.value=code;
+document.body.appendChild(temp);
+temp.select();
+document.execCommand('copy');
+temp.remove();
+button.innerText='کپی شد!';
+}
+
+setTimeout(()=>{
+button.innerText=original;
+},1500);
+});
+});
+</script>
+
+</body>
+</html>
