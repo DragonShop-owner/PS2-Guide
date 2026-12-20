@@ -1,5 +1,306 @@
+
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>رمزهای BLACK | PRM PS2 GAMING</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>رازها و قابلیت‌های BLACK | PRM PS2 GAMING</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#193657,#07111f 60%);color:#eef6ff;font-family:Vazirmatn,Tahoma,sans-serif}header{padding:16px 5%;border-bottom:1px solid #29415e}a{color:#36d7ff;text-decoration:none}main{max-width:850px;margin:55px auto;padding:0 20px}.panel{background:#102039;border:1px solid #29415e;border-radius:18px;padding:35px;text-align:center}h1{font-size:clamp(25px,5vw,40px)}p{color:#a9bdd3;line-height:2}.back{display:inline-block;margin-top:15px;padding:10px 18px;border-radius:10px;background:#1c74c9;color:white}footer{text-align:center;color:#71859e;padding:30px}
-</style></head><body><header><a href="cheats.html">PRM PS2 GAMING</a></header><main><section class="panel"><div>PLAYSTATION 2 • CHEATS</div><img class="cover" src="images/cheats/black.jpg" alt="تصویر BLACK"><h1>BLACK</h1><p>صفحه اختصاصی رمزهای این بازی آماده شده است. رمزهای تأییدشده این بازی در این بخش قرار خواهند گرفت.</p><p>برای جلوگیری از نمایش کد اشتباه، تا زمان بررسی نسخه اصلی PS2 رمزی به‌صورت حدسی اضافه نشده است.</p><a class="back" href="cheats.html">بازگشت به فهرست بازی‌ها</a></section></main><footer>PRM PS2 GAMING</footer></body></html>
+:root{
+--bg:#090a0b;
+--panel:#181a1c;
+--line:#45484a;
+--text:#f4f4f4;
+--muted:#aaaeb1;
+--accent:#e58a35;
+--gold:#e4c18a;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% -10%,#57351b 0,transparent 55%),var(--bg);
+color:var(--text);
+font-family:Vazirmatn,Tahoma,sans-serif;
+}
+
+header{
+background:#090a0bee;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:5;
+backdrop-filter:blur(12px);
+}
+
+.nav{
+max-width:1100px;
+margin:auto;
+padding:15px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+
+.brand{
+color:var(--accent);
+font-weight:900;
+font-size:19px;
+text-decoration:none;
+}
+
+.nav a:not(.brand){
+color:var(--muted);
+text-decoration:none;
+font-size:14px;
+}
+
+main{
+max-width:950px;
+margin:35px auto;
+padding:0 18px;
+}
+
+.hero{
+text-align:center;
+margin-bottom:35px;
+}
+
+.hero img{
+display:block;
+width:min(100%,360px);
+aspect-ratio:600/850;
+object-fit:cover;
+margin:0 auto 25px;
+border-radius:16px;
+border:2px solid var(--accent);
+box-shadow:0 12px 40px #e58a3525;
+}
+
+.eyebrow{
+color:var(--gold);
+font-weight:800;
+font-size:13px;
+}
+
+h1{
+font-size:clamp(25px,5vw,39px);
+margin:10px 0;
+}
+
+.hero p{
+color:var(--muted);
+line-height:2;
+}
+
+.section-title{
+color:var(--accent);
+font-size:20px;
+margin:35px 0 15px;
+padding-right:12px;
+border-right:4px solid var(--accent);
+}
+
+.items{
+display:grid;
+gap:13px;
+}
+
+.item{
+background:linear-gradient(145deg,#222426,#141516);
+border:1px solid var(--line);
+border-radius:13px;
+padding:17px;
+}
+
+.item h3{
+font-size:16px;
+margin:0 0 12px;
+}
+
+.item p{
+color:var(--muted);
+font-size:14px;
+line-height:2;
+margin:0;
+}
+
+.code-row{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.code{
+flex:1;
+min-width:0;
+padding:12px;
+border-radius:9px;
+background:#0d0e0f;
+border:1px solid #5c5144;
+color:#ffd09a;
+font-size:14px;
+line-height:2;
+text-align:center;
+font-weight:700;
+overflow-wrap:anywhere;
+}
+
+.copy{
+border:0;
+border-radius:9px;
+padding:11px 15px;
+background:var(--accent);
+color:#1b1006;
+font-family:inherit;
+font-weight:900;
+cursor:pointer;
+white-space:nowrap;
+transition:.2s;
+}
+
+.copy:hover{
+background:#ffb66c;
+transform:translateY(-2px);
+}
+
+.notice{
+margin-top:30px;
+padding:15px;
+border:1px solid #65503b;
+border-radius:12px;
+background:#211a13;
+color:#e9c9a5;
+font-size:13px;
+line-height:2;
+}
+
+.back{
+display:block;
+width:fit-content;
+margin:30px auto;
+padding:12px 25px;
+border-radius:10px;
+background:#282018;
+border:1px solid var(--accent);
+color:#ffc184;
+text-decoration:none;
+font-weight:800;
+}
+
+footer{
+text-align:center;
+color:#858585;
+border-top:1px solid var(--line);
+padding:25px;
+margin-top:50px;
+font-size:13px;
+}
+
+@media(max-width:600px){
+.nav{padding:12px}
+.nav a:not(.brand){display:none}
+main{padding:0 13px}
+.code-row{flex-direction:column;align-items:stretch}
+.copy{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="nav">
+<a class="brand" href="index.html">PRM PS2 GAMING</a>
+<a href="cheats.html">بازگشت به فهرست بازی‌ها</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero">
+
+<img src="images/cheats/black.jpg"
+alt="پوستر بازی BLACK">
+
+<div class="eyebrow">BLACK</div>
+
+<h1>رازها و قابلیت‌های BLACK</h1>
+
+<p>محتوای مخفی و قابلیت‌های قابل آزادسازی نسخه PS2</p>
+
+</section>
+
+<h2 class="section-title">مراحل مخفی و قابل آزادسازی</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>City Streets</h3>
+<p>برای آزادسازی مراحل اضافی، پیشرفت مراحل اصلی بازی را دنبال کن.</p>
+</div>
+
+<div class="item">
+<h3>Trenches</h3>
+<p>با تکمیل مراحل قبلی، به مراحل بعدی دسترسی پیدا می‌کنی.</p>
+</div>
+
+<div class="item">
+<h3>Veblensk City</h3>
+<p>این مرحله در روند پیشروی کمپین بازی قرار دارد.</p>
+</div>
+
+</section>
+
+<h2 class="section-title">قابلیت‌های قابل آزادسازی</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>Black Ops Difficulty</h3>
+<p>پس از تکمیل بازی، درجه سختی اضافی در نسخه‌های پشتیبانی‌شده قابل دسترسی است.</p>
+</div>
+
+<div class="item">
+<h3>Bonus Content</h3>
+<p>با پیشروی در مراحل و تکمیل بازی، محتوای اضافه را بررسی کن.</p>
+</div>
+
+</section>
+
+<h2 class="section-title">راهنمای رمزهای بازی</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>نام‌های مخفی پروفایل</h3>
+<p>رمزهای مبتنی بر نام پروفایل در بعضی فهرست‌های اینترنتی ذکر شده‌اند، اما صحت و سازگاری آن‌ها با نسخه اصلی PS2 تأیید نشده است.</p>
+</div>
+
+<div class="item">
+<h3>محتوای اضافه</h3>
+<p>برای جلوگیری از نمایش رمزهای اشتباه، فقط مواردی را اضافه می‌کنیم که روی نسخه اصلی بازی تأیید شده باشند.</p>
+</div>
+
+</section>
+
+<div class="notice">
+توجه: این صفحه برای نسخه اصلی PlayStation 2 طراحی شده است. رمزهای تأییدنشده در فهرست نهایی قرار نگرفته‌اند.
+</div>
+
+<a class="back" href="cheats.html">بازگشت به فهرست بازی‌ها</a>
+
+</main>
+
+<footer>
+PRM PS2 GAMING | تهیه‌کننده: پرهام
+</footer>
+
+</body>
+</html>
