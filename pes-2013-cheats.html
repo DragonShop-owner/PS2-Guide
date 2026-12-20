@@ -1,5 +1,477 @@
+
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>رمزهای PES 2013 | PRM PS2 GAMING</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ترفندها و حرکات PES 2013 | PRM PS2 GAMING</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#193657,#07111f 60%);color:#eef6ff;font-family:Vazirmatn,Tahoma,sans-serif}header{padding:16px 5%;border-bottom:1px solid #29415e}a{color:#36d7ff;text-decoration:none}main{max-width:850px;margin:55px auto;padding:0 20px}.panel{background:#102039;border:1px solid #29415e;border-radius:18px;padding:35px;text-align:center}h1{font-size:clamp(25px,5vw,40px)}p{color:#a9bdd3;line-height:2}.back{display:inline-block;margin-top:15px;padding:10px 18px;border-radius:10px;background:#1c74c9;color:white}footer{text-align:center;color:#71859e;padding:30px}
-</style></head><body><header><a href="cheats.html">PRM PS2 GAMING</a></header><main><section class="panel"><div>PLAYSTATION 2 • CHEATS</div><img class="cover" src="images/cheats/pes-2013.jpg" alt="تصویر PES 2013"><h1>PES 2013</h1><p>صفحه اختصاصی رمزهای این بازی آماده شده است. رمزهای تأییدشده این بازی در این بخش قرار خواهند گرفت.</p><p>برای جلوگیری از نمایش کد اشتباه، تا زمان بررسی نسخه اصلی PS2 رمزی به‌صورت حدسی اضافه نشده است.</p><a class="back" href="cheats.html">بازگشت به فهرست بازی‌ها</a></section></main><footer>PRM PS2 GAMING</footer></body></html>
+:root{
+--bg:#07100c;
+--panel:#111f17;
+--line:#285b3c;
+--text:#effff3;
+--muted:#a5c4ad;
+--green:#42d879;
+--gold:#e5c66e;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% -10%,#14552f 0,transparent 55%),var(--bg);
+color:var(--text);
+font-family:Vazirmatn,Tahoma,sans-serif;
+}
+
+header{
+background:#07100cee;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:5;
+backdrop-filter:blur(12px);
+}
+
+.nav{
+max-width:1100px;
+margin:auto;
+padding:15px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+
+.brand{
+color:var(--green);
+font-weight:900;
+font-size:19px;
+text-decoration:none;
+}
+
+.nav a:not(.brand){
+color:var(--muted);
+text-decoration:none;
+font-size:14px;
+}
+
+main{
+max-width:950px;
+margin:35px auto;
+padding:0 18px;
+}
+
+.hero{
+text-align:center;
+margin-bottom:35px;
+}
+
+.hero img{
+display:block;
+width:min(100%,360px);
+aspect-ratio:600/850;
+object-fit:cover;
+margin:0 auto 25px;
+border-radius:16px;
+border:2px solid var(--green);
+box-shadow:0 12px 40px #42d87925;
+}
+
+.eyebrow{
+color:var(--gold);
+font-weight:800;
+font-size:13px;
+}
+
+h1{
+font-size:clamp(25px,5vw,39px);
+margin:10px 0;
+}
+
+.hero p{
+color:var(--muted);
+line-height:2;
+}
+
+.section-title{
+color:var(--green);
+font-size:20px;
+margin:35px 0 15px;
+padding-right:12px;
+border-right:4px solid var(--green);
+}
+
+.items{
+display:grid;
+gap:13px;
+}
+
+.item{
+background:linear-gradient(145deg,#172b1e,#101a13);
+border:1px solid var(--line);
+border-radius:13px;
+padding:17px;
+}
+
+.item h3{
+font-size:16px;
+margin:0 0 12px;
+}
+
+.item p{
+color:var(--muted);
+font-size:14px;
+line-height:2;
+margin:0;
+}
+
+.code-row{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.code{
+flex:1;
+min-width:0;
+padding:12px;
+border-radius:9px;
+background:#09120c;
+border:1px solid #326a46;
+color:#a5ffbd;
+font-size:14px;
+line-height:2;
+text-align:center;
+font-weight:700;
+overflow-wrap:anywhere;
+}
+
+.copy{
+border:0;
+border-radius:9px;
+padding:11px 15px;
+background:var(--green);
+color:#06200e;
+font-family:inherit;
+font-weight:900;
+cursor:pointer;
+white-space:nowrap;
+transition:.2s;
+}
+
+.copy:hover{
+background:#8dffad;
+transform:translateY(-2px);
+}
+
+.notice{
+margin-top:30px;
+padding:15px;
+border:1px solid var(--line);
+border-radius:12px;
+background:#102317;
+color:#c3e9ce;
+font-size:13px;
+line-height:2;
+}
+
+.back{
+display:block;
+width:fit-content;
+margin:30px auto;
+padding:12px 25px;
+border-radius:10px;
+background:#102b1a;
+border:1px solid var(--green);
+color:#9dffb8;
+text-decoration:none;
+font-weight:800;
+}
+
+footer{
+text-align:center;
+color:#829b89;
+border-top:1px solid var(--line);
+padding:25px;
+margin-top:50px;
+font-size:13px;
+}
+
+@media(max-width:600px){
+.nav{padding:12px}
+.nav a:not(.brand){display:none}
+main{padding:0 13px}
+.code-row{flex-direction:column;align-items:stretch}
+.copy{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="nav">
+<a class="brand" href="index.html">PRM PS2 GAMING</a>
+<a href="cheats.html">بازگشت به فهرست بازی‌ها</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero">
+
+<img src="images/cheats/pes-2013.jpg"
+alt="پوستر PES 2013">
+
+<div class="eyebrow">PRO EVOLUTION SOCCER</div>
+
+<h1>ترفندها و حرکات PES 2013</h1>
+
+<p>مجموعه حرکات تکنیکی و روش‌های کنترل توپ در نسخه PS2</p>
+
+</section>
+
+<h2 class="section-title">حرکات پایه</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>حرکت بازیکن</h3>
+<div class="code-row">
+<div class="code">آنالوگ چپ</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>دویدن سریع</h3>
+<div class="code-row">
+<div class="code">R1 + جهت حرکت</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>توقف توپ</h3>
+<div class="code-row">
+<div class="code">R2</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>تغییر بازیکن</h3>
+<div class="code-row">
+<div class="code">L1</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+</section>
+
+<h2 class="section-title">پاس و ارسال توپ</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>پاس کوتاه</h3>
+<div class="code-row">
+<div class="code">X</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>پاس عمقی</h3>
+<div class="code-row">
+<div class="code">△</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>پاس بلند</h3>
+<div class="code-row">
+<div class="code">○</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>ارسال توپ از کناره‌ها</h3>
+<div class="code-row">
+<div class="code">○ + جهت</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+</section>
+
+<h2 class="section-title">شوت و ضربات دروازه</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>شوت معمولی</h3>
+<div class="code-row">
+<div class="code">□</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>شوت زمینی</h3>
+<div class="code-row">
+<div class="code">□ با قدرت کم</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>شوت چیپ</h3>
+<div class="code-row">
+<div class="code">L1 + □</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>شوت دقیق و کنترل‌شده</h3>
+<div class="code-row">
+<div class="code">R2 + □</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+</section>
+
+<h2 class="section-title">دریبل و حرکات تکنیکی</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>حرکت فریب با بدن</h3>
+<div class="code-row">
+<div class="code">آنالوگ راست به چپ یا راست</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>تغییر جهت سریع</h3>
+<div class="code-row">
+<div class="code">آنالوگ چپ + جهت مخالف</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>عبور توپ از کنار مدافع</h3>
+<div class="code-row">
+<div class="code">R2 + آنالوگ راست</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>حرکت تکنیکی ترکیبی</h3>
+<div class="code-row">
+<div class="code">R2 + جهت‌های آنالوگ راست</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+</section>
+
+<h2 class="section-title">ضربات ایستگاهی</h2>
+
+<section class="items">
+
+<div class="item">
+<h3>ضربه آزاد مستقیم</h3>
+<div class="code-row">
+<div class="code">□ + جهت</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>ضربه آزاد پاس کوتاه</h3>
+<div class="code-row">
+<div class="code">X</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>کرنر کوتاه</h3>
+<div class="code-row">
+<div class="code">X</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>کرنر بلند</h3>
+<div class="code-row">
+<div class="code">○ + جهت</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+<div class="item">
+<h3>پنالتی</h3>
+<div class="code-row">
+<div class="code">□ + جهت</div>
+<button class="copy">کپی</button>
+</div>
+</div>
+
+</section>
+
+<div class="notice">
+این صفحه راهنمای ترفندها و کنترل‌های بازی است، نه فهرست رمزهای تقلب. ترکیب دکمه‌ها ممکن است با تنظیمات کنترلر و نوع حرکت تفاوت داشته باشد.
+</div>
+
+<a class="back" href="cheats.html">بازگشت به فهرست بازی‌ها</a>
+
+</main>
+
+<footer>
+PRM PS2 GAMING | تهیه‌کننده: پرهام
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(button=>{
+button.addEventListener('click',async()=>{
+const code=button.parentElement.querySelector('.code').innerText;
+const original=button.innerText;
+
+try{
+await navigator.clipboard.writeText(code);
+}catch(error){
+const temp=document.createElement('textarea');
+temp.value=code;
+document.body.appendChild(temp);
+temp.select();
+document.execCommand('copy');
+temp.remove();
+}
+
+button.innerText='کپی شد!';
+
+setTimeout(()=>{
+button.innerText=original;
+},1500);
+});
+});
+</script>
+
+</body>
+</html>
