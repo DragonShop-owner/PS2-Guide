@@ -1,5 +1,253 @@
+
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>رمزهای Tekken 5 | PRM PS2 GAMING</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ترفندها و رازهای Tekken 5 | PRM PS2 GAMING</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#193657,#07111f 60%);color:#eef6ff;font-family:Vazirmatn,Tahoma,sans-serif}header{padding:16px 5%;border-bottom:1px solid #29415e}a{color:#36d7ff;text-decoration:none}main{max-width:850px;margin:55px auto;padding:0 20px}.panel{background:#102039;border:1px solid #29415e;border-radius:18px;padding:35px;text-align:center}h1{font-size:clamp(25px,5vw,40px)}p{color:#a9bdd3;line-height:2}.back{display:inline-block;margin-top:15px;padding:10px 18px;border-radius:10px;background:#1c74c9;color:white}footer{text-align:center;color:#71859e;padding:30px}
-</style></head><body><header><a href="cheats.html">PRM PS2 GAMING</a></header><main><section class="panel"><div>PLAYSTATION 2 • CHEATS</div><img class="cover" src="images/cheats/tekken-5.jpg" alt="تصویر Tekken 5"><h1>Tekken 5</h1><p>صفحه اختصاصی رمزهای این بازی آماده شده است. رمزهای تأییدشده این بازی در این بخش قرار خواهند گرفت.</p><p>برای جلوگیری از نمایش کد اشتباه، تا زمان بررسی نسخه اصلی PS2 رمزی به‌صورت حدسی اضافه نشده است.</p><a class="back" href="cheats.html">بازگشت به فهرست بازی‌ها</a></section></main><footer>PRM PS2 GAMING</footer></body></html>
+:root{
+--bg:#0b0b0e;
+--panel:#19191f;
+--line:#48313a;
+--text:#fff3f4;
+--muted:#b9a4aa;
+--accent:#ed394e;
+--gold:#e5b65e;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% -10%,#4a1421 0,transparent 55%),var(--bg);
+color:var(--text);
+font-family:Vazirmatn,Tahoma,sans-serif;
+}
+
+header{
+background:#0b0b0eee;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:5;
+backdrop-filter:blur(12px);
+}
+
+.nav{
+max-width:1100px;
+margin:auto;
+padding:15px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+
+.brand{
+color:var(--accent);
+font-weight:900;
+font-size:19px;
+text-decoration:none;
+}
+
+.nav a:not(.brand){
+color:var(--muted);
+text-decoration:none;
+font-size:14px;
+}
+
+main{
+max-width:950px;
+margin:35px auto;
+padding:0 18px;
+}
+
+.hero{
+text-align:center;
+margin-bottom:35px;
+}
+
+.hero img{
+display:block;
+width:min(100%,360px);
+aspect-ratio:600/850;
+object-fit:cover;
+margin:0 auto 25px;
+border-radius:16px;
+border:2px solid var(--accent);
+box-shadow:0 12px 40px #ed394e25;
+}
+
+.eyebrow{
+color:var(--gold);
+font-weight:800;
+font-size:13px;
+}
+
+h1{
+font-size:clamp(26px,5vw,40px);
+margin:10px 0;
+}
+
+.hero p{
+color:var(--muted);
+line-height:2;
+}
+
+.section-title{
+color:var(--gold);
+font-size:20px;
+margin:35px 0 15px;
+padding-right:12px;
+border-right:4px solid var(--accent);
+}
+
+.moves{
+display:grid;
+gap:13px;
+}
+
+.move{
+background:linear-gradient(145deg,#21151a,#17151a);
+border:1px solid var(--line);
+border-radius:13px;
+padding:17px;
+}
+
+.move h3{
+font-size:16px;
+margin:0 0 10px;
+}
+
+.move p{
+color:var(--muted);
+font-size:14px;
+line-height:2;
+margin:0;
+}
+
+.tag{
+display:inline-block;
+margin-top:10px;
+padding:5px 10px;
+border-radius:7px;
+background:#351b23;
+color:#ffc1ca;
+font-size:12px;
+font-weight:700;
+}
+
+.notice{
+margin-top:30px;
+padding:15px;
+border:1px solid var(--line);
+border-radius:12px;
+background:#211419;
+color:#e8c6a2;
+font-size:13px;
+line-height:2;
+}
+
+.back{
+display:block;
+width:fit-content;
+margin:30px auto;
+padding:12px 25px;
+border-radius:10px;
+background:#30151d;
+border:1px solid var(--accent);
+color:#ff8795;
+text-decoration:none;
+font-weight:800;
+}
+
+footer{
+text-align:center;
+color:#917c83;
+border-top:1px solid var(--line);
+padding:25px;
+margin-top:50px;
+font-size:13px;
+}
+
+@media(max-width:600px){
+.nav{padding:12px}
+.nav a:not(.brand){display:none}
+main{padding:0 13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="nav">
+<a class="brand" href="index.html">PRM PS2 GAMING</a>
+<a href="cheats.html">بازگشت به فهرست رمزها</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero">
+
+<img src="images/cheats/tekken-5.jpg"
+alt="پوستر Tekken 5">
+
+<div class="eyebrow">THE KING OF IRON FIST</div>
+
+<h1>ترفندها و حرکات Tekken 5</h1>
+
+<p>معرفی حرکات ویژه شخصیت‌ها در نسخه پلی‌استیشن ۲</p>
+
+</section>
+
+<h2 class="section-title">حرکات و ترفندهای شخصیت‌ها</h2>
+
+<section class="moves">
+
+<div class="move">
+<h3>حرکت Paul</h3>
+<p>فلش عقب را نگه دار، سپس مثلث را نگه داشته و مربع را فشار بده.</p>
+<span class="tag">ترفند شخصیت</span>
+</div>
+
+<div class="move">
+<h3>حرکت Bruce Lee</h3>
+<p>فلش عقب را نگه دار و هم‌زمان مربع و مثلث را فشار بده.</p>
+<span class="tag">ترفند شخصیت</span>
+</div>
+
+<div class="move">
+<h3>حرکت لیزری Devil Jin</h3>
+<p>مثلث را نگه دار و مربع را فشار بده.</p>
+<span class="tag">حرکت ویژه</span>
+</div>
+
+<div class="move">
+<h3>حرکت پرواز Devil Jin</h3>
+<p>ضربدر را نگه دار و دایره را فشار بده.</p>
+<span class="tag">حرکت ویژه</span>
+</div>
+
+</section>
+
+<div class="notice">
+توجه: این موارد از فهرست ارسالی شما تنظیم شده‌اند. نام شخصیت‌ها و ترکیب دکمه‌ها باید با نسخه اصلی Tekken 5 بررسی شوند؛ این صفحه فعلاً راهنمای حرکات است، نه فهرست رمزهای تأییدشده.
+</div>
+
+<a class="back" href="cheats.html">بازگشت به فهرست بازی‌ها</a>
+
+</main>
+
+<footer>
+PRM PS2 GAMING | تهیه‌کننده: پرهام
+</footer>
+
+</body>
+</html>
